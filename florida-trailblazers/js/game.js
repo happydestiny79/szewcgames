@@ -35,7 +35,7 @@
   function load() { try { var j = localStorage.getItem(SAVE_KEY); var sv = j ? JSON.parse(j) : null; return window.CASE ? CASE.migrateSave(sv, CASE.id()) : sv; } catch (e) { return null; } }
   function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
   function reports(currentOnly) { if (!currentOnly && window.CASE && CASE.allReports) return CASE.allReports();
-    try { return JSON.parse(localStorage.getItem(REPORT_KEY) || "[]"); } catch (e) { return []; } }
+    try { return cleanReports(JSON.parse(localStorage.getItem(REPORT_KEY) || "[]")); } catch (e) { return []; } }
   function saveReport(final) {
     if (!S || !S.runId) return;
     var all = reports(true), r = all.filter(function (x) { return x.runId === S.runId; })[0];
@@ -236,7 +236,7 @@
     else partnerSay(SAM_WRONG[(L.tries - 1) % SAM_WRONG.length]); }
 
   /* ---------- page frame: real photo background with slow Ken Burns pan ---------- */
-  var DEFAULT_BG = { office: "pelican", staug: "castillo_aerial", mose: "mose_pano", sanluis: "sl_grounds", weedon: "weedon_boardwalk", safetyharbor: "tocobaga_mound", fortbrooke: "fort_brooke_1835", plant: "hotel_minarets", ybor: "ybor_factory", port: "port_1898", portbay: "port_1898", apollobeach: "manatee_photo" };
+  var DEFAULT_BG = { office: "pelican", staug: "castillo_aerial", mose: "mose_pano", sanluis: "sl_grounds", weedon: "weedon_boardwalk", safetyharbor: "tocobaga_mound", fortbrooke: "fort_brooke_1837", plant: "hotel_minarets", ybor: "ybor_factory", port: "port_1898", portbay: "port_1898", apollobeach: "manatee_photo" };
   function photoBg(key, seed) { var I = IMAGES[key]; if (!I) return "";
     return '<div class="bg"><img class="kb kb' + (seed % 4) + '" src="' + img(key) + '" alt="' + esc(I.alt) + '" width="' + I.w + '" height="' + I.h + '"></div>'; }
   function captionChip(key) { var I = IMAGES[key]; if (!I) return "";
@@ -847,7 +847,7 @@
       '<div class="title-card"><div class="title-hero"><img src="assets/img/title/hero.webp" alt="Penny Pinch and junior detectives at the Castillo de San Marcos, ready to start a case">' +
       '<div class="title-hero-copy"><div class="title-kicker">A Florida history mystery</div><h1>' + esc(GAME_TITLE) + '</h1></div></div>' +
       '<h2>Florida history mysteries</h2>' +
-      '<p class="title-blurb">A junior history detective adventure for 3rd and 4th graders. Travel to real places in early Florida, collect clues, and catch the thief! Two cases: <b>The Stolen Founding Stone</b> and <b>The Cigar Box Code</b>.</p>' +
+      '<p class="title-blurb">A junior history detective adventure for 4th graders. Travel to real places in early Florida, collect clues, and catch the thief! Two cases: <b>The Stolen Founding Stone</b> and <b>The Cigar Box Code</b>.</p>' +
       '<div class="btn-col title-actions"><button type="button" class="btn big primary title-new title-glow" id="new"><img src="assets/img/title/icon_case.webp" alt=""> New case</button>' +
       continueButtons(continues, lastId) + '</div>' +
       '<div class="title-tiles">' + (window.V3 ? V3.titleButtons() : "") +
@@ -899,28 +899,34 @@
     var sceneOf = function (id) { return (window.CASE && CASE.sceneOf && CASE.sceneOf(id)) || SCENES[id]; };
     var allScenes = (window.CASE && CASE.allPlayableScenes && CASE.allPlayableScenes()) || SCENES;
     var locName = function (sc) { var L = (window.CASE && CASE.locOf && sc.loc) ? CASE.locOf(sc.loc) : LOCATIONS[sc.loc]; return sc.loc === "office" ? "Intro" : (L ? L.name : ""); };
-    Object.keys(allScenes).forEach(function (id) { var sc = allScenes[id]; (sc.teaches || []).forEach(function (c) { (uses[c] = uses[c] || []).push(sc); }); (sc.ela || []).forEach(function (c) { (eUses[c] = eUses[c] || []).push(sc); }); });
-    var rows = Object.keys(BENCHMARKS).map(function (code) {
-      var list = (uses[code] || []).map(function (sc) { return "<li><b>" + locName(sc) + ":</b> " + sc.title + (sc.ela ? " <span class='pill'>+ELA</span>" : "") + "</li>"; }).join("");
-      var strand = code.indexOf(".FL.") > 0 ? "Financial Literacy (supplies)" : code.indexOf(".G.") > 0 ? "Geography (clues & maps)" : "American History (story chapters)";
-      return "<tr><td class='code'>" + code + "</td><td>" + BENCHMARKS[code] + "<div class='strand'>" + strand + "</div></td><td><ul>" + list + "</ul></td></tr>"; }).join("");
-    var erows = Object.keys(ELA_BENCHMARKS).map(function (code) { var B = ELA_BENCHMARKS[code];
-      var list = (eUses[code] || []).map(function (sc) { var P = sc.passage ? PASSAGES[sc.passage] : null; return "<li><b>" + sc.title.replace("Reading Room: ", "") + "</b> (" + qType(sc) + ")" + (P ? " — passage: <i>" + P.title + "</i>" : "") + ((sc.teaches || []).length ? "; with " + sc.teaches.join(", ") : "") + "</li>"; }).join("");
+    Object.keys(allScenes).forEach(function (id) { var sc = allScenes[id]; grade4Codes(sc.teaches).forEach(function (c) { (uses[c] = uses[c] || []).push(sc); }); grade4Codes(sc.ela).forEach(function (c) { (eUses[c] = eUses[c] || []).push(sc); }); });
+    var planned = {}; if (typeof CASE2_SCENES_DRAFT !== "undefined") Object.keys(CASE2_SCENES_DRAFT).forEach(function (id) { var sc = CASE2_SCENES_DRAFT[id]; grade4Codes(sc.teaches).concat(grade4Codes(sc.ela)).forEach(function (c) { planned[c] = planned[c] || ("Case 2, ch. " + sc.chapter); }); });
+    var caseOf = function (sc) { return (typeof CASE2_SCENES !== "undefined" && Object.keys(CASE2_SCENES).some(function (k) { return CASE2_SCENES[k] === sc; })) ? "Case 2" : "Case 1"; };
+    var ssCovered = Object.keys(GRADE4_SS).filter(function (c) { return uses[c]; }), ssMissing = Object.keys(GRADE4_SS).filter(function (c) { return !uses[c]; });
+    var elaCovered = Object.keys(GRADE4_ELA).filter(function (c) { return eUses[c]; }), elaMissing = Object.keys(GRADE4_ELA).filter(function (c) { return !eUses[c]; });
+    var rows = ssCovered.map(function (code) { var B = GRADE4_SS[code];
+      var list = uses[code].map(function (sc) { return "<li><b>" + caseOf(sc) + " • " + locName(sc) + ":</b> " + sc.title + (sc.ela ? " <span class='pill'>+ELA</span>" : "") + "</li>"; }).join("");
+      return "<tr><td class='code'>" + code + "</td><td>" + B.text + "<div class='strand'>Grade 4 • " + B.strand + " • SS 2026, PDF p. " + B.page + "</div></td><td><ul>" + list + "</ul></td></tr>"; }).join("");
+    var erows = elaCovered.map(function (code) { var B = GRADE4_ELA[code];
+      var list = eUses[code].map(function (sc) { var P = sc.passage ? (PASSAGES[sc.passage] || (typeof CASE2_PASSAGES !== "undefined" ? CASE2_PASSAGES[sc.passage] : null)) : null; return "<li><b>" + caseOf(sc) + " • " + sc.title.replace("Reading Room: ", "") + "</b> (" + qType(sc) + ")" + (P ? " — passage: <i>" + P.title + "</i>" : "") + (grade4Codes(sc.teaches).length ? "; with " + grade4Codes(sc.teaches).join(", ") : "") + "</li>"; }).join("");
       return "<tr><td class='code'>" + code + "</td><td>" + B.text + "<div class='strand'>Grade " + B.grade + " • " + B.strand + " • B.E.S.T. ELA 2025, PDF p. " + B.page + "</div></td><td><ul>" + list + "</ul></td></tr>"; }).join("");
+    var missRow = function (src, code) { var B = src[code]; return "<li><b>" + code + "</b> " + B.text + (planned[code] ? " <span class='pill'>drafted for " + planned[code] + "</span>" : "") + "</li>"; };
+    var ssMissHtml = "<ul class='small notyet'>" + ssMissing.map(function (c) { return missRow(GRADE4_SS, c); }).join("") + "</ul>";
+    var elaMissHtml = "<ul class='small notyet'>" + elaMissing.map(function (c) { return missRow(GRADE4_ELA, c); }).join("") + "</ul>";
     var R = reports(), qids = Object.keys(allScenes).filter(function (id) { return allScenes[id].hints && allScenes[id].hints.length; });
     var agg = qids.map(function (id) { var sc = allScenes[id], p = 0, f = 0, t = 0, h = 0, st = 0, wrong = {};
       R.forEach(function (r) { var L = r.log && r.log[id]; if (!L || !L.tries) return; p++; if (L.first) f++; t += L.tries; h += L.hints; if (L.stuck || L.revealed) st++; (L.wrong || []).forEach(function (w) { wrong[w] = (wrong[w] || 0) + 1; }); });
       var top = Object.keys(wrong).sort(function (a, b) { return wrong[b] - wrong[a]; }).slice(0, 2).map(function (w) { return esc(w) + (wrong[w] > 1 ? " ×" + wrong[w] : ""); }).join("; ");
       return { id: id, sc: sc, p: p, f: f, t: t, h: h, st: st, top: top }; });
-    var aggRows = agg.map(function (a) { var codes = (a.sc.teaches || []).concat(a.sc.ela || []).join(", ");
+    var aggRows = agg.map(function (a) { var codes = grade4Codes(a.sc.teaches).concat(grade4Codes(a.sc.ela)).join(", ");
       return '<tr class="' + (a.st ? "stuckrow" : "") + '" data-q="' + a.id + '"><td>' + (a.sc.chapter || "-") + '</td><td><b>' + a.sc.title + '</b><div class="strand">' + qType(a.sc) + ' • ' + codes + '</div></td><td>' + a.p + '</td><td>' + (a.p ? Math.round(a.f / a.p * 100) + "%" : "–") + '</td><td>' + (a.p ? (a.t / a.p).toFixed(1) : "–") + '</td><td>' + (a.p ? (a.h / a.p).toFixed(1) : "–") + '</td><td>' + (a.st ? "⚠️ " + a.st : "0") + '</td><td class="small">' + (a.top || "") + '</td></tr>'; }).join("");
     var runRows = R.slice().reverse().map(function (r) { var stuck = Object.keys(r.log || {}).filter(function (k) { return r.log[k].stuck || r.log[k].revealed; });
-      return '<tr><td>' + esc(r.name || "(no name)") + '</td><td>' + new Date(r.started).toLocaleString() + '</td><td>' + (r.finished ? "✅ Finished" : "In progress: " + esc((SCENES[r.scene] || {}).title || r.scene)) + '</td><td>' + (r.rank ? esc(r.rank) + " (" + r.score + ")" : "–") + '</td><td>' + (r.hints || 0) + '</td><td>' +
+      return '<tr><td>' + esc(r.name || "(no name)") + '</td><td>' + new Date(r.started).toLocaleString() + '</td><td>' + (r.finished ? "✅ Finished" : "In progress: " + esc((sceneOf(r.scene) || {}).title || r.scene || "")) + '</td><td>' + (r.rank ? esc(r.rank) + " (" + r.score + ")" : "–") + '</td><td>' + (r.hints || 0) + '</td><td>' +
         (stuck.length ? stuck.map(function (k) { var L = r.log[k]; return "<div>⚠️ <b>" + (sceneOf(k) ? sceneOf(k).title : k) + "</b>: " + L.tries + " tries, " + L.hints + " hints" + (L.revealed ? ", used “Show me”" : "") + (L.wrong && L.wrong.length ? "<br><span class='small'>Wrong answers: " + L.wrong.map(esc).join(" | ") + "</span>" : "") + "</div>"; }).join("") : "None 🎉") + '</td></tr>'; }).join("");
     var tl = TIMELINE.map(function (t) { return t.year; }).join(" → ");
     app.innerHTML = '<main class="teacher"><div class="teacher-head"><h1>🍎 Teacher View: ' + esc(GAME_TITLE) + '</h1>' +
       '<div><button class="btn" id="print">🖨 Print</button> <button class="btn primary" id="back">← Back to title</button></div></div>' +
-      '<p><b>Grades 3–4. Social Studies + ELA Reading.</b> Social Studies benchmark wording is copied exactly from <i>Florida\'s State Academic Standards – Social Studies, 2026</i> (Rule 6A-1.09401, F.A.C.). ELA wording is copied exactly from <a href="' + ELA_SOURCE.url + '" target="_blank" rel="noopener">' + esc(ELA_SOURCE.title) + '</a>. Play time: about 25–35 minutes.</p>' +
+      '<p><b>Grade 4 only. Social Studies + ELA Reading.</b> Every tag in this game is a Grade 4 benchmark (Grade 3 tags were removed in version 12). Social Studies benchmark wording is copied exactly from <a href="' + SS_SOURCE.url + '" target="_blank" rel="noopener"><i>Florida\'s State Academic Standards – Social Studies, 2026</i> (Rule 6A-1.09401, F.A.C.)</a>. ELA wording is copied exactly from <a href="' + ELA_SOURCE.url + '" target="_blank" rel="noopener">' + esc(ELA_SOURCE.title) + '</a>. Play time: about 25–35 minutes.</p>' +
       (window.V3 ? V3.teacherHtml() : "") +
       '<nav class="t-nav"><a href="#t-class">Class, leaderboard &amp; share codes</a> • <a href="#t-stuck">Where students got stuck</a> • <a href="#t-ss">Social Studies</a> • <a href="#t-ela">ELA Reading</a> • <a href="#t-key">Answer key</a></nav>' +
       '<h2 id="t-stuck">🔍 Where students got stuck (records on this device)</h2>' +
@@ -928,9 +934,11 @@
       '<div class="btn-row left"><button class="btn" id="csv"' + (R.length ? "" : " disabled") + '>⬇ Export CSV</button><button class="btn ghost" id="clear"' + (R.length ? "" : " disabled") + '>🗑 Clear records</button></div>' +
       (R.length ? '<h3>By question</h3><div class="tscroll"><table class="bench stuck"><thead><tr><th>Ch.</th><th>Question</th><th>Players</th><th>First try</th><th>Avg tries</th><th>Avg hints</th><th>Stuck</th><th>Common wrong answers</th></tr></thead><tbody>' + aggRows + '</tbody></table></div>' +
         '<h3>By student</h3><div class="tscroll"><table class="bench runs"><thead><tr><th>Name</th><th>Started</th><th>Status</th><th>Rank</th><th>Hints</th><th>Stuck on</th></tr></thead><tbody>' + runRows + '</tbody></table></div>' : '<p><i>No play records yet. They appear here after students play on this device.</i></p>') +
-      '<h2 id="t-ss">Social Studies benchmarks (Grade 4)</h2><div class="tscroll"><table class="bench ss"><thead><tr><th>Benchmark</th><th>Official wording</th><th>Where it is taught in the game</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<h2 id="t-ela">ELA B.E.S.T. Reading benchmarks (Grades 3 and 4)</h2><p class="small">Reading Room passages: “Coquina” (adapted NPS text), “Freedom at Fort Mose” and “Life at Mission San Luis” (written for this game from cited facts), and a two-text set pairing a primary source (Adams-Onís Treaty, Art. II) with a secondary text. Vocabulary words (dotted underline) open kid-friendly definitions and are collected in the Notebook Glossary.</p>' +
+      '<h2 id="t-ss">Grade 4 Social Studies benchmarks</h2><p class="small g4sum" id="t-ss-sum">' + ssCovered.length + ' of ' + Object.keys(GRADE4_SS).length + ' Grade 4 Social Studies benchmarks are practiced in the playable chapters of Case 1 and Case 2.</p><div class="tscroll"><table class="bench ss"><thead><tr><th>Benchmark</th><th>Official wording</th><th>Where it is taught in the game</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<details class="notyet-box" id="t-ss-missing"><summary><b>Not covered yet (' + ssMissing.length + ')</b> — Grade 4 Social Studies benchmarks the game does not teach yet</summary>' + ssMissHtml + '</details>' +
+      '<h2 id="t-ela">Grade 4 ELA B.E.S.T. Reading and Vocabulary benchmarks</h2><p class="small g4sum" id="t-ela-sum">' + elaCovered.filter(function (c) { return c.indexOf("ELA.4.") === 0; }).length + ' of ' + Object.keys(GRADE4_ELA).filter(function (c) { return c.indexOf("ELA.4.") === 0; }).length + ' Grade 4 Reading/Vocabulary benchmarks are practiced' + (eUses["ELA.K12.EE.1.1"] ? ', plus ELA.K12.EE.1.1 (cite evidence)' : '') + '.</p><p class="small">Reading Room passages: “Coquina” (adapted NPS text), “Freedom at Fort Mose” and “Life at Mission San Luis” (written for this game from cited facts), a two-text set pairing a primary source (Adams-Onís Treaty, Art. II) with a secondary text, and in Case 2 “People of the Bay” and a Fort Brooke passage. Vocabulary words (dotted underline) open kid-friendly definitions and are collected in the Notebook Glossary.</p>' +
       '<div class="tscroll"><table class="bench ela"><thead><tr><th>Benchmark</th><th>Official wording</th><th>Where it is practiced (with Social Studies codes)</th></tr></thead><tbody>' + erows + '</tbody></table></div>' +
+      '<details class="notyet-box" id="t-ela-missing"><summary><b>Not covered yet (' + elaMissing.length + ')</b> — Grade 4 Reading/Vocabulary benchmarks the game does not practice yet</summary>' + elaMissHtml + '</details>' +
       '<h2>How the mechanics teach</h2><ul><li><b>Difficulty ramps by chapter.</b> Ch. 1 (warm-up): multiple choice, a 3-card order, select-all. Ch. 2: choose-the-evidence, typed answers, matching, map legend and scale. Ch. 3 (expert): comparing two texts, typed answers that need a reason, 5- and 7-card timelines, select-all with tricky distractors.</li>' +
       '<li><b>Detective ' + PARTNER_NAME + '</b> asks up to 3 guiding questions per problem and never gives the answer. After 4 wrong tries a “Show me” button appears so no one is stuck forever; that is logged as stuck.</li>' +
       '<li><b>Typed answers</b> are checked with a forgiving keyword match (ignores capitals, punctuation and small spelling slips).</li>' +
@@ -956,7 +964,7 @@
   function buildCsv(R) {
     var lines = [["student", "case", "started", "finished", "rank", "score", "question_id", "question", "type", "chapter", "ss_benchmarks", "ela_benchmarks", "tries", "hints", "first_try", "stuck", "used_show_me", "seconds", "wrong_answers"].join(",")];
     R.forEach(function (r) { Object.keys(r.log || {}).forEach(function (k) { var L = r.log[k], sc = (window.CASE && CASE.sceneOf && CASE.sceneOf(k)) || SCENES[k]; if (!sc || !L.tries) return;
-      lines.push([r.name, r.caseTitle || r.caseId || "", new Date(r.started).toISOString(), r.finished ? "yes" : "no", r.rank || "", r.score == null ? "" : r.score, k, strip(sc.title), qType(sc), sc.chapter, (sc.teaches || []).join(" "), (sc.ela || []).join(" "),
+      lines.push([r.name, r.caseTitle || r.caseId || "", new Date(r.started).toISOString(), r.finished ? "yes" : "no", r.rank || "", r.score == null ? "" : r.score, k, strip(sc.title), qType(sc), sc.chapter, grade4Codes(sc.teaches).join(" "), grade4Codes(sc.ela).join(" "),
         L.tries, L.hints, L.first ? "yes" : "no", L.stuck ? "yes" : "no", L.revealed ? "yes" : "no", Math.round((L.ms || 0) / 1000), (L.wrong || []).join(" | ")].map(csvCell).join(",")); }); });
     return lines.join("\n"); }
   function downloadCsv(R) { var blob = new Blob([buildCsv(R)], { type: "text/csv" }), a = document.createElement("a");

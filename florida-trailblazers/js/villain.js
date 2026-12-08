@@ -57,7 +57,7 @@ var HEIST = (function () {
     return pack || STOPS;
   }
   var CLUES_CASE2 = {
-    2:  { id: "c2tb", text: "A muddy paw print points east, across Tampa Bay." },
+    2:  { id: "c2tb", text: "A muddy paw print points northeast, across Tampa Bay." },
     4:  { id: "c4tb", text: "Someone asked a ranger about a wooden fort where a river meets the harbor." },
     6:  { id: "c6tb", text: "Minnow was seen watching the silver towers beside the river." },
     8:  { id: "c8tb", text: "Gator Gil asked for a street of brick cigar factories." },

@@ -347,3 +347,10 @@ button { font: inherit; color: inherit; }
 
 .map-svg .map-water, .map-svg .map-credit, .map-svg .map-title, .map-svg .legend, .map-svg .scalebar, .map-svg .compass { pointer-events: none; }
 .map-svg .map-key-btn, .map-svg .map-legend-pop.is-open { pointer-events: auto; }
+
+/* v12: Grade 4 coverage summary + "not covered yet" lists in the Teacher view */
+.teacher .g4sum { font-weight: 700; color: #1d3557; }
+.teacher .notyet-box { margin: .4rem 0 1.2rem; padding: .5rem .8rem; border: 1px dashed #b08b57; border-radius: 10px; background: #fffaf0; }
+.teacher .notyet-box summary { cursor: pointer; }
+.teacher .notyet { margin: .5rem 0 0; padding-left: 1.1rem; }
+.teacher .notyet li { margin: .25rem 0; line-height: 1.35; }

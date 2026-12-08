@@ -4,6 +4,16 @@ Generated on 2026-10-19 from `game-v2/js/facts.js`, `data.js`, `images.js` and `
 
 **44 claims** (the 38 from v1 plus 6 new ones: `coquinaFormed`, `cityGate`, `capital1824`, `historicCapitol`, `treaty1819`, `fortCarolineToday`). **0 open flags.** Both v1 flags were checked and resolved (see "Resolved v1 flags"). Every source is free and needs no login.
 
+## v12 (12.0-preview): Grade 4 only — read this first
+
+- **Grade 4 only.** All grade 3 benchmark tags were removed from both cases (Case 1, Case 2 playable chapters, and the Case 2 drafts for chapters 3–5). Grade 3 is now covered by the separate game *Postcard Patrol*. The full Grade 4 coverage table is in `STANDARDS_COVERAGE.md`.
+- **Standards read for v12:** *Florida's State Academic Standards – Social Studies, 2026* (Rule 6A-1.09401, F.A.C., Ref-19653), <https://flrules.org/gateway/reference.asp?No=Ref-19653>; same PDF on CPALMS: <https://cpalmsmediaprod.blob.core.windows.net/uploads/docs/standards/best/ss/ssstandards202607.pdf> (byte-identical to `case2-src/sources/ssstandards202607.pdf`, rechecked 2026-12-08), Grade 4 on PDF pages 30–37. *B.E.S.T. English Language Arts, 2025* (Ref-18865), <https://flrules.org/gateway/reference.asp?No=Ref-18865>; CPALMS copy <https://cpalmsmediaprod.blob.core.windows.net/uploads/docs/standards/best/la/bestela202511.pdf> (Grade 4 Reading/Vocabulary text matches; its page numbers differ by one, so the game cites flrules PDF pages 63, 64, 67). CPALMS course page for Grade 4 Social Studies: <https://www.cpalms.org/PreviewCourse/Preview/5021060>. `js/benchmarks.js` holds every Grade 4 SS benchmark (70) and every Grade 4 ELA Reading/Vocabulary benchmark (14) plus ELA.K12.EE.1.1, copied by `src/v12/extract.py` and checked word for word by `tools/test_grade4_v12.py`.
+- **Greek and Latin roots (ELA.4.V.1.2):** the new item uses *trans-* = "across" and *port* = "to carry" from the B.E.S.T. ELA appendix lists "Greek and Latin Roots, 3rd–5th Grade Sample List" (port: import, transportation) and "Common Prefixes" (trans-: transfer, transportation), PDF pp. 200–201 of Ref-18865.
+- **Date fix (Case 2 image):** *Tampa Bay on the Gulf of Mexico* (Gray & James, hand-colored lithograph) is dated **1837** by the Library of Congress (LCCN 96507236, <https://www.loc.gov/item/96507236/>) and by Wikimedia Commons. The LoC record quotes the State Library and Archives of Florida: "Lithographs of events in the Seminole War in Florida in 1835. Issued by T.F. Gray and James of Charleston, S.C., in 1837." v11 captioned it with the wrong year (1835). v12 says "A picture printed in 1837", the Fort Brooke scene says "This picture was printed in 1837, during the Seminole Wars", and the file is renamed `fort_brooke_1837.webp` (scene image and Local Flavor copy, plus thumbnails). Found by the Postcard Patrol fact check.
+- **New Case 2 claims** `seminoleOrigins` and `seminoleWhy` (Florida Memory, State Library and Archives of Florida, 4th-grade lesson "Seminole Origins and Migration into Florida", which names SS.4.A.3.8) back the new scene **Who Are the Seminoles?** (`fb1origins`). See Case 2 claims rows 51–52.
+- **Map clue:** the Weedon Island → Fort Brooke clue now says "to the NORTHEAST, about 12 miles". Check: Weedon Island Preserve (about 27.847° N, 82.616° W) to the Fort Brooke site at the mouth of the Hillsborough River (about 27.942° N, 82.455° W) is about 6.5 mi north and 9.8 mi east, a bearing of about 56° (northeast) and about 11.8 mi in a straight line. The Swamp Fox paw-print clue says "northeast" to match.
+- **Rewritten items (no new claims):** `fm2purpose` (Fort Mose) is now a summary question; `tl2b` (treaty texts) is now a text-features question about the note under Text A; `wi1transport` (Penny's note) is fiction used only for word study.
+
 ## New in v3 (read this first)
 v3 adds **no new historical claims to the Notebook**: every fact a player can earn in an interview, riddle or clue scene points to one of the sourced claims in the table below. Dialogue that restates history was checked against those claims:
 
@@ -110,21 +120,18 @@ Each year is backed by a claim above: 1513 `ponce1513`, 1565 `menendez1565`, 165
 ## ELA benchmark citations
 Wording is copied from Florida's State Academic Standards – B.E.S.T. English Language Arts, 2025 (Rule 6A-1.09401, F.A.C., Ref-18865): <https://flrules.org/gateway/reference.asp?No=Ref-18865>. Each code was checked against the text of that document (`src/ela/best2025.txt`, from the official PDF).
 
-| Code | Grade | PDF page | Used in scene(s) |
+| Code | Grade | PDF page | Used in Case 1 scene(s) |
 |---|---|---|---|
-| ELA.3.R.2.1 | 3 | 54 | tl2b |
-| ELA.3.R.2.2 | 3 | 54 | sa2read, sl4main |
-| ELA.3.R.2.3 | 3 | 54 | fm2purpose |
-| ELA.3.R.2.4 | 3 | 54 | fm2read |
-| ELA.3.R.3.3 | 3 | 55 | tl2 |
-| ELA.3.V.1.3 | 3 | 58 | sa2word, tl3 |
-| ELA.4.R.2.1 | 4 | 63 | sl4read |
+| ELA.4.R.2.1 | 4 | 63 | sl4read, tl2b |
 | ELA.4.R.2.2 | 4 | 63 | sa2read, sl4main |
 | ELA.4.R.2.3 | 4 | 63 | fm2author |
 | ELA.4.R.2.4 | 4 | 63 | fm2read |
+| ELA.4.R.3.2 | 4 | 64 | fm2purpose (summary, v12) |
 | ELA.4.R.3.3 | 4 | 64 | tl2 |
 | ELA.4.V.1.3 | 4 | 67 | sa2word, tl3 |
 | ELA.K12.EE.1.1 | K-12 | 10 | fm2read |
+
+v12 removed all grade 3 ELA codes. Case 2 ELA codes (ELA.4.R.2.2, ELA.4.R.2.4, ELA.4.V.1.2, ELA.4.V.1.3, ELA.K12.EE.1.1) are listed in `STANDARDS_COVERAGE.md`.
 
 ## Photo and map captions (also claims)
 Each caption was written from the source file's own description (Wikimedia Commons, Library of Congress, NPS, Florida Memory). Full credits are in CREDITS.md.
@@ -166,7 +173,7 @@ Each caption was written from the source file's own description (Wikimedia Commo
 | `map_sa` | Aerial photo map of St. Augustine, Fort Mose and Anastasia Island (USGS). | <https://www.usgs.gov/faqs/are-usgs-reportspublications-copyrighted> |
 
 ## Vocabulary definitions
-37 kid-friendly definitions in `js/vocab.js` are paraphrased from common dictionary meanings and the game's own sourced facts (for example, "council house" uses `councilHouse`). "Claim" is taught as a multiple-meaning word (ELA.3.V.1.3 / ELA.4.V.1.3).
+37 kid-friendly definitions in `js/vocab.js` are paraphrased from common dictionary meanings and the game's own sourced facts (for example, "council house" uses `councilHouse`). "Claim" is taught as a multiple-meaning word (ELA.4.V.1.3).
 
 ## Could not verify / judgment calls
 - **Mission San Luis watercolor (`sl_watercolor`)**: an artist's reconstruction (Florida Photographic Collection). It shows how the mission *may* have looked, and the game says so.
@@ -219,12 +226,12 @@ The claims below were written for Case 2 and are stored in `js/case2.js` (`CASE2
 
 Generated from `case2-src/case2.js` on 2026-11-22. The text below is the wording stored in CASE2_FACTS (shown in the Notebook and paraphrased in scenes).
 
-**50 claims, 11 flagged (⚠️) for a human check.** Sources were read during development; no paid or login-only sources are used.
+**52 claims (50 from v11 + 2 added in v12), 11 flagged (⚠️) for a human check.** Sources were read during development; no paid or login-only sources are used.
 
 ## Official standards sources
 
 - Social Studies wording was copied from *Florida's State Academic Standards – Social Studies, 2026* (Rule 6A-1.09401, F.A.C., Ref-19653): <https://flrules.org/gateway/reference.asp?No=Ref-19653>. A copy of the official PDF is saved at `case2-src/sources/ssstandards202607.pdf` (fetched 2026-11-22 from https://cpalmsmediaprod.blob.core.windows.net/uploads/docs/standards/best/ss/ssstandards202607.pdf).
-- ELA wording matches the Case 1 game file, copied from *Florida's State Academic Standards – B.E.S.T. English Language Arts, 2025* (Ref-18865): <https://flrules.org/gateway/reference.asp?No=Ref-18865>.
+- ELA wording (Grade 4 only since v12) comes from `GRADE4_ELA` in `js/benchmarks.js`, copied from *Florida's State Academic Standards – B.E.S.T. English Language Arts, 2025* (Ref-18865): <https://flrules.org/gateway/reference.asp?No=Ref-18865>.
 - Note on **SS.4.A.2.1**: the official 2026 text is simply "Compare Native American tribes in Florida." It does not list tribe names. Older CPALMS remarks and district pacing guides commonly list Tocobaga among example tribes (with Apalachee, Calusa, Tequesta, and Timucua). Teaching the Tocobaga under this benchmark is therefore aligned, but the example list is not in the 2026 clean document.
 - **SS.4.A.5.1** in the official 2026 wording explicitly names "the battles of Ft. Pickens, Olustee, Ft. Brooke, Natural Bridge."
 
@@ -296,6 +303,8 @@ Generated from `case2-src/case2.js` on 2026-11-22. The text below is the wording
 | 48 | `manateeSpecies` | The Florida manatee (Trichechus manatus latirostris) is a subspecies of the West Indian manatee. It is a large marine mammal that primarily eats plants, including seagrasses. Adults are typically about 9 to 10 feet long and often weigh around 1,000 pounds. People sometimes call manatees sea cows. | [draft] port: "Warm Water, Gentle Giants" | <https://www.fws.gov/species/florida-manatee-trichechus-manatus-latirostris> |  |
 | 49 | `manateeWarm` | Florida manatees cannot tolerate water colder than 68 degrees Fahrenheit for long. In winter they gather at warm-water sites such as natural springs, power-plant outfalls, and other warm basins. The U.S. Fish and Wildlife Service estimates that at least 8,350 manatees inhabit Florida. | [draft] port: "Warm Water, Gentle Giants" | <https://www.fws.gov/species/florida-manatee-trichechus-manatus-latirostris> |  |
 | 50 | `apolloBeach` | Tampa Electric's Big Bend Power Station in Apollo Beach circulates water from Tampa Bay for cooling and returns it to the bay warm. In winter, manatees gather in this warm water. The discharge canal is a state and federally designated manatee sanctuary, and the company operates a public Manatee Viewing Center. Manatees are most likely to be seen when the bay water drops below 68 degrees Fahrenheit. | [draft] port: "Warm Water, Gentle Giants" | <https://www.tampaelectric.com/company/mvc/> |  |
+| 51 | `seminoleOrigins` | By the mid-1700s, some Lower Creeks, who spoke the Muscogee language and lived in parts of today's Alabama and Georgia, started migrating into Florida and settled in North and Central Florida. Because they moved away from the rest of the Creeks, they became known as simanolis, "those who camp at a distance"; the Spanish called them cimarrons, or "runaways." The terms merged into "Seminole." | fortbrooke: "Who Are the Seminoles?" (v12) | <https://floridamemory.com/learn/classroom/learning-units/seminoles/lessonplans/4thgrade/4th-origins-notes.php><br><https://www.floridamemory.com/learn/classroom/learning-units/seminoles/> | Matches source (Florida Memory, State Library and Archives of Florida). |
+| 52 | `seminoleWhy` | The Seminoles separated from the Creeks for economic and political reasons: they wanted to be closer to land and game in Florida and to trade with the Spanish and the British. Over time they became politically independent from the Creeks. Escaped slaves who came to Florida in search of freedom joined them; known Black Seminole villages included Piliklakaha northeast of Tampa and Angola near Sarasota. | fortbrooke: "Who Are the Seminoles?" (v12) | <https://floridamemory.com/learn/classroom/learning-units/seminoles/lessonplans/4thgrade/4th-origins-notes.php> | Matches source. Kid text says "Some of their villages were near Tampa Bay." |
 
 ## Flagged items, please verify
 - **weedonCultureNote**: This nuance is recorded for teachers and FACT_CHECK. Kid-facing text says Native peoples lived at Weedon Island for thousands of years and left shell mounds, and does not call the site a Tocobaga capital.

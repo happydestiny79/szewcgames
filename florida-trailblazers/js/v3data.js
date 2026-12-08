@@ -94,7 +94,7 @@ var RIDDLES = {
   r1: { at: "fm1", teaches: ["SS.4.A.3.3"], fact: "oldest", note: "Ha! You'll never catch me, little detective. Try this riddle: Spain founded me in 1565, and I'm the oldest permanent European settlement in the continental United States. Which city did I just slip out of?",
     choices: [{ label: "St. Augustine", correct: true }, { label: "Tallahassee" }, { label: "Pensacola" }, { label: "Miami" }],
     hint: "Which city did you just visit, where Spain built the stone Castillo?", win: "Grr! Correct. St. Augustine, founded in 1565." },
-  r2: { at: "tl1", teaches: ["SS.4.G.1.2"], fact: "capital1824", note: "Still following me? Riddle number two: in what year was Tallahassee chosen as Florida's capital?",
+  r2: { at: "tl1", teaches: ["SS.4.A.1.1"], fact: "capital1824", note: "Still following me? Riddle number two: in what year was Tallahassee chosen as Florida's capital?",
     choices: [{ label: "1565" }, { label: "1704" }, { label: "1824", correct: true }, { label: "1513" }],
     hint: "Florida became a United States territory in 1821. The capital was chosen a few years AFTER that. Which choice is only a few years later than 1821?", win: "Hmph! 1824 is right." },
   r3: { at: "deduce", teaches: ["SS.4.A.3.7"], fact: "flags", note: "Last riddle, and then I'm gone forever! Spain, France and which other nation all wanted to control Florida before it became part of the United States?",
