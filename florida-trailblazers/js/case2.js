@@ -20,7 +20,7 @@ var CASE2_META = {
   id: "case2",
   title: "The Cigar Box Code",
   subtitle: "Tampa Bay and Ybor City",
-  version: "11.0-preview (first playable)",
+  version: "12.0-preview (first playable, Grade 4 only)",
   cover: "art/webp/case2_cover.webp",
   pennyScene: "art/webp/penny_tampa.webp",
   thief: "penny",
@@ -46,7 +46,7 @@ var CASE2_CLUES = {
   c2_purple:  { kind: "suspect", text: "A purple ink smudge on the empty exhibit case. The thief still writes in PURPLE ink." },
   c2_umbrella:{ kind: "suspect", text: "A visitor saw someone hurry out with a RED UMBRELLA and a small wooden box." },
   c2_mounds:  { kind: "place", text: "Thief's note on the empty case: \"Start where the bay keeps its oldest stories, in the mounds by the water.\"" },
-  c2_river:   { kind: "place", text: "A new scrap of the code: \"Cross the bay EAST, to the place where a river meets the harbor. A wooden fort once stood guard there.\"" },
+  c2_river:   { kind: "place", text: "A new scrap of the code: \"Cross the bay to the NORTHEAST, about 12 miles, to the place where a river meets the harbor. A wooden fort once stood guard there.\"" },
   c2_minarets:{ kind: "place", text: "A bus ticket stub and a doodle of a pointed silver tower: \"Look for the silver minarets beside the river.\"" },
   c2_ybor:    { kind: "place", text: "Part of the label's hidden message: \"Where people from three countries built a city of brick, bread, and boxes.\"" },
   c2_port:    { kind: "place", text: "Last line of the code: \"Follow the ships to the deepwater port. The rest of the message leaves with the tide.\"" }
@@ -72,7 +72,7 @@ var CASE2_VOCAB = {
   colonization: { word: "colonization", match: ["colonization", "colonize"], def: "When a country sends people to take control of land far away and rule it." },
   disease:      { word: "disease", match: ["disease", "diseases"], def: "A sickness. Some diseases from Europe spread to Native people who had no protection against them." },
   territory:    { word: "territory", match: ["territory"], def: "Land owned and ruled by a country, but not yet a state. Florida became a U.S. territory in 1821 and a state in 1845." },
-  fort:         { word: "fort", match: ["fort", "forts"], img: "fort_brooke_1835", def: "A strong place with buildings and, often, walls or guns, built to protect people or a harbor." },
+  fort:         { word: "fort", match: ["fort", "forts"], img: "fort_brooke_1837", def: "A strong place with buildings and, often, walls or guns, built to protect people or a harbor." },
   harbor:       { word: "harbor", match: ["harbor"], def: "A sheltered place on the coast where ships can safely stop." },
   blockade:     { word: "blockade", match: ["blockade", "blockaded"], def: "When ships or soldiers stop other ships from going in or out of a port." },
   railroad:     { word: "railroad", match: ["railroad", "railroads", "railway"], def: "A system of trains and tracks that can move people and goods far and fast." },
@@ -95,38 +95,7 @@ var CASE2_VOCAB = {
 
 };
 
-var CASE2_BENCHMARKS = {
-  "SS.3.A.1.1": "Analyze primary and secondary sources.",
-  "SS.3.A.1.3": "Define terms related to the social sciences.",
-  "SS.3.E.1.1": "Give examples of how scarcity results in trade.",
-  "SS.3.E.1.3": "Recognize that buyers and sellers interact to exchange goods and services through the use of trade or money.",
-  "SS.3.G.1.1": "Use thematic maps, tables, charts, graphs, and photos to analyze geographic information.",
-  "SS.3.G.1.2": "Review basic map elements (coordinate grid, cardinal and intermediate directions, title, compass rose, scale, key or legend with symbols).",
-  "SS.3.G.2.5": "Identify natural and man-made landmarks in the United States, Canada, Mexico, and the Caribbean.",
-  "SS.3.G.3.2": "Describe the natural resources in the United States, Canada, Mexico, and the Caribbean.",
-  "SS.3.G.4.1": "Explain how the environment influences settlement patterns in the United States, Canada, Mexico, and the Caribbean.",
-  "SS.3.G.4.2": "Identify the cultures that have settled the United States, Canada, Mexico, and the Caribbean.",
-  "SS.3.G.4.4": "Identify contributions from various ethnic groups to the United States.",
-  "SS.4.A.1.1": "Analyze primary and secondary resources to identify significant individuals and events throughout Florida history.",
-  "SS.4.A.2.1": "Compare Native American tribes in Florida.",
-  "SS.4.A.3.1": "Identify explorers who came to Florida and the motivations for their expeditions.",
-  "SS.4.A.3.2": "Describe causes and effects of European colonization on the Native American tribes of Florida.",
-  "SS.4.A.3.9": "Explain how Florida (Adams-Onis Treaty) became a United States territory.",
-  "SS.4.A.3.10": "Identify the causes and effects of the Seminole Wars.",
-  "SS.4.A.4.1": "Explain the effects of technological advances on Florida.",
-  "SS.4.A.4.2": "Describe pioneer life in Florida.",
-  "SS.4.A.5.1": "Describe Florida’s involvement (secession, blockades of ports, the battles of Ft. Pickens, Olustee, Ft. Brooke, Natural Bridge, food supply) in the Civil War.",
-  "SS.4.A.6.1": "Describe the economic development of Florida’s major industries.",
-  "SS.4.A.6.2": "Summarize contributions that immigrant groups made to Florida.",
-  "SS.4.A.6.3": "Describe the contributions of significant individuals to Florida.",
-  "SS.4.A.6.4": "Describe effects of the Spanish American War on Florida.",
-  "SS.4.A.9.1": "Utilize timelines to sequence key events in Florida history.",
-  "SS.4.E.1.1": "Identify entrepreneurs from various demographic backgrounds who have influenced Florida and local economy.",
-  "SS.4.E.1.2": "Explain Florida’s role in the national and international economy and the conditions that attract businesses to the state.",
-  "SS.4.G.1.1": "Identify physical features of Florida.",
-  "SS.4.G.1.2": "Locate and label cultural features on a Florida map.",
-  "SS.4.G.1.4": "Interpret political and physical maps using map elements (title, compass rose, cardinal directions, intermediate directions, symbols, legend, scale, longitude, latitude)."
-};
+/* CASE2_BENCHMARKS and CASE2_ELA_BENCHMARKS are computed at the end of this file from the Grade 4 lists in benchmarks.js. */
 
 var CASE2_BENCHMARK_SOURCE = {
   title: "Florida's State Academic Standards – Social Studies, 2026 (Rule 6A-1.09401, F.A.C., Ref-19653)",
@@ -134,26 +103,10 @@ var CASE2_BENCHMARK_SOURCE = {
   pdf: "https://cpalmsmediaprod.blob.core.windows.net/uploads/docs/standards/best/ss/ssstandards202607.pdf",
   note: "Exact wording above was copied from the official 2026 PDF (downloaded 2026-11-22 into case2-src/sources/). The 2026 document does not list tribe-name examples under SS.4.A.2.1; older CPALMS remarks and district pacing guides list Tocobaga among example tribes (with Apalachee, Calusa, Tequesta, and Timucua). SS.4.A.5.1 names the battle of Ft. Brooke in the official wording."
 };
-
-var CASE2_ELA_BENCHMARKS = {
-  "ELA.3.R.2.1": { grade: 3, text: "Explain how text features contribute to meaning and identify the text structures of chronology, comparison, and cause/effect in texts." },
-  "ELA.3.R.2.2": { grade: 3, text: "Identify the central idea and explain how relevant details support that idea in a text." },
-  "ELA.3.R.2.3": { grade: 3, text: "Explain the development of an author’s purpose in an informational text." },
-  "ELA.3.R.2.4": { grade: 3, text: "Identify an author’s claim and explain how an author uses evidence to support the claim." },
-  "ELA.3.V.1.3": { grade: 3, text: "Use context clues, figurative language, word relationships, reference materials, and/or background knowledge to determine the meaning of multiple-meaning and unknown words and phrases, appropriate to grade level." },
-  "ELA.4.R.2.1": { grade: 4, text: "Explain how text features contribute to the meaning and identify the text structures of problem/solution, sequence, and description in texts." },
-  "ELA.4.R.2.2": { grade: 4, text: "Explain how relevant details support the central idea, implied or explicit." },
-  "ELA.4.R.2.3": { grade: 4, text: "Explain an author’s perspective toward a topic in an informational text." },
-  "ELA.4.R.2.4": { grade: 4, text: "Explain an author’s claim and the reasons and evidence used to support the claim." },
-  "ELA.4.R.3.3": { grade: 4, text: "Compare and contrast accounts of the same event using primary and/or secondary sources." },
-  "ELA.4.V.1.3": { grade: 4, text: "Use context clues, figurative language, word relationships, reference materials, and/or background knowledge to determine the meaning of multiple-meaning and unknown words and phrases, appropriate to grade level." },
-  "ELA.K12.EE.1.1": { grade: "K-12", text: "Cite evidence to explain and justify reasoning." }
-};
-
 var CASE2_ELA_SOURCE = {
   title: "Florida's State Academic Standards – B.E.S.T. English Language Arts, 2025 (Rule 6A-1.09401, F.A.C., Ref-18865)",
   url: "https://flrules.org/gateway/reference.asp?No=Ref-18865",
-  note: "Wording matches the Case 1 game file js/benchmarks.js, which copied it from the official 2025 B.E.S.T. ELA document."
+  note: "Grade 4 only. Wording comes from GRADE4_ELA in js/benchmarks.js, copied from the official 2025 B.E.S.T. ELA document."
 };
 
 var CASE2_SRC = {
@@ -164,6 +117,8 @@ var CASE2_SRC = {
   flDepWeedon: "https://floridadep.gov/sites/default/files/Item%2006%20Weedon%20Island%20Preserve%20MP_0.pdf",
   ochpBrooke: "https://info.flheritage.com/maritime-trail/forts/fort.cfm?name=Fort_Brooke",
   tbhcBrooke: "https://tampabayhistorycenter.org/exhibit/replacing-fort-brooke/",
+  fmSeminoleOrigins: "https://floridamemory.com/learn/classroom/learning-units/seminoles/lessonplans/4thgrade/4th-origins-notes.php",
+  fmSeminoles: "https://www.floridamemory.com/learn/classroom/learning-units/seminoles/",
   cityTampa: "https://www.tampa.gov/info/tampa-history",
   plantChron: "https://www.plantmuseum.com/discover/learn/chronology",
   plantHist: "https://www.plantmuseum.com/about/history",
@@ -204,6 +159,8 @@ var CASE2_FACTS = {
   state1845: { text: "Florida became a state in 1845.", src: [CASE2_SRC.dosBrief] },
   fortBrooke1824: { text: "In 1824, Colonel George Mercer Brooke of the U.S. Army established a major military post on the Hillsborough River at Tampa Bay. It became known as Fort Brooke.", src: [CASE2_SRC.ochpBrooke, CASE2_SRC.tbhcBrooke, CASE2_SRC.cityTampa], flag: "The Tampa Bay History Center has used the date January 22, 1824. Other accounts describe a camp in early January 1824 that was later named Fort Brooke. Kid-facing text uses the year 1824." },
   fortBrookeBuildings: { text: "By 1829, Fort Brooke included a guardhouse, barracks, storehouses, a blockhouse, a powder magazine, stables, and a wharf.", src: [CASE2_SRC.ochpBrooke] },
+  seminoleOrigins: { text: "By the mid-1700s, some Lower Creeks, who spoke the Muscogee language and lived in parts of today's Alabama and Georgia, started migrating into Florida and settled in North and Central Florida. Because they moved away from the rest of the Creeks, they became known as simanolis, \"those who camp at a distance\"; the Spanish called them cimarrons, or \"runaways.\" The terms merged into \"Seminole.\"", src: [CASE2_SRC.fmSeminoleOrigins, CASE2_SRC.fmSeminoles] },
+  seminoleWhy: { text: "The Seminoles separated from the Creeks for economic and political reasons: they wanted to be closer to land and game in Florida and to trade with the Spanish and the British. Over time they became politically independent from the Creeks. Escaped slaves who came to Florida in search of freedom joined them; known Black Seminole villages included Piliklakaha northeast of Tampa and Angola near Sarasota.", src: [CASE2_SRC.fmSeminoleOrigins] },
   seminoleWarsHQ: { text: "Fort Brooke was a prominent U.S. Army headquarters during the Seminole Wars of 1835–1842 and 1855–1858. During the Second Seminole War (1835–1842), more than 40,000 soldiers passed through the fort.", src: [CASE2_SRC.ochpBrooke] },
   dade1835: { text: "In late December 1835, U.S. troops leaving Fort Brooke on the road toward Fort King were attacked in a battle often called Dade's Battle. It was an early fight of the Second Seminole War. In 1836, Seminole fighters laid siege to Fort Brooke for almost a month.", src: [CASE2_SRC.ochpBrooke, CASE2_SRC.flMemorySeminole], flag: "Kid-facing text does not use the word \"massacre.\" Florida Memory and Florida OCHP are the sources. Causes of the Seminole Wars (land, trade, and the U.S. demand that Seminoles leave Florida or return people who had escaped slavery) are treated briefly and factually for grade 4." },
   seminoleRemoval: { text: "During and after the Seminole Wars, the U.S. government forced many Seminole people to leave Florida. Some were held at Fort Brooke and sent west. A smaller number of Seminoles remained in Florida.", src: [CASE2_SRC.flMemorySeminole] },
@@ -316,7 +273,7 @@ var CASE2_SCENES = {
 
   /* ===================== CHAPTER 1: WEEDON ISLAND (warm-up) ===================== */
   wi1: { loc: "weedon", img: "weedon_boardwalk", chapter: 1, speaker: "Ranger Marisol", title: "Welcome to Weedon Island",
-    teaches: ["SS.4.G.1.1", "SS.3.G.4.1"], facts: ["weedonPreserve", "weedonBoardwalks"],
+    teaches: ["SS.4.G.1.1"], facts: ["weedonPreserve", "weedonBoardwalks"],
     text: ["Welcome to <b>Weedon Island Preserve</b> in north St. Petersburg! This is a wide natural area of about <b>3,000 acres</b> on <b>Tampa Bay</b>.",
            "Boardwalks let us walk above the wet ground and the <b>mangroves</b> without hurting the plants.",
            "Indigenous peoples lived on this shoreline for <b>thousands of years</b>. If Penny followed the note about \"mounds by the water,\" she started here. Where do you want to look first?"],
@@ -324,7 +281,7 @@ var CASE2_SCENES = {
               { label: "Ask about the shell mounds", next: "wi1mound" }] },
 
   wi1bay: { loc: "weedon", img: "weedon_bay", chapter: 1, speaker: "Ranger Marisol", title: "A Bay with a Story",
-    teaches: ["SS.4.G.1.1", "SS.3.G.1.1"], facts: ["weedonPreserve"],
+    teaches: ["SS.4.G.1.1"], facts: ["weedonPreserve"],
     text: ["From the observation tower you can see <b>mangrove islands</b> and the open water of <b>Tampa Bay</b>.",
            "A <b>bay</b> is a wide area of coastal water, partly wrapped by land. Tampa Bay is one of Florida's most important harbors.",
            "People have always come here because the bay gives food, shelter for boats, and a path to the Gulf. The environment helped shape where people settled."],
@@ -338,14 +295,14 @@ var CASE2_SCENES = {
     choices: [{ label: "Who were the Tocobaga?", next: "wi1tocobaga" }] },
 
   wi1tocobaga: { loc: "weedon", img: "tocobaga_mound", chapter: 1, speaker: "Ranger Marisol", title: "The Tocobaga of Safety Harbor",
-    teaches: ["SS.4.A.2.1", "SS.3.G.2.5"], facts: ["tocobagaCapital", "tocobagaMound", "tocobagaFood", "tocobagaDates"],
+    teaches: ["SS.4.A.2.1"], facts: ["tocobagaCapital", "tocobagaMound", "tocobagaFood", "tocobagaDates"],
     text: ["The mounds here are very old. The <b>Tocobaga</b> people, who lived around Tampa Bay later, built their <b>main town</b> a short way <b>north</b>, at today's <b>Safety Harbor</b>.",
            "At Philippe Park you can still see their <b>temple mound</b>, the largest remaining mound around the bay. It was made of shell and sand. A building once stood on top, and a ramp likely led to a plaza.",
            "The Tocobaga got much of their food from the coastal bays. They made many tools from bone and shell. Archaeologists believe they lived at that town from about <b>900 A.D.</b> until the late <b>1600s</b>."],
     choices: [{ label: "Compare Florida's Native tribes", next: "wi1compare" }] },
 
   wi1compare: { loc: "weedon", img: "tocobaga_mound", chapter: 1, speaker: "Ranger Marisol", title: "Not One Story — Many Peoples", type: "q",
-    teaches: ["SS.4.A.2.1"], facts: ["compareTribes"], ela: ["ELA.3.R.2.1"],
+    teaches: ["SS.4.A.2.1"], facts: ["compareTribes"],
     text: ["Florida's Native peoples were not all the same. Comparing them is an important grade 4 skill.",
            "The <b>Tocobaga</b> lived around Tampa Bay and relied on fish and shellfish. The <b>Timucua</b> lived in northeast Florida, near today's St. Augustine. The <b>Apalachee</b> lived near today's Tallahassee, farmed crops, and met in a large <b>council house</b>."],
     q: { kind: "match", prompt: "Match each Native people to the detail that best fits them.",
@@ -359,7 +316,7 @@ var CASE2_SCENES = {
             "Which group had a huge round council house at Mission San Luis?"], next: "wi1read" },
 
   wi1read: { loc: "weedon", img: "weedon_boardwalk", chapter: 1, title: "Reading Room: Central Idea", type: "q", passage: "p_baypeoples",
-    teaches: ["SS.4.A.2.1", "SS.4.A.1.1"], ela: ["ELA.3.R.2.2", "ELA.4.R.2.2", "ELA.K12.EE.1.1"],
+    teaches: ["SS.4.A.2.1", "SS.4.A.1.1"], ela: ["ELA.4.R.2.2", "ELA.K12.EE.1.1"],
     text: ["Ranger Marisol says: \"Good detectives also know how to find the <b>central idea</b> of a text.\""],
     q: { kind: "mc", prompt: "What is the central idea of \"People of the Bay\"?",
       choices: [
@@ -372,7 +329,7 @@ var CASE2_SCENES = {
             "Which choice talks about Native peoples of Tampa Bay and about comparing groups?"], next: "wi1word" },
 
   wi1word: { loc: "weedon", img: "weedon_mangrove", chapter: 1, title: "Word Work: Midden", type: "q",
-    teaches: ["SS.3.A.1.3"], ela: ["ELA.3.V.1.3", "ELA.4.V.1.3"], facts: ["weedonMiddens"],
+    teaches: ["SS.4.A.2.1"], ela: ["ELA.4.V.1.3"], facts: ["weedonMiddens"],
     text: ["A hard word popped up: <b>midden</b>. Use the sentence around it to help."],
     q: { kind: "mc", prompt: "In this case, a shell midden is best described as:",
       choices: [
@@ -416,31 +373,46 @@ var CASE2_SCENES = {
   wi1clue: { loc: "weedon", img: "green_heron", chapter: 1, speaker: "You", title: "A Scrap in the Palmetto",
     clue: "c2_river",
     text: ["At the end of the boardwalk, a green heron watches the shallows. Tucked under a palmetto, you find another scrap of purple writing.",
-           "It says: \"Cross the bay <b>EAST</b>, to the place where a <b>river meets the harbor</b>. A wooden <b>fort</b> once stood guard there.\"",
+           "It says: \"Cross the bay to the <b>NORTHEAST</b>, about <b>12 miles</b>, to the place where a <b>river meets the harbor</b>. A wooden <b>fort</b> once stood guard there.\"",
            "<b>New clue in your Notebook!</b> Penny is heading for the mouth of the Hillsborough River — the site of old Fort Brooke, in today's Tampa."],
-    choices: [{ label: "Open the map and go", next: "wi1map" }] },
+    choices: [{ label: "Read the back of the scrap", next: "wi1transport" }] },
+
+  wi1transport: { loc: "weedon", img: "green_heron", chapter: 1, title: "Word Work: Word Parts", type: "q",
+    ela: ["ELA.4.V.1.2"],
+    text: ["On the back of the scrap, Penny wrote one more line: \"I will <b>transport</b> the box across the bay before the detectives wake up.\"",
+           "Big words are often built from smaller parts. The prefix <b>trans-</b> means <i>across</i>. The Latin root <b>port</b> means <i>to carry</i>."],
+    q: { kind: "mc", prompt: "Use the word parts. What does <b>transport</b> mean?",
+      choices: [
+        { label: "To carry something from one place to another", correct: true, feedback: "Yes! trans- (across) + port (to carry) = to carry across. You can find the same root in import and transportation." },
+        { label: "To hide something under the ground", feedback: "Does trans- or port mean hide? Look at the two word parts again." },
+        { label: "To paint something a new color", feedback: "Neither word part is about color. What does port mean?" },
+        { label: "To wait in one place", feedback: "Penny is not staying put. What does trans- mean?" }
+      ] },
+    hints: ["What does the prefix trans- mean?",
+            "What does the root port mean?",
+            "If you put \"across\" and \"to carry\" together, what kind of action is that?"], next: "wi1map" },
 
   wi1map: { loc: "weedon", type: "map", target: "fortbrooke", chapter: 1, title: "Travel: Across the Bay",
-    teaches: ["SS.4.G.1.2", "SS.4.G.1.4", "SS.3.G.1.2"],
-    text: "Read your clue: cross the bay EAST, to the place where a river meets the harbor. Tap your next stop on the map.",
-    hints: ["Find the compass rose. Which way is east?",
-            "Which marker sits on the east side of Tampa Bay, at a river mouth?",
+    teaches: ["SS.4.G.1.2", "SS.4.G.1.4"],
+    text: "Read your clue: cross the bay to the NORTHEAST, about 12 miles, to the place where a river meets the harbor. Use the compass rose and the scale bar to find it, then tap your next stop on the map.",
+    hints: ["Find NE on the compass rose. Is it between north and east, or between south and west?",
+            "The scale bar shows 10 miles. Which marker is a little more than one scale bar away, up and to the right of Weedon Island?",
             "Is there a pin labeled Tampa (Fort Brooke)?"],
     travel: { coins: 4, days: 0, energy: 1, how: "You ride a causeway across Tampa Bay (−1 energy, 4 coins)." }, next: "fb1" },
 
   /* ===================== CHAPTER 2: FORT BROOKE (getting harder) ===================== */
   fb1: { loc: "fortbrooke", img: "tampa_skyline", chapter: 2, speaker: "Guide Lina", title: "Where a Fort Once Stood",
-    teaches: ["SS.4.G.1.2", "SS.3.G.2.5"], facts: ["fortGone"],
+    teaches: ["SS.4.G.1.2"], facts: ["fortGone"],
     text: ["Welcome to downtown Tampa! I'm Guide Lina from the riverfront. Look around: glass buildings, a busy harbor, a river.",
            "It is hard to imagine, but <b>Fort Brooke</b> once stood right near here, at the mouth of the <b>Hillsborough River</b>.",
            "The wooden fort is gone. The city grew on top of it. If we want to find Penny — and the truth — we have to read the land, and some old pictures."],
     choices: [{ label: "How did the fort begin?", next: "fb1founding" }] },
 
-  fb1founding: { loc: "fortbrooke", img: "fort_brooke_1835", chapter: 2, speaker: "Guide Lina", title: "1824: A Post on the Harbor", type: "q",
+  fb1founding: { loc: "fortbrooke", img: "fort_brooke_1837", chapter: 2, speaker: "Guide Lina", title: "1824: A Post on the Harbor", type: "q",
     teaches: ["SS.4.A.3.9", "SS.4.A.4.2"], facts: ["territory1821", "state1845", "fortBrooke1824", "fortBrookeBuildings"],
     text: ["In <b>1821</b>, Florida became a <b>United States territory</b> after the Adams-Onís Treaty with Spain. Florida became a <b>state</b> in <b>1845</b>.",
            "In <b>1824</b>, Colonel <b>George Mercer Brooke</b> established this Army post to guard the harbor. By 1829 it had barracks, storehouses, a blockhouse, a powder magazine, stables, and a wharf.",
-           "This 1835 picture is a <b>primary source</b>. It shows tents, wooden buildings, and soldiers at Fort Brooke."],
+           "This picture was printed in <b>1837</b>, during the Seminole Wars. It is a <b>primary source</b>. It shows tents, wooden buildings, and soldiers at Fort Brooke."],
     q: { kind: "mc", prompt: "When did Colonel George Mercer Brooke establish Fort Brooke?",
       choices: [
         { label: "1824", correct: true, feedback: "Yes. The fort was established in 1824, soon after Florida became a U.S. territory." },
@@ -449,7 +421,24 @@ var CASE2_SCENES = {
       ] },
     hints: ["Look at the year next to Colonel Brooke's name.",
             "Was the fort built before or after Florida became a U.S. territory in 1821?",
-            "The year is in the 1820s."], next: "fb1seminole" },
+            "The year is in the 1820s."], next: "fb1origins" },
+
+  fb1origins: { loc: "fortbrooke", img: "hillsborough_river", chapter: 2, speaker: "Guide Lina", title: "Who Are the Seminoles?", type: "q",
+    teaches: ["SS.4.A.3.8"], facts: ["seminoleOrigins", "seminoleWhy"],
+    text: ["Before we learn about the Seminole Wars, we need to know who the <b>Seminoles</b> are and how they came to Florida.",
+           "By the middle of the <b>1700s</b>, some <b>Creek</b> people, who spoke the <b>Muscogee</b> language, began to <b>migrate</b> (move) south from today's Georgia and Alabama into North and Central Florida.",
+           "They moved to be closer to Florida's <b>land and game</b> (animals to hunt) and to <b>trade</b> with the Spanish and the British. Over time they became their own independent people. Their name comes from words that mean \"those who camp at a distance\" and \"runaways.\"",
+           "People who had escaped slavery also came to Florida in search of freedom and joined them. Some of their villages were near Tampa Bay."],
+    q: { kind: "mc", prompt: "According to Guide Lina, <b>why</b> did Creek people migrate into Florida and become the Seminoles?",
+      choices: [
+        { label: "To be closer to Florida's land and game, and to trade with the Spanish and the British", correct: true, feedback: "Yes. They wanted land, animals to hunt, and trade. Over time they became an independent people: the Seminoles." },
+        { label: "To work in the cigar factories of Ybor City", feedback: "Ybor City's factories opened in the 1880s, more than 100 years later." },
+        { label: "Because the U.S. Army sent them to build Fort Brooke", feedback: "Fort Brooke was built by the U.S. Army in 1824, long after the Seminoles formed." },
+        { label: "To visit the Tampa Bay Hotel", feedback: "The hotel opened in 1891, much later." }
+      ] },
+    hints: ["Which reasons does Guide Lina give for moving?",
+            "Were the cigar factories or the hotel built in the 1700s?",
+            "Which choice talks about land, animals to hunt, and trade?"], next: "fb1seminole" },
 
   fb1seminole: { loc: "fortbrooke", img: "fort_brooke_oaks", chapter: 2, speaker: "Guide Lina", title: "The Seminole Wars", type: "q",
     teaches: ["SS.4.A.3.10"], facts: ["seminoleWarsHQ", "dade1835", "seminoleRemoval"],
@@ -481,7 +470,7 @@ var CASE2_SCENES = {
             "The year is in the 1840s, before the railroad.",
             "It is 1848, not 1887. 1887 is the later city charter."], next: "fb1civilwar" },
 
-  fb1civilwar: { loc: "fortbrooke", img: "fort_brooke_1835", chapter: 2, speaker: "Guide Lina", title: "The Civil War Comes to the Harbor", type: "q",
+  fb1civilwar: { loc: "fortbrooke", img: "fort_brooke_1837", chapter: 2, speaker: "Guide Lina", title: "The Civil War Comes to the Harbor", type: "q",
     teaches: ["SS.4.A.5.1"], facts: ["civilWarBrooke"],
     text: ["During the <b>Civil War</b>, Union ships <b>blockaded</b> Florida ports, including Tampa Bay. A blockade tries to stop ships from bringing goods in or out.",
            "In <b>October 1863</b>, Union gunboats fired on Fort Brooke, and a landing party later burned Confederate supply ships on the river. This fighting is called the <b>Battle of Fort Brooke</b>.",
@@ -497,7 +486,7 @@ var CASE2_SCENES = {
             "Look for the choice that mentions 1863 and supply ships."], next: "fb1read" },
 
   fb1read: { loc: "fortbrooke", img: "tampa_skyline", chapter: 2, title: "Reading Room: Claim and Evidence", type: "q", passage: "p_fortbrooke",
-    teaches: ["SS.4.A.1.1", "SS.4.A.5.1"], ela: ["ELA.3.R.2.4", "ELA.4.R.2.4", "ELA.K12.EE.1.1"],
+    teaches: ["SS.4.A.1.1", "SS.4.A.5.1"], ela: ["ELA.4.R.2.4", "ELA.K12.EE.1.1"],
     text: ["Guide Lina says: \"A claim needs evidence. Let's practice.\""],
     q: { kind: "evidence", claim: "The place where downtown Tampa stands today has a long military and harbor history.",
       prompt: "Tap the <b>TWO</b> sentences that give the best evidence for this claim. Then tap <b>Check</b>.", correct: [0, 7], pick: 2,
@@ -570,7 +559,7 @@ var CASE2_SCENES_DRAFT = {
     hints: ["Look at the first sentence.", "Which invention uses trains and tracks?", "The year is 1884."], next: "ph2" },
 
   ph2: { draft: true, loc: "plant", img: "hotel_minarets", chapter: 3, speaker: "Guide Lina", title: "A Palace of Silver Minarets", type: "q",
-    teaches: ["SS.4.A.6.1", "SS.4.A.6.3", "SS.3.G.2.5"], facts: ["hotelDates", "hotelBuilding", "hotelToday"],
+    teaches: ["SS.4.A.6.1", "SS.4.A.6.3"], facts: ["hotelDates", "hotelBuilding", "hotelToday"],
     text: ["Plant opened the <b>Tampa Bay Hotel</b> on <b>February 5, 1891</b>, to attract winter visitors. The cornerstone had been laid in 1888.",
            "The red-brick building has more than <b>500 rooms</b>, five stories, and famous silver <b>minarets</b>. Today it is <b>Plant Hall</b> at the University of Tampa, with a museum in the south wing."],
     q: { kind: "typed", prompt: "Type the year the Tampa Bay Hotel opened to visitors:",
@@ -578,9 +567,9 @@ var CASE2_SCENES_DRAFT = {
       feedback: "Yes — February 5, 1891." },
     hints: ["Look for February 5 and a year.", "It is just after 1890.", "The year is 1891."], next: "ph3" },
 
-  ph3: { draft: true, loc: "plant", img: "hotel_exterior", chapter: 3, title: "Reading Room: Cause and Effect", type: "q", passage: "p_plant",
-    teaches: ["SS.4.A.4.1"], ela: ["ELA.3.R.2.1", "ELA.4.R.2.2"],
-    text: ["This passage is organized as a chain of causes and effects."],
+  ph3: { draft: true, loc: "plant", img: "hotel_exterior", chapter: 3, title: "Reading Room: What Changed?", type: "q", passage: "p_plant",
+    teaches: ["SS.4.A.4.1"], ela: ["ELA.4.R.2.2"],
+    text: ["This passage tells how one new technology changed a whole town."],
     q: { kind: "mc", prompt: "According to the passage, what was one effect of Plant bringing the railroad to Tampa?",
       choices: [
         { label: "People, mail, and goods could move much faster, and the town grew", correct: true, feedback: "Yes. The railroad was a cause; faster travel and growth were effects." },
@@ -628,7 +617,7 @@ var CASE2_SCENES_DRAFT = {
     next: "yc2" },
 
   yc2: { draft: true, loc: "ybor", img: "centro_espanol", chapter: 4, speaker: "Guide Lina", title: "Many Homelands, One Neighborhood", type: "q",
-    teaches: ["SS.4.A.6.2", "SS.3.G.4.2", "SS.3.G.4.4"], facts: ["yborImmigrants", "yborClubs"],
+    teaches: ["SS.4.A.6.2"], facts: ["yborImmigrants", "yborClubs"],
     text: ["Immigrants from <b>Cuba</b>, <b>Spain</b>, and <b>Italy</b> made Ybor City their home. There were also German, Romanian Jewish, and Chinese neighbors. About <b>15 percent</b> of the first wave of Cuban immigrants were <b>Afro-Cuban</b>.",
            "People built <b>mutual-aid clubs</b> — El Centro Español, the Centro Asturiano, the Círculo Cubano, L'Unione Italiana, and La Unión Martí-Maceo — to share the cost of doctors and to gather as a community."],
     q: { kind: "multi", prompt: "Select <b>ALL</b> the immigrant groups the passage names as making Ybor City their home.",
@@ -643,7 +632,7 @@ var CASE2_SCENES_DRAFT = {
     next: "yc3" },
 
   yc3: { draft: true, loc: "ybor", img: "ybor_workers", chapter: 4, title: "Reading Room: The Lector", type: "q", passage: "p_lector",
-    teaches: ["SS.4.A.6.2", "SS.4.A.1.1"], ela: ["ELA.3.R.2.2", "ELA.4.R.2.4"], facts: ["yborLector", "yborCapital"],
+    teaches: ["SS.4.A.6.2", "SS.4.A.1.1"], ela: ["ELA.4.R.2.4", "ELA.K12.EE.1.1"], facts: ["yborLector", "yborCapital"],
     text: ["Workers hired a reader, <b>el lector</b>, to read newspapers and books out loud during the workday."],
     q: { kind: "evidence", claim: "Ybor City's factory workers found ways to learn and to help one another, not only to make a product.",
       prompt: "Tap the <b>TWO</b> sentences that best support this claim. Then tap <b>Check</b>.", correct: [2, 4], pick: 2,
@@ -651,7 +640,7 @@ var CASE2_SCENES_DRAFT = {
     next: "yc4" },
 
   yc4: { draft: true, loc: "ybor", img: "sandwich", chapter: 4, speaker: "Guide Lina", title: "Bread, Sandwiches, and Chickens", type: "q",
-    teaches: ["SS.4.A.6.2", "SS.3.G.4.4"], facts: ["cubanBread", "cubanSandwich", "yborChickens"],
+    teaches: ["SS.4.A.6.2"], facts: ["cubanBread", "cubanSandwich", "yborChickens"],
     text: ["Food tells a history too. <b>Cuban bread</b> is a long, crusty loaf. Some Tampa bakeries bake it with a <b>palmetto leaf</b> on top so the loaf splits.",
            "A Tampa <b>Cuban sandwich</b> often includes roast pork, ham, Swiss cheese, pickles, mustard, and <b>salami</b> — a nod to Italian neighbors.",
            "And yes, you may meet a rooster on the brick streets. The chickens are part of Ybor City's local flavor today."],
@@ -676,7 +665,7 @@ var CASE2_SCENES_DRAFT = {
     travel: { coins: 3, days: 0, energy: 1, how: "You ride toward the historic port on the bay." }, next: "pt1" },
 
   pt1: { draft: true, loc: "port", img: "port_1898", chapter: 5, speaker: "Guide Lina", title: "Where Trains Met Ships", type: "q",
-    teaches: ["SS.4.A.6.1", "SS.4.E.1.2", "SS.3.E.1.1"], facts: ["plantShips", "phosphate1880s"],
+    teaches: ["SS.4.A.6.1", "SS.4.E.1.2"], facts: ["plantShips", "phosphate1880s"],
     text: ["Henry Plant built a rail line to this deepwater port so trains and ships could meet. In the late <b>1880s</b>, <b>phosphate</b> found near Tampa was shipped out of this harbor. Phosphate is used to make fertilizer that helps crops grow.",
            "When a place has a resource that other places need, trade grows. The port tied Tampa to the national and international economy."],
     q: { kind: "mc", prompt: "What mineral, discovered near Tampa in the late 1880s, was shipped through the port and helped the city boom?",
@@ -709,7 +698,7 @@ var CASE2_SCENES_DRAFT = {
     next: "pt4" },
 
   pt4: { draft: true, loc: "port", img: "port_modern", chapter: 5, title: "Reading Room: A Harbor That Changed a City", type: "q", passage: "p_port",
-    teaches: ["SS.4.E.1.2", "SS.4.A.6.1"], ela: ["ELA.3.R.2.2", "ELA.4.R.2.2"],
+    teaches: ["SS.4.E.1.2", "SS.4.A.6.1"], ela: ["ELA.4.R.2.2"],
     text: ["Let's pull the whole case together."],
     q: { kind: "mc", prompt: "What is the central idea of \"A Harbor That Changed a City\"?",
       choices: [
@@ -824,33 +813,21 @@ var CASE2_PICKER = {
     note: "Chapters 1–2 are fully playable. Chapters 3–5 are drafted for the next build." }
 };
 
-var CASE2_STANDARDS_BY_STOP = {
-  weedon: {
-    playable: true,
-    ss: ["SS.4.A.1.1", "SS.4.A.2.1", "SS.4.A.3.1", "SS.4.A.3.2", "SS.4.G.1.1", "SS.4.G.1.2", "SS.4.G.1.4", "SS.3.A.1.3", "SS.3.G.1.1", "SS.3.G.1.2", "SS.3.G.2.5", "SS.3.G.4.1"],
-    ela: ["ELA.3.R.2.1", "ELA.3.R.2.2", "ELA.4.R.2.2", "ELA.3.V.1.3", "ELA.4.V.1.3", "ELA.K12.EE.1.1"]
-  },
-  fortbrooke: {
-    playable: true,
-    ss: ["SS.4.A.1.1", "SS.4.A.3.9", "SS.4.A.3.10", "SS.4.A.4.2", "SS.4.A.5.1", "SS.4.A.9.1", "SS.4.G.1.1", "SS.4.G.1.2", "SS.4.G.1.4", "SS.3.G.2.5"],
-    ela: ["ELA.3.R.2.4", "ELA.4.R.2.4", "ELA.K12.EE.1.1"]
-  },
-  plant: {
-    playable: false,
-    ss: ["SS.4.A.4.1", "SS.4.A.6.1", "SS.4.A.6.3", "SS.4.A.6.4", "SS.4.A.9.1", "SS.4.E.1.1", "SS.4.G.1.2", "SS.4.G.1.4", "SS.3.G.2.5"],
-    ela: ["ELA.3.R.2.1", "ELA.4.R.2.2"]
-  },
-  ybor: {
-    playable: false,
-    ss: ["SS.4.A.1.1", "SS.4.A.6.1", "SS.4.A.6.2", "SS.4.A.6.3", "SS.4.E.1.1", "SS.3.G.4.2", "SS.3.G.4.4"],
-    ela: ["ELA.3.R.2.2", "ELA.4.R.2.4"]
-  },
-  port: {
-    playable: false,
-    ss: ["SS.4.A.1.1", "SS.4.A.6.1", "SS.4.A.6.4", "SS.4.E.1.2", "SS.4.G.1.1", "SS.3.E.1.1"],
-    ela: ["ELA.3.R.2.2", "ELA.4.R.2.2", "ELA.4.R.3.3"]
-  }
-};
+/* Grade 4 standards by stop, computed from the scenes so tags can never drift (v12). */
+var CASE2_STANDARDS_BY_STOP = (function () {
+  var out = {}, order = ["weedon", "fortbrooke", "plant", "ybor", "port"];
+  order.forEach(function (k) { out[k] = { playable: k === "weedon" || k === "fortbrooke", ss: [], ela: [] }; });
+  [CASE2_SCENES, CASE2_SCENES_DRAFT].forEach(function (pack) { Object.keys(pack).forEach(function (id) { var sc = pack[id], o = out[sc.loc === "safetyharbor" ? "weedon" : sc.loc]; if (!o) return;
+    (sc.teaches || []).forEach(function (c) { if (o.ss.indexOf(c) < 0) o.ss.push(c); }); (sc.ela || []).forEach(function (c) { if (o.ela.indexOf(c) < 0) o.ela.push(c); }); }); });
+  order.forEach(function (k) { out[k].ss.sort(); out[k].ela.sort(); });
+  return out;
+})();
+/* Grade 4 benchmark wording for every code Case 2 uses (playable + draft). */
+var CASE2_BENCHMARKS = (function () { var codes = []; Object.keys(CASE2_STANDARDS_BY_STOP).forEach(function (k) { CASE2_STANDARDS_BY_STOP[k].ss.forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); }); });
+  return pickBenchmarks(GRADE4_SS, codes.sort(), true); })();
+var CASE2_ELA_BENCHMARKS = (function () { var codes = []; Object.keys(CASE2_STANDARDS_BY_STOP).forEach(function (k) { CASE2_STANDARDS_BY_STOP[k].ela.forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); }); });
+  return pickBenchmarks(GRADE4_ELA, codes.sort()); })();
+
 
 /* Suggested IMAGES keys to add when integrating (photo webps + painted art).
    A Tampa Bay inset map (not the statewide Case 1 map) will be needed so

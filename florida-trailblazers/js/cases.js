@@ -1,4 +1,4 @@
-/* Florida Trailblazers v11 — two-case shell.
+/* Florida Trailblazers v11+ (v12: Grade 4 only) — two-case shell.
    Case 1 keeps its original save key so old progress still loads. */
 var CASE = (function () {
   "use strict";
@@ -168,7 +168,8 @@ var CASE = (function () {
     ["case1", "case2"].forEach(function (id) {
       var list = [];
       try { list = JSON.parse(localStorage.getItem(reportKey(id)) || "[]"); } catch (e) { list = []; }
-      (list || []).forEach(function (r) {
+      list = (typeof cleanReports === "function") ? cleanReports(list) : (Array.isArray(list) ? list : []);
+      list.forEach(function (r) {
         r.caseId = r.caseId || id;
         r.caseTitle = r.caseTitle || METAS[id].title;
         all.push(r);

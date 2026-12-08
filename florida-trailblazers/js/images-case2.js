@@ -65,17 +65,17 @@ var CASE2_IMAGES = {
     "alt": "The Tocobaga temple mound",
     "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
   },
-  "fort_brooke_1835": {
-    "file": "fort_brooke_1835.webp",
+  "fort_brooke_1837": {
+    "file": "fort_brooke_1837.webp",
     "w": 1024,
     "h": 726,
     "title": "Tampa Bay on the Gulf of Mexico LCCN96507236.jpg",
-    "author": "Gray &amp; James.",
+    "author": "Gray & James",
     "page": "https://commons.wikimedia.org/wiki/File:Tampa_Bay_on_the_Gulf_of_Mexico_LCCN96507236.jpg",
     "license": "Public domain",
     "licenseUrl": "",
-    "caption": "A picture from 1835",
-    "alt": "A picture from 1835",
+    "caption": "A picture printed in 1837",
+    "alt": "A hand-colored print from 1837 of Fort Brooke on Tampa Bay, with tents, wooden buildings, and soldiers",
     "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
   },
   "fort_brooke_oaks": {
