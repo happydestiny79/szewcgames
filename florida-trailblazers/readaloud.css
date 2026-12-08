@@ -1,0 +1,71 @@
+/* Florida Trailblazers v10 — one floating Read to me button, tap-to-read, word highlight. */
+.ra-btn { display: none !important; } /* per-item speaker buttons removed in v10 */
+
+.ra-playing { background: rgba(255, 183, 3, .12); border-radius: 10px; box-shadow: inset 0 0 0 2px rgba(255, 183, 3, .55); }
+.ra-w { border-radius: 3px; transition: background .08s, box-shadow .08s; }
+.ra-w.ra-on { background: #ffe566; box-shadow: 0 2px 0 #e09100, 0 0 0 3px #ffe566; color: var(--ink); }
+
+body.ra-on .ra-tap { cursor: pointer; }
+body.ra-on .ra-tap.ra-playing { cursor: pointer; }
+
+.ra-fab {
+  position: fixed;
+  z-index: 40;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid #c9a227; border-radius: 50%;
+  background: linear-gradient(180deg, #fff8e1 0%, #ffe08a 100%);
+  color: var(--ink, #14313d);
+  padding: 0; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(20, 33, 61, .28);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.ra-fab[hidden] { display: none !important; }
+.ra-fab:hover, .ra-fab:focus-visible { background: #ffd54f; outline: none; }
+.ra-fab:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #c9a227; }
+.ra-fab .ra-fab-icon { display: flex; width: 22px; height: 22px; }
+.ra-fab.is-playing,
+.ra-fab[aria-pressed="true"] {
+  background: #c0392b; border-color: #8e2a20; color: #fff;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, .28);
+}
+.ra-fab.is-playing::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(192, 57, 43, .45);
+  animation: ra-fab-pulse 1.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ra-fab-pulse {
+  0% { transform: scale(.92); opacity: .7; }
+  70% { transform: scale(1.12); opacity: 0; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ra-w { transition: none; }
+  .ra-fab.is-playing::after { animation: none; opacity: .45; }
+}
+
+/* Keep last answers / Local Flavor content from sitting under the floating button. */
+body.ra-fab-on .scene { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.ra-fab-on .journal-screen, body.ra-fab-on #journal-screen { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+body.ra-fab-on .prompt, body.ra-fab-on .choices, body.ra-fab-on .passage, body.ra-fab-on .local-flavor {
+  scroll-margin-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+.ra-settings { margin: 8px 0 4px; padding: 12px 14px; background: #fff8e8; border: 2px solid #e0c56a; border-radius: 14px; }
+.ra-settings h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ra-settings .switch { margin: 10px 0; }
+.ra-speed { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ra-speed-lbl { font-weight: 800; margin-right: 4px; }
+.ra-speed-btn.on, .ra-speed-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--ink); }
+.ra-roster { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 16px; }
+.ra-stu { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.ra-stu-name { font-weight: 800; min-width: 6ch; }
+.title-card #ra-open { justify-content: center; }
+.ra-settings .switch > span, .ra-stu .switch > span, #t-class .switch > span { flex: 1; min-width: 0; }
+#t-readaloud-panel { margin: 8px 0 16px; }
