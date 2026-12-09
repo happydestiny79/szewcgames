@@ -1,0 +1,50 @@
+# Postcard Patrol v1.1-preview: Credits
+
+Every picture, map, and sound in this folder was either made for this game or is in the public domain. Nothing is hotlinked; all files are local.
+
+## Original painted art made for Postcard Patrol (AI-generated, graphic-novel style)
+Generated for this project with the bot's image tool. Florida Trailblazers' `art-src/penny_style_ref.jpg` was the style reference. They show fictional people and places.
+
+| File | What it shows | Notes |
+|---|---|---|
+| `assets/img/art/title_hero.webp` | Pip, Detective Sam, a young detective, and Professor Pelican in the Map Room with flying postcards | Title screen |
+| `assets/img/art/maproom.webp` | The Map Room (table, globe, maps, cork board) | Repainted with no lettering |
+| `assets/img/art/postoffice.webp` | Old post office lobby with an empty mailbag | Intro |
+| `assets/img/art/sourcedesk.webp` | Desk with letters, photo, postcard, books, laptop | Repainted with no lettering |
+| `assets/img/art/townmap.webp` | Made-up town "Pelican Bay," seen from above | All map labels, grid, key, and compass letters are live SVG, not part of the picture |
+| `assets/img/art/compass.webp` | 8-point compass rose with no letters | Letters added in SVG |
+| `assets/img/art/parchment.webp` | Paper texture | Panel and map background |
+| `assets/img/chars/pip_happy.webp`, `pip_worried.webp` | Pip, the new mail-carrier sidekick | Background sign text was blurred out |
+| `assets/img/icons/icon_mailbag.webp`, `icon_album.webp` | Menu icons | |
+
+Sources are in `/workspace/postcard-patrol/art-src/` (not shipped).
+
+## Reused from Florida Trailblazers v11 (same team; original AI-generated art)
+- `assets/img/chars/pelican_{happy,neutral,surprised}.webp`, `sam_{happy,neutral}.webp`. These are Professor Pelican and Detective Sam, with the same names and roles as in FT v11 `js/characters.js`.
+- `assets/img/icons/icon_teacher.webp`, `icon_readaloud.webp`, `icon_sound.webp`, `icon_trophy.webp`, `icon_badge.webp`.
+- Code ported and renamed: `js/sound.js` (live Web Audio synth with no audio files), `js/readaloud.js` (browser speech, the floating Read to me button), and `readaloud.css`.
+
+## Maps drawn from public-domain data
+- **Natural Earth** (public domain; naturalearthdata.com). Files used: 110m/50m Admin 0 countries, 50m/10m Admin 1 states and provinces, 50m lakes, and 110m land. `tools/make_maps.py` projects them into `js/maps.js`:
+  - Lambert azimuthal equal-area for North America and the U.S. regions
+  - equirectangular for the world, Caribbean, Florida, and Tampa Bay
+  - Mercator for the distortion lesson
+  - an orthographic globe image (`assets/img/maps/globe_grl_afr.webp`)
+- **Pelican Isle** (`assets/img/maps/island_*.webp`) is a made-up island. It was generated procedurally by `tools/make_maps.py` and drawn four ways: physical, political, elevation, and population.
+
+## Public-domain historical pictures (Digital Archive and Postcard Album)
+Copied from FT v11. Each was resized and converted to WebP, with no content changes.
+
+| File | Item | Source |
+|---|---|---|
+| `archive/fort_brooke_oaks.webp` | "Fort Brook, Tampa, Fla.", 1902 postcard, Newberry Library Curt Teich Postcard Archives | https://commons.wikimedia.org/wiki/File:Fort_Brook,_Tampa,_Fla._(NBY_429367).jpg |
+| `archive/fort_brooke_1835.webp` | "Tampa Bay on the Gulf of Mexico", hand-colored lithograph by Gray & James, 1837, Library of Congress | https://commons.wikimedia.org/wiki/File:Tampa_Bay_on_the_Gulf_of_Mexico_LCCN96507236.jpg (LoC: https://www.loc.gov/pictures/item/96507236/) |
+| `archive/steamer_1898.webp` | "The steamer Florida leaving Port Tampa for Cuba", The Times (Richmond, VA), June 1, 1898, p. 1 | https://commons.wikimedia.org/wiki/File:The_steamer_Florida_leaving_port_Tampa_for_Cuba,_1898.jpg (LoC Chronicling America: https://www.loc.gov/resource/sn85034438/1898-06-01/ed-1/?sp=1) |
+| `archive/tampa_skyline.webp` | "Skyline, Tampa, Florida", Carol M. Highsmith, 2007, Library of Congress (Highsmith dedicated these photos to the public domain) | https://commons.wikimedia.org/wiki/File:Skyline,_Tampa,_Florida_LCCN2010630347.tif |
+
+The file name `fort_brooke_1835.webp` is inherited from FT. The item itself is dated 1837, and the game says 1837.
+
+## Standards text
+Florida's State Academic Standards – Social Studies, 2026 (Rule 6A-1.09401, F.A.C.), Grade 3. The wording is copied exactly into `js/standards.js`.
+
+Florida's State Academic Standards (B.E.S.T.) – English Language Arts, 2025 (Rule 6A-1.09401, F.A.C., effective December 2025), Grade 3 and K-12 ELA Expectations. The wording is copied exactly into `js/ela-standards.js`. Source: https://flrules.org/gateway/reference.asp?No=Ref-18865

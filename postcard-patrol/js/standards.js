@@ -1,0 +1,41 @@
+/* Florida's State Academic Standards – Social Studies, 2026 (Rule 6A-1.09401, F.A.C.), Grade 3.
+   Wording copied exactly from ssstandards202607.pdf (pages 21–25). "ch" = where Postcard Patrol teaches it. */
+var STANDARDS_SOURCE = "Florida's State Academic Standards – Social Studies, 2026 (Rule 6A-1.09401, F.A.C.), Grade 3";
+var STANDARDS = [
+  { code: "SS.3.A.1.1", strand: "American History", text: "Analyze primary and secondary sources.", ch: 1 },
+  { code: "SS.3.A.1.2", strand: "American History", text: "Utilize technology resources to gather information from primary and secondary sources.", ch: 1 },
+  { code: "SS.3.A.1.3", strand: "American History", text: "Define terms related to the social sciences.", ch: 1 },
+  { code: "SS.3.AA.1.1", strand: "African American History", text: "Identify African Americans who demonstrated heroism and patriotism (e.g., Booker T. Washington, Jesse Owens, Tuskegee Airmen, Martin Luther King Jr., Rosa Parks, President Barack Obama, 1st Lt. Vernon Baker, Sgt. 1st Class Melvin Morris).", ch: 0 },
+  { code: "SS.3.CG.1.1", strand: "Civics and Government", text: "Explain how the U.S. Constitution establishes the purpose and fulfills the need for government.", ch: 0 },
+  { code: "SS.3.CG.1.2", strand: "Civics and Government", text: "Describe how the U.S. government gains its power from the people.", ch: 0 },
+  { code: "SS.3.CG.2.1", strand: "Civics and Government", text: "Describe how citizens demonstrate civility, cooperation, volunteerism, and other civic virtues.", ch: 0 },
+  { code: "SS.3.CG.2.2", strand: "Civics and Government", text: "Describe the importance of voting in elections.", ch: 0 },
+  { code: "SS.3.CG.2.3", strand: "Civics and Government", text: "Explain the history and meaning behind patriotic holidays and observances.", ch: 0 },
+  { code: "SS.3.CG.2.4", strand: "Civics and Government", text: "Recognize symbols, individuals, documents, and events that represent the United States.", ch: 0 },
+  { code: "SS.3.CG.2.5", strand: "Civics and Government", text: "Recognize symbols, individuals, documents, and events that represent the State of Florida.", ch: 0 },
+  { code: "SS.3.CG.3.1", strand: "Civics and Government", text: "Explain how the U.S. and Florida Constitutions establish the structure, function, powers, and limits of government.", ch: 0 },
+  { code: "SS.3.CG.3.2", strand: "Civics and Government", text: "Recognize that government has local, state, and national levels.", ch: 0 },
+  { code: "SS.3.E.1.1", strand: "Economics", text: "Give examples of how scarcity results in trade.", ch: 0 },
+  { code: "SS.3.E.1.2", strand: "Economics", text: "List the characteristics of money.", ch: 0 },
+  { code: "SS.3.E.1.3", strand: "Economics", text: "Recognize that buyers and sellers interact to exchange goods and services through the use of trade or money.", ch: 0 },
+  { code: "SS.3.E.1.4", strand: "Economics", text: "Distinguish between currencies used in the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.1.1", strand: "Geography", text: "Use thematic maps, tables, charts, graphs, and photos to analyze geographic information.", ch: 0 },
+  { code: "SS.3.G.1.2", strand: "Geography", text: "Review basic map elements (coordinate grid, cardinal and intermediate directions, title, compass rose, scale, key or legend with symbols).", ch: 1 },
+  { code: "SS.3.G.1.3", strand: "Geography", text: "Label the continents and oceans on a world map.", ch: 1 },
+  { code: "SS.3.G.1.4", strand: "Geography", text: "Name and identify the purpose of maps (physical, political, elevation, population).", ch: 1 },
+  { code: "SS.3.G.1.5", strand: "Geography", text: "Compare maps and globes to develop an understanding of the concept of distortion.", ch: 1 },
+  { code: "SS.3.G.1.6", strand: "Geography", text: "Use maps to identify different types of scale to measure distances between two places.", ch: 1 },
+  { code: "SS.3.G.2.1", strand: "Geography", text: "Label the countries and commonwealths in North America (Canada, United States, Mexico) and in the Caribbean (Puerto Rico, Cuba, Bahamas, Dominican Republic, Haiti, Jamaica).", ch: 1 },
+  { code: "SS.3.G.2.2", strand: "Geography", text: "Identify the five regions of the United States.", ch: 1 },
+  { code: "SS.3.G.2.3", strand: "Geography", text: "Label the states in each of the five regions of the United States.", ch: 0 },
+  { code: "SS.3.G.2.4", strand: "Geography", text: "Describe the physical features of the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.2.5", strand: "Geography", text: "Identify natural and man-made landmarks in the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.2.6", strand: "Geography", text: "Investigate how people perceive places and regions differently by conducting interviews, mental mapping, and studying news, poems, legends, and songs about a region or area.", ch: 0 },
+  { code: "SS.3.G.3.1", strand: "Geography", text: "Describe the climate and vegetation in the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.3.2", strand: "Geography", text: "Describe the natural resources in the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.4.1", strand: "Geography", text: "Explain how the environment influences settlement patterns in the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.4.2", strand: "Geography", text: "Identify the cultures that have settled the United States, Canada, Mexico, and the Caribbean.", ch: 0 },
+  { code: "SS.3.G.4.3", strand: "Geography", text: "Compare the cultural characteristics of diverse populations in one of the five regions of the United States with Canada, Mexico, or the Caribbean.", ch: 0 },
+  { code: "SS.3.G.4.4", strand: "Geography", text: "Identify contributions from various ethnic groups to the United States.", ch: 0 }
+];
+var STD = {}; STANDARDS.forEach(function (s) { STD[s.code] = s; });
