@@ -34,9 +34,41 @@
     .nav-button:hover {
       transform: translateY(-1px);
     }
+
+    /* Games pause mode — remove class "games-paused" from <body> to restore every card */
+    body.games-paused a.game-card.paused {
+      position: relative;
+      filter: grayscale(100%);
+      opacity: 0.55;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    body.games-paused a.game-card.paused:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    body.games-paused a.game-card.paused::after {
+      content: 'Paused';
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgb(63 63 70);
+      color: rgb(212 212 216);
+      border: 1px solid rgb(82 82 91);
+      pointer-events: none;
+    }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-200">
+<!-- TOGGLE: delete "games-paused" from the class list below to turn pause mode off -->
+<body class="games-paused bg-zinc-950 text-zinc-200">
   <div class="max-w-5xl mx-auto px-6 py-12">
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
@@ -496,5 +528,29 @@
       </div>
     </div>
   </div>
+  <script>
+    // Games pause allowlist — only these hrefs stay playable while body has "games-paused"
+    const GAMES_PAUSE_ALLOWED_HREFS = [
+      'florida-trailblazers/index.html',
+      'postcard-patrol/index.html',
+    ];
+
+    if (document.body.classList.contains('games-paused')) {
+      const allowed = new Set(GAMES_PAUSE_ALLOWED_HREFS);
+      document.querySelectorAll('a.game-card').forEach((card) => {
+        const href = card.getAttribute('href');
+        if (href && allowed.has(href)) {
+          return;
+        }
+        card.classList.add('paused');
+        card.setAttribute('tabindex', '-1');
+        card.setAttribute('aria-disabled', 'true');
+        if (href) {
+          card.dataset.pausedHref = href;
+          card.removeAttribute('href');
+        }
+      });
+    }
+  </script>
 </body>
 </html>
