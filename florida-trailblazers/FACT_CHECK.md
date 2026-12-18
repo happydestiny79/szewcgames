@@ -4,6 +4,14 @@ Generated on 2026-10-19 from `game-v2/js/facts.js`, `data.js`, `images.js` and `
 
 **44 claims** (the 38 from v1 plus 6 new ones: `coquinaFormed`, `cityGate`, `capital1824`, `historicCapitol`, `treaty1819`, `fortCarolineToday`). **0 open flags.** Both v1 flags were checked and resolved (see "Resolved v1 flags"). Every source is free and needs no login.
 
+## v13 (13.0-preview): Case 2 Chapter 3, Henry Plant and the Tampa Bay Hotel
+
+- Grade 4 only. No Grade 3 benchmarks were added back.
+- Facts used in Chapter 3 follow the existing Case 2 sources: Henry B. Plant's railroad reached Tampa in **1884**; the Tampa Bay Hotel opened in **1891**; in **1898** Tampa was the main embarkation port for the Spanish-American War and the hotel served as an officers' headquarters; the hotel became part of the University of Tampa in **1933** and is now Plant Hall.
+- "The Rocking-Chair War" is the chapter's own name for the officers and reporters who waited on the hotel's porches in 1898. It is not presented as a quotation from a historical source.
+- The Rough Riders' camp photograph is dated 1898 by the State Library and Archives of Florida.
+- The Detective Field Journal entry is ungraded writing practice. The Plant Express bonus game never changes scores, standards, or grades.
+
 ## v12 (12.0-preview): Grade 4 only — read this first
 
 - **Grade 4 only.** All grade 3 benchmark tags were removed from both cases (Case 1, Case 2 playable chapters, and the Case 2 drafts for chapters 3–5). Grade 3 is now covered by the separate game *Postcard Patrol*. The full Grade 4 coverage table is in `STANDARDS_COVERAGE.md`.

@@ -364,6 +364,84 @@ var CASE2_IMAGES = {
     "alt": "A painted parchment map of Tampa Bay with teal water and an inked coastline",
     "changes": "Coastline traced from USGS National Map topo and imagery (public domain, plate carrée, lat 27.70–28.10 N, lon 82.8167–82.2833 W). Painted parchment, watercolor water, and ink shoreline are original art for this game. Resized and converted to WebP; thumbnail made.",
     "source": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer"
+  },
+  "port_tampa_rails": {
+    "file": "port_tampa_rails.webp",
+    "w": 1024,
+    "h": 678,
+    "title": "Port Tampa and Tampa Inn, Tampa, Fla (NYPL b12647398-62393).tiff",
+    "author": "Detroit Publishing Company",
+    "page": "https://commons.wikimedia.org/wiki/File:Port_Tampa_and_Tampa_Inn,_Tampa,_Fla_(NYPL_b12647398-62393).tiff",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Rails to the deep water",
+    "alt": "A postcard from about 1902 of Port Tampa, with railroad tracks running out along a long pier over the bay to the Tampa Inn",
+    "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
+  },
+  "henry_plant": {
+    "file": "henry_plant.webp",
+    "w": 430,
+    "h": 512,
+    "title": "Henry Bradley Plant.jpg",
+    "author": "Unknown (Florida Photographic Collection)",
+    "page": "https://commons.wikimedia.org/wiki/File:Henry_Bradley_Plant.jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "The railroad builder",
+    "alt": "A portrait of Henry Bradley Plant, the railroad and steamship builder who brought the railroad to Tampa",
+    "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. Source is smaller than 1024px, so it was not enlarged."
+  },
+  "hotel_river_1902": {
+    "file": "hotel_river_1902.webp",
+    "w": 1024,
+    "h": 526,
+    "title": "Detroit Photographic Company (0279).jpg",
+    "author": "Detroit Photographic Company (photochrom postcard)",
+    "page": "https://commons.wikimedia.org/wiki/File:Detroit_Photographic_Company_(0279).jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "The hotel across the river",
+    "alt": "A color postcard from around 1900 showing the long red Tampa Bay Hotel and its minarets across the Hillsborough River",
+    "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
+  },
+  "hotel_porch_1902": {
+    "file": "hotel_porch_1902.webp",
+    "w": 1024,
+    "h": 677,
+    "title": "Tampa Bay Hotel, the Porch, Tampa, Fla (NYPL b12647398-62392).tiff",
+    "author": "Detroit Publishing Company",
+    "page": "https://commons.wikimedia.org/wiki/File:Tampa_Bay_Hotel,_the_Porch,_Tampa,_Fla_(NYPL_b12647398-62392).tiff",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Rocking chairs on the porch",
+    "alt": "A postcard from about 1902 of the long porch of the Tampa Bay Hotel, with rocking chairs, columns, and guests",
+    "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
+  },
+  "roughrider_camp_1898": {
+    "file": "roughrider_camp_1898.webp",
+    "w": 1024,
+    "h": 939,
+    "title": "Street of Company E at the Rough Riders' camp- Tampa, Florida (3465708856).jpg",
+    "author": "State Library and Archives of Florida",
+    "page": "https://commons.wikimedia.org/wiki/File:Street_of_Company_E_at_the_Rough_Riders%27_camp-_Tampa,_Florida_(3465708856).jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "A street of tents, 1898",
+    "alt": "A photograph from 1898 of a row of canvas tents and soldiers at the Rough Riders' camp in Tampa",
+    "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
+  },
+  "saw_camp_1898": {
+    "file": "saw_camp_1898.webp",
+    "w": 600,
+    "h": 479,
+    "title": "Spanish-American war camp scene- Tampa, Florida (3465709228).jpg",
+    "author": "State Library and Archives of Florida",
+    "page": "https://commons.wikimedia.org/wiki/File:Spanish-American_war_camp_scene-_Tampa,_Florida_(3465709228).jpg",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "caption": "Waiting in camp, 1898",
+    "alt": "A photograph from 1898 of soldiers resting among tents and laundry lines at a Spanish-American War camp in Tampa",
+    "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. Source is smaller than 1024px, so it was not enlarged."
   }
 };
 

@@ -1,6 +1,6 @@
 /* Case 2: The Cigar Box Code — Phase 1 first-playable data.
    Stops 1 (Weedon Island) and 2 (Fort Brooke / early Tampa) are fully written.
-   Stops 3–5 (Plant Hotel, Ybor City, Port of Tampa) are DRAFT scenes (draft: true)
+   Stop 3 (Plant Hotel) is playable as of v13. Stops 4–5 (Ybor City, Port of Tampa) are DRAFT scenes (draft: true)
    with story text, questions, clues and standards ready to finish in a later build.
 
    Shapes match game-v9-title: LOCATIONS, CLUES, CHAPTERS, PASSAGES, SCENES
@@ -20,12 +20,12 @@ var CASE2_META = {
   id: "case2",
   title: "The Cigar Box Code",
   subtitle: "Tampa Bay and Ybor City",
-  version: "12.0-preview (first playable, Grade 4 only)",
+  version: "13.0-preview (Chapters 1-3 playable, Grade 4 only)",
   cover: "art/webp/case2_cover.webp",
   pennyScene: "art/webp/penny_tampa.webp",
   thief: "penny",
-  playableStops: ["weedon", "fortbrooke"],
-  draftStops: ["plant", "ybor", "port"],
+  playableStops: ["weedon", "fortbrooke", "plant"],
+  draftStops: ["ybor", "port"],
   disclaimer: "The Coded Label, the thief, and the detectives are made up. The history facts and places are real."
 };
 
@@ -55,7 +55,7 @@ var CASE2_CLUES = {
 var CASE2_CHAPTERS = {
   1: { name: "Chapter 1: Weedon Island and the Tocobaga", level: "Warm-up", loc: "weedon", status: "playable" },
   2: { name: "Chapter 2: Fort Brooke and early Tampa", level: "Getting harder", loc: "fortbrooke", status: "playable" },
-  3: { name: "Chapter 3: Henry Plant and the Tampa Bay Hotel", level: "Getting harder", loc: "plant", status: "draft" },
+  3: { name: "Chapter 3: Henry Plant and the Tampa Bay Hotel", level: "Getting harder", loc: "plant", status: "playable" },
   4: { name: "Chapter 4: Ybor City", level: "Expert", loc: "ybor", status: "draft" },
   5: { name: "Chapter 5: The Port of Tampa", level: "Expert", loc: "port", status: "draft" }
 };
@@ -91,6 +91,8 @@ var CASE2_VOCAB = {
   "compass rose": { word: "compass rose", match: ["compass rose"], def: "The symbol on a map that shows directions: north (N), east (E), south (S) and west (W)." },
   "scale bar":  { word: "scale bar", match: ["scale bar", "scale bars"], def: "The line on a map that shows how far real distances are, like 'this much line = 1 mile.'" },
   hotel:        { word: "hotel", match: ["hotel", "hotels"], img: "hotel_minarets", def: "A building where travelers can stay overnight. Henry Plant's Tampa Bay Hotel was also a resort and a landmark." },
+  steamship:    { word: "steamship", match: ["steamship", "steamships"], def: "A ship powered by a steam engine. Henry Plant ran steamships from Port Tampa to Key West and Havana." },
+  embarkation:  { word: "embarkation", match: ["embarkation"], def: "Getting on a ship or plane to begin a trip. In 1898 Tampa was the port of embarkation for soldiers going to Cuba." },
   city:         { word: "city", match: ["city", "cities"], def: "A large community where many people live and work, with streets, shops, and homes close together." }
 
 };
@@ -226,8 +228,8 @@ var CASE2_PASSAGES = {
       "The wooden fort is gone now.",
       "Downtown Tampa stands near the place where the harbor was once guarded by soldiers and tents."
     ] },
-  p_plant: { title: "The Railroad and the Silver Towers", kind: "Informational text", draft: true,
-    source: "Draft passage written for this game from the Henry B. Plant Museum chronology and the National Park Service Tampa Bay Hotel page (see railroad1884, hotelDates, hotelBuilding, sawHotel).",
+  p_plant: { title: "The Railroad and the Silver Towers", kind: "Informational text",
+    source: "Passage written for this game from the Henry B. Plant Museum chronology and the National Park Service Tampa Bay Hotel page (see railroad1884, hotelDates, hotelBuilding, sawHotel).",
     sentences: [
       "In 1884, Henry B. Plant brought a railroad to Tampa, a small town of only a few hundred people.",
       "Trains could move people, mail, and goods much faster than wagons or sailing ships alone.",
@@ -525,30 +527,18 @@ var CASE2_SCENES = {
             "Look for the label \"Tampa Bay Hotel.\""],
     travel: { coins: 0, days: 0, energy: 1, how: "You walk along the river toward the minarets (−1 energy)." }, next: "c2playable_end" },
 
-  c2playable_end: { loc: "plant", img: "case2_cover", chapter: 2, speaker: "Professor Pelican", title: "Coming soon…",
-    type: "comingsoon",
-    text: ["You reach the lawns under the silver minarets. A breeze flaps a torn scrap of colorful paper — the edge of a cigar-box label — but Penny herself is already gone.",
-           "You have finished the <b>first playable</b> of Case 2! You traced Tampa Bay's Native history at Weedon Island and Safety Harbor, and the beginnings of the city at Fort Brooke.",
-           "Penny's trail now leads on to <b>Henry Plant's railroad and hotel</b>, then to <b>Ybor City</b>, and finally to the <b>Port of Tampa</b>. Those chapters are coming soon.",
-           "Open your Field Journal to see your new Tampa Bay cards, and keep that purple-ink clue safe!"],
-    comingSoon: [
-      { ch: 3, name: "Henry Plant and the Tampa Bay Hotel", tease: "Silver minarets, a railroad, and a giant hotel that changed Tampa." },
-      { ch: 4, name: "Ybor City", tease: "Cigar factories, immigrants, Cuban bread, and a coded label." },
-      { ch: 5, name: "The Port of Tampa", tease: "Steamships, a wartime embarkation, and the end of the chase." }
-    ],
-    choices: [
-      { label: "📒 Open your Field Journal", act: "journal" },
-      { label: "📓 Review your notebook", act: "notebook" },
-      { label: "🏠 Title screen", act: "title" }
-    ] }
-};
+  /* ===================== CHAPTER 3: HENRY PLANT AND THE TAMPA BAY HOTEL (v13) ===================== */
+  c2playable_end: { loc: "plant", img: "hotel_river_1902", chapter: 3, speaker: "Professor Pelican", title: "Under the Silver Minarets",
+    text: ["You reach the lawns under the silver minarets. This postcard shows the Tampa Bay Hotel from across the Hillsborough River, around 1900.",
+           "A breeze flaps a torn scrap of colorful paper — the edge of a cigar-box label — but Penny herself is already gone.",
+           "Chapter 3 begins here: <b>Henry Plant and the Tampa Bay Hotel</b>. Guide Lina is waiting by the front porch."],
+    choices: [{ label: "Start Chapter 3: Henry Plant and the Tampa Bay Hotel", next: "ph1" }] },
 
-/* ===================== DRAFT: CHAPTER 3 PLANT / CHAPTER 4 YBOR / CHAPTER 5 PORT ===================== */
-var CASE2_SCENES_DRAFT = {
-  ph1: { draft: true, loc: "plant", img: "hotel_exterior", chapter: 3, speaker: "Guide Lina", title: "The Railroad Comes to Tampa",
+  ph1: { loc: "plant", img: "port_tampa_rails", chapter: 3, speaker: "Guide Lina", title: "The Railroad Comes to Tampa", type: "q",
     teaches: ["SS.4.A.4.1", "SS.4.A.6.3", "SS.4.E.1.1"], facts: ["railroad1884", "plantCity", "plantShips"],
-    text: ["In <b>1884</b>, entrepreneur <b>Henry B. Plant</b> brought the <b>railroad</b> to Tampa. In 1880 the town had only about <b>720</b> people. By 1890 it had <b>5,532</b>.",
-           "Plant also ran <b>steamships</b> to Key West and Havana and built a rail spur to a new deepwater port.",
+    text: ["Welcome to the Tampa Bay Hotel! Before we go inside, let's find out how the <b>railroad</b> changed this town.",
+           "In <b>1884</b>, <b>entrepreneur</b> <b>Henry B. Plant</b> brought the railroad to Tampa. In 1880 the town had only about <b>720</b> people. By 1890 it had <b>5,532</b>. That same year, the town of Ichepucksassa was renamed <b>Plant City</b> in his honor.",
+           "Plant also ran <b>steamships</b> to Key West and Havana, and a nine-mile railroad spur connected Tampa to his new deepwater port, Port Tampa. This postcard shows the railroad tracks running out along the pier at Port Tampa.",
            "A new technology — the railroad — changed how people, mail, and goods moved, and it helped the town grow fast."],
     q: { kind: "mc", prompt: "What technological advance did Henry Plant bring to Tampa in 1884?",
       choices: [
@@ -556,53 +546,143 @@ var CASE2_SCENES_DRAFT = {
         { label: "The airplane", feedback: "Scheduled air travel between Tampa and St. Petersburg came later, in 1914." },
         { label: "The internet", feedback: "Not in 1884!" }
       ] },
-    hints: ["Look at the first sentence.", "Which invention uses trains and tracks?", "The year is 1884."], next: "ph2" },
+    hints: ["Look at the first sentence.", "Which invention uses trains and tracks?", "The year is 1884."], next: "ph1grow" },
 
-  ph2: { draft: true, loc: "plant", img: "hotel_minarets", chapter: 3, speaker: "Guide Lina", title: "A Palace of Silver Minarets", type: "q",
+  ph1grow: { loc: "plant", img: "henry_plant", chapter: 3, speaker: "Guide Lina", title: "How the Railroad Changed Tampa", type: "q",
+    teaches: ["SS.4.A.4.1", "SS.4.E.1.1"], facts: ["railroad1884", "plantShips", "plantCity"],
+    text: ["This portrait shows <b>Henry B. Plant</b>, the railroad and steamship builder. He took a risk to start businesses here, so he was an <b>entrepreneur</b>.",
+           "Think about cause and effect. The railroad was a <b>cause</b>. What <b>effects</b> did it have on Tampa?"],
+    q: { kind: "multi", prompt: "Select <b>ALL</b> the effects of Plant's railroad on Tampa.",
+      options: [
+        { label: "People, mail, and goods could travel faster", correct: true },
+        { label: "The town grew quickly, from about 720 people in 1880 to 5,532 in 1890", correct: true },
+        { label: "Tampa was linked by rail and steamship to places like Key West and Havana", correct: true },
+        { label: "The Tocobaga built the railroad to reach their temple mound" },
+        { label: "Tampa Bay dried up and became farmland" }
+      ],
+      feedback: "Yes! Faster travel and trade, fast growth, and new links to other ports were effects of the railroad. The last two choices never happened." },
+    hints: ["Which sentences did Guide Lina say about the railroad?", "Did the population go up or down after 1884?", "Did Tampa Bay dry up?"], next: "ph2" },
+
+  ph2: { loc: "plant", img: "hotel_exterior", chapter: 3, speaker: "Guide Lina", title: "A Palace of Silver Minarets", type: "q",
     teaches: ["SS.4.A.6.1", "SS.4.A.6.3"], facts: ["hotelDates", "hotelBuilding", "hotelToday"],
-    text: ["Plant opened the <b>Tampa Bay Hotel</b> on <b>February 5, 1891</b>, to attract winter visitors. The cornerstone had been laid in 1888.",
-           "The red-brick building has more than <b>500 rooms</b>, five stories, and famous silver <b>minarets</b>. Today it is <b>Plant Hall</b> at the University of Tampa, with a museum in the south wing."],
+    text: ["Look up! Plant opened the <b>Tampa Bay Hotel</b> on <b>February 5, 1891</b>, as a winter resort to attract visitors who rode his trains. The cornerstone had been laid in 1888.",
+           "The architect, <b>J.A. Wood</b>, designed it in a <b>Moorish Revival</b> style. The red-brick building has more than <b>500 rooms</b>, five stories, long porches, and famous silver <b>minarets</b>.",
+           "Today it is <b>Plant Hall</b> at the University of Tampa, with the Henry B. Plant Museum in the south wing."],
     q: { kind: "typed", prompt: "Type the year the Tampa Bay Hotel opened to visitors:",
       accept: [["1891"]], sample: "1891",
       feedback: "Yes — February 5, 1891." },
-    hints: ["Look for February 5 and a year.", "It is just after 1890.", "The year is 1891."], next: "ph3" },
+    hints: ["Look for February 5 and a year.", "It is just after 1890.", "The year is 1891."], next: "ph2today" },
 
-  ph3: { draft: true, loc: "plant", img: "hotel_exterior", chapter: 3, title: "Reading Room: What Changed?", type: "q", passage: "p_plant",
-    teaches: ["SS.4.A.4.1"], ela: ["ELA.4.R.2.2"],
-    text: ["This passage tells how one new technology changed a whole town."],
-    q: { kind: "mc", prompt: "According to the passage, what was one effect of Plant bringing the railroad to Tampa?",
+  ph2today: { loc: "plant", img: "hotel_minarets", chapter: 3, speaker: "Guide Lina", title: "Photo Detective: Then and Now", type: "q",
+    teaches: ["SS.4.A.1.1"], facts: ["hotelToday", "hotelBuilding"],
+    text: ["Detectives compare sources. The photograph behind this panel was taken in modern times. The postcard you saw when you arrived was printed around 1900.",
+           "Both show the same building with its silver minarets. The hotel closed as a resort in <b>1932</b>. In <b>1933</b>, the City of Tampa leased the building to the <b>University of Tampa</b>. It is a <b>National Historic Landmark</b>."],
+    q: { kind: "mc", prompt: "What is the Tampa Bay Hotel building used for today?",
       choices: [
-        { label: "People, mail, and goods could move much faster, and the town grew", correct: true, feedback: "Yes. The railroad was a cause; faster travel and growth were effects." },
-        { label: "The Tocobaga built the hotel as a council house", feedback: "The hotel was built in 1888–1891, long after the Tocobaga town at Safety Harbor." },
-        { label: "Florida stopped being a peninsula", feedback: "Florida is still a peninsula!" }
+        { label: "Plant Hall at the University of Tampa, with a museum in one wing", correct: true, feedback: "Yes. The building became part of the University of Tampa in 1933 and is still a landmark." },
+        { label: "A working railroad station for steam trains", feedback: "No. It is a university building and museum today." },
+        { label: "The Tocobaga temple mound", feedback: "The temple mound is at Safety Harbor, and it is much older." }
       ] },
-    next: "ph4" },
+    hints: ["Read the last sentence of the story.", "Which choice names a university?", "It is called Plant Hall."], next: "ph3" },
 
-  ph4: { draft: true, loc: "plant", img: "hotel_minarets", chapter: 3, speaker: "Guide Lina", title: "The Rocking-Chair War", type: "q",
+  ph3: { loc: "plant", img: "hotel_exterior", chapter: 3, title: "Reading Room: What Changed?", type: "q", passage: "p_plant",
+    teaches: ["SS.4.A.4.1"], ela: ["ELA.4.R.2.2", "ELA.K12.EE.1.1"],
+    text: ["This passage tells how one new technology changed a whole town. Find the details that support its central idea."],
+    q: { kind: "evidence", claim: "Central idea: Henry Plant's railroad and hotel helped a small town grow and change.",
+      prompt: "Tap the <b>TWO</b> sentences that give the best details to support this central idea. Then tap <b>Check</b>.", correct: [1, 2], pick: 2,
+      feedback: "Good reading! Faster travel for people, mail, and goods, and links to Key West and Havana are details that show how Plant's railroad changed Tampa." },
+    hints: ["Look for details about how things moved.", "Which sentence says trains were faster than wagons?", "Which sentence says Plant linked Tampa to Key West and Havana?"], next: "ph3word" },
+
+  ph3word: { loc: "plant", img: "henry_plant", chapter: 3, title: "Word Work: Entrepreneur", type: "q",
+    ela: ["ELA.4.V.1.3"], teaches: ["SS.4.E.1.1"],
+    text: ["Guide Lina called Henry Plant an <b>entrepreneur</b>. Use what you know about him to figure out the word."],
+    q: { kind: "mc", prompt: "An <b>entrepreneur</b> is a person who:",
+      choices: [
+        { label: "starts and runs a business, often taking a risk so it can grow", correct: true, feedback: "Yes. Plant started railroad, steamship, and hotel businesses, and Tampa grew with them." },
+        { label: "reads books out loud to factory workers", feedback: "That is a lector. You'll meet one in Ybor City!" },
+        { label: "travels to new lands to claim them for a king", feedback: "That is an explorer, like Narváez." }
+      ] },
+    hints: ["What businesses did Plant start?", "Did he take a risk by building in a small town?", "Look for the choice about running a business."], next: "ph4" },
+
+  ph4: { loc: "plant", img: "hotel_porch_1902", chapter: 3, speaker: "Guide Lina", title: "The Rocking-Chair War", type: "q",
     teaches: ["SS.4.A.6.4"], facts: ["sawHotel", "sawTroops", "pop1898"],
-    text: ["In <b>1898</b>, the United States went to war with Spain. Tampa became the official <b>port of embarkation</b> for soldiers heading to Cuba, in part because of Plant's railroad, ships, and this huge hotel.",
-           "About <b>30,000</b> soldiers gathered here. Officers and reporters used the hotel as a headquarters. Theodore Roosevelt was among the guests.",
-           "Some locals called it a \"rocking-chair war\" because officers waited on the hotel porches for orders to sail."],
-    q: { kind: "mc", prompt: "Why did the U.S. government choose Tampa as the port of embarkation in 1898?",
-      choices: [
-        { label: "Because of its location, deepwater port, and Plant's railroad and ships", correct: true, feedback: "That's what the National Park Service teaches about this place." },
-        { label: "Because it was the closest city to California", feedback: "Tampa is on Florida's west coast, far from California." },
-        { label: "Because the hotel sold the most ice cream", feedback: "A fun guess, but not the reason." }
-      ] },
-    next: "ph5clue" },
+    text: ["In <b>1898</b>, the United States went to war with Spain. Tampa became the official <b>port of embarkation</b> for soldiers heading to Cuba, in part because of its location, its deepwater port, and Plant's railroad and ships.",
+           "About <b>30,000</b> soldiers gathered here. In May 1898, officers and reporters used the hotel as a headquarters. Theodore Roosevelt was among the guests. By then, Tampa's population was about 25,000.",
+           "This postcard shows the hotel's long porch, lined with rocking chairs. People remember officers waiting on porches like this for orders to sail, which is why this chapter calls it the “Rocking-Chair War.”"],
+    q: { kind: "multi", prompt: "Select <b>ALL</b> the reasons the U.S. government chose Tampa as the port of embarkation in 1898.",
+      options: [
+        { label: "Its location", correct: true },
+        { label: "Its deepwater port", correct: true },
+        { label: "Plant's railroad and ships", correct: true },
+        { label: "It was the closest city to California" },
+        { label: "The hotel sold the most ice cream" }
+      ],
+      feedback: "That's what the National Park Service teaches about this place: location, the deepwater port, and Plant's railroad and ships." },
+    hints: ["Which reasons are about travel by train and ship?", "Was Tampa close to California?", "Three of the choices are real reasons."], next: "ph4camp" },
 
-  ph5clue: { draft: true, loc: "plant", img: "card_cigarbox", chapter: 3, clue: "c2_ybor",
+  ph4camp: { loc: "plant", img: "roughrider_camp_1898", chapter: 3, speaker: "Guide Lina", title: "Primary Source: A Camp in Tampa, 1898", type: "q",
+    teaches: ["SS.4.A.1.1", "SS.4.A.6.4"],
+    facts: ["sawTroops"],
+    text: ["This <b>primary source</b> is a photograph taken in Tampa in <b>1898</b>. It shows a street of tents at the camp of the <b>Rough Riders</b>, the volunteer cavalry regiment that Theodore Roosevelt helped lead.",
+           "Thousands of soldiers lived in camps around Tampa while they waited for ships to Cuba. Look closely at the tents, the soldiers' gear, and the tall pine trees."],
+    q: { kind: "typed", prompt: "Type the year this photograph of the Rough Riders' camp in Tampa was taken:",
+      accept: [["1898"]], sample: "1898",
+      feedback: "Yes, 1898 — the year of the Spanish-American War." },
+    hints: ["The caption says the year.", "It is the year of the Spanish-American War.", "The year is 1898."], next: "ph4order" },
+
+  ph4order: { loc: "plant", img: "saw_camp_1898", chapter: 3, title: "Put Plant's Tampa in Order", type: "q",
+    teaches: ["SS.4.A.9.1"],
+    text: ["Penny shuffled our timeline cards again. This 1898 camp photograph is another primary source from the war. Help Guide Lina put the cards back in order."],
+    q: { kind: "order", prompt: "Drag the cards (or use the ▲ ▼ buttons) to put them in order from <b>EARLIEST</b> (top) to <b>LATEST</b> (bottom).",
+      items: [
+        "1884: Henry Plant brings the railroad to Tampa",
+        "1891: The Tampa Bay Hotel opens as a winter resort",
+        "1898: Tampa is the port of embarkation for soldiers heading to Cuba",
+        "1933: The University of Tampa moves into the old hotel"
+      ] },
+    hints: ["Which year is the smallest number?", "Did the railroad come before or after the hotel?", "Did the university come before or after the war?"], next: "phjournal" },
+
+  phjournal: { loc: "plant", img: "hotel_porch_1902", chapter: 3, speaker: "Guide Lina", title: "Detective Field Journal Entry", type: "story",
+    text: ["Every good detective writes down what they learned. Write a short case note about Chapter 3. Your entry is saved in your Field Journal.",
+           "<i>Writing is optional practice. It is not graded, and it does not change your case score.</i>"],
+    choices: [{ label: "Continue to the lawn", next: "ph5clue" },
+              { label: "✍️ Write my Field Journal entry", act: "journalentry" }], next: "ph5clue" },
+
+  ph5clue: { loc: "plant", img: "hotel_exterior", chapter: 3, clue: "c2_ybor", speaker: "You",
     title: "A Label on the Lawn",
     text: ["Under a palm you find another scrap of the Coded Label. Flowers, a tiny minaret, and a new line of purple ink:",
            "\"Where people from <b>three countries</b> built a city of brick, bread, and boxes.\"",
-           "Guide Lina nods. \"That's Ybor City. Cuba, Spain, and Italy. Let's go.\""],
+           "Guide Lina nods. \"That's Ybor City. Cuba, Spain, and Italy. Let's go.\"",
+           "<b>New clue in your Notebook!</b>"],
     choices: [{ label: "Map to Ybor City", next: "ph5map" }] },
 
-  ph5map: { draft: true, loc: "plant", type: "map", target: "ybor", chapter: 3, title: "Travel: To Ybor City",
+  ph5map: { loc: "plant", type: "map", target: "ybor", chapter: 3, title: "Travel: To Ybor City",
     teaches: ["SS.4.G.1.2", "SS.4.G.1.4"],
     text: "Your clue names a city of brick, bread, and boxes built by people from three countries. Tap Ybor City, just northeast of downtown.",
-    travel: { coins: 2, days: 0, energy: 1, how: "You ride a short streetcar-style hop into Ybor City." }, next: "yc1" },
+    hints: ["Look just northeast of downtown Tampa.", "Which pin has a city symbol?", "Look for the label \"Ybor City.\""],
+    travel: { coins: 2, days: 0, energy: 1, how: "You ride a short streetcar-style hop into Ybor City (−1 energy, 2 coins)." }, next: "c2ch3_end" },
 
+  c2ch3_end: { loc: "ybor", img: "ybor_factory", chapter: 3, speaker: "Professor Pelican", title: "Coming soon…",
+    type: "comingsoon",
+    text: ["You reach the brick streets of Ybor City. Somewhere ahead, a rooster crows — and Penny's red umbrella disappears around a corner.",
+           "You have finished <b>Chapter 3: Henry Plant and the Tampa Bay Hotel</b>! You followed the railroad into Tampa, stood under the silver minarets, and learned how the Spanish-American War changed the city.",
+           "Penny's trail now leads on to <b>Ybor City</b> and finally to the <b>Port of Tampa</b>. Those chapters are coming soon.",
+           "🚂 You unlocked a bonus reward: <b>Plant Express: Silver Minaret Run</b>! Play it from the button below or from your Field Journal."],
+    comingSoon: [
+      { ch: 4, name: "Ybor City", tease: "Cigar factories, immigrants, Cuban bread, and a coded label." },
+      { ch: 5, name: "The Port of Tampa", tease: "Steamships, a wartime embarkation, and the end of the chase." }
+    ],
+    choices: [
+      { label: "🚂 Play Plant Express (bonus)", act: "express" },
+      { label: "✍️ My Field Journal entry", act: "journalentry" },
+      { label: "📒 Open your Field Journal", act: "journal" },
+      { label: "📓 Review your notebook", act: "notebook" },
+      { label: "🏠 Title screen", act: "title" }
+    ] }
+};
+
+/* ===================== DRAFT: CHAPTER 4 YBOR / CHAPTER 5 PORT (coming soon) ===================== */
+var CASE2_SCENES_DRAFT = {
   yc1: { draft: true, loc: "ybor", img: "ybor_factory", chapter: 4, speaker: "Guide Lina", title: "A City of Brick and Work", type: "q",
     teaches: ["SS.4.A.6.1", "SS.4.A.6.2", "SS.4.A.6.3", "SS.4.E.1.1"], facts: ["yborFounded", "yborWhy", "yborYborBio", "yborPop"],
     text: ["In <b>1885–1886</b>, <b>Vicente Martínez-Ybor</b> — born in Spain, a businessman from Cuba and Key West — and <b>Ignacio Haya</b> built a new town of factories and workers' homes here.",
@@ -810,13 +890,13 @@ var CASE2_PICKER = {
     cover: "art/webp/case2_cover.webp",
     blurb: "Penny Pinch has stolen a coded cigar-box label. Follow her clues from Weedon Island to Fort Brooke, the silver minarets, Ybor City, and the port.",
     status: "first-playable",
-    note: "Chapters 1–2 are fully playable. Chapters 3–5 are drafted for the next build." }
+    note: "Chapters 1–3 are fully playable. Chapters 4–5 are coming soon." }
 };
 
 /* Grade 4 standards by stop, computed from the scenes so tags can never drift (v12). */
 var CASE2_STANDARDS_BY_STOP = (function () {
   var out = {}, order = ["weedon", "fortbrooke", "plant", "ybor", "port"];
-  order.forEach(function (k) { out[k] = { playable: k === "weedon" || k === "fortbrooke", ss: [], ela: [] }; });
+  order.forEach(function (k) { out[k] = { playable: k === "weedon" || k === "fortbrooke" || k === "plant", ss: [], ela: [] }; });
   [CASE2_SCENES, CASE2_SCENES_DRAFT].forEach(function (pack) { Object.keys(pack).forEach(function (id) { var sc = pack[id], o = out[sc.loc === "safetyharbor" ? "weedon" : sc.loc]; if (!o) return;
     (sc.teaches || []).forEach(function (c) { if (o.ss.indexOf(c) < 0) o.ss.push(c); }); (sc.ela || []).forEach(function (c) { if (o.ela.indexOf(c) < 0) o.ela.push(c); }); }); });
   order.forEach(function (k) { out[k].ss.sort(); out[k].ela.sort(); });

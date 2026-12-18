@@ -9,7 +9,7 @@ var LocalFlavor = (function () {
     if (!s.localFlavor) s.localFlavor = { solved: {}, bonus: 0, clues: {} };
     return s.localFlavor;
   }
-  var arrivals = { sa1: "staug", fm1: "mose", tl1: "sanluis", sl1: "sanluis", wi1: "weedon", fb1: "fortbrooke" };
+  var arrivals = { sa1: "staug", fm1: "mose", tl1: "sanluis", sl1: "sanluis", wi1: "weedon", fb1: "fortbrooke", ph1: "plant" };
   var words = {
     tradition: ["tradition", "A way of doing something that people pass from one generation to the next."],
     boardwalk: ["boardwalk", "A path made of wooden boards. It lets people walk above wet or sandy ground."],
