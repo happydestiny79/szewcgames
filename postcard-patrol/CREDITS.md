@@ -48,3 +48,16 @@ The file name `fort_brooke_1835.webp` is inherited from FT. The item itself is d
 Florida's State Academic Standards – Social Studies, 2026 (Rule 6A-1.09401, F.A.C.), Grade 3. The wording is copied exactly into `js/standards.js`.
 
 Florida's State Academic Standards (B.E.S.T.) – English Language Arts, 2025 (Rule 6A-1.09401, F.A.C., effective December 2025), Grade 3 and K-12 ELA Expectations. The wording is copied exactly into `js/ela-standards.js`. Source: https://flrules.org/gateway/reference.asp?No=Ref-18865
+
+## Chapter 2 art (v1.2)
+| File | Item | Source |
+|---|---|---|
+| `art/ch2_hub.webp`, `art/ch2_trail.webp`, `art/ch2_storm.webp`, `art/ch2_grove.webp`, `art/ch2_wetland.webp` | Chapter 2 scene art | Made for this game (project art), converted to WebP |
+| `archive/ksc_vab.webp` | Vehicle Assembly Building, NASA Kennedy Space Center, 2020, Ben Smegelsky / NASA | https://commons.wikimedia.org/wiki/File:A_view_of_the_Vehicle_Assembly_Building_(VAB)_at_NASA%E2%80%99s_Kennedy_Space_Center_in_Florida_on_June_22,_2020.jpg (Public domain) |
+| `archive/castillo_aerial.webp` | Aerial view of Castillo de San Marcos, 1965, Jack E. Boucher, Historic American Buildings Survey | https://commons.wikimedia.org/wiki/File:Aerial_view_of_Castillo_De_San_Marcos_-_02.jpg (Public domain) |
+| `archive/castillo.webp` | Castillo de San Marcos, National Park Service | https://commons.wikimedia.org/wiki/File:Castillo_de_San_Marcos.jpg (Public domain) |
+| `archive/historic_capitol.webp` | Historic Capitol, Tallahassee, Carol M. Highsmith, Library of Congress | https://commons.wikimedia.org/wiki/File:Historic_Capitol,_Tallahassee,_Florida_LCCN2011630402.tif (Public domain) |
+| `archive/everglades_sawgrass.webp` | Sawgrass prairie, Everglades | https://commons.wikimedia.org/wiki/File:Sawgrass_Prairie_(49831594452).jpg (Public domain) |
+| `archive/smokies.webp` | Great Smoky Mountains National Park | https://commons.wikimedia.org/wiki/File:Views_at_Great_Smoky_Mountains_National_Park,_Tennessee_and_North_Carolina_(426fab76-5c04-4433-986a-a2498b987862).jpg (Public domain) |
+
+Maps, charts, Florida symbols, and the Airboat Mail Run sprites are drawn by code (SVG/canvas) in the game.

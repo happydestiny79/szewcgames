@@ -92,3 +92,16 @@ Source Sort cards (the letter to grandma, the diary, and so on) are made-up exam
 
 ## Story
 Pip, Professor Pelican, Detective Sam, the mailbag, the feather, and the Florida History Detective Agency are fictional.
+
+## Chapter 2: The Southeast
+| Fact used in game | Note |
+|---|---|
+| Southeast region states in our class: AL, AR, DE, FL, GA, KY, LA, MD, MS, NC, SC, TN, VA, WV (14) | Matches the Chapter 1 regions map. Some sources group Delaware and Maryland with the Northeast or Mid-Atlantic; the game says "In our class" to flag the grouping. |
+| Florida is a peninsula; the Everglades is a wetland often called a "river of grass" | National Park Service |
+| Castillo de San Marcos: Spanish fort in St. Augustine, building began 1672; St. Augustine settled by the Spanish in 1565 | National Park Service |
+| Florida became the 27th state on March 3, 1845; state tree sabal palm; nickname Sunshine State | Florida Department of State |
+| Tallahassee to Jacksonville about 155 miles straight line | Computed from U.S. Census Bureau 2023 Gazetteer city points |
+| Gulf label reads "Gulf of America" to match the Chapter 2 maps; Chapter 1 archive titles keep the historical name "Gulf of Mexico" | Naming note |
+| SS.3.G.4.3 (compare a U.S. region's cultures with Canada, Mexico, or the Caribbean) is not taught in Chapter 2 | Planned for a later chapter (pitch: Ch 8), so it is not tagged as Chapter 2 |
+| Write Back Home is a writing sample for teacher review, not auto-scored | Design note |
+| Airboat Mail Run is just for fun and does not affect standards scores | Design note |
