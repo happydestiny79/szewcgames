@@ -1,6 +1,6 @@
-# Postcard Patrol: The Great Mailbag Mystery (v1.1-preview)
+# Postcard Patrol: The Great Mailbag Mystery (v1.2)
 
-This is a Florida Grade 3 social studies detective game with Grade 3 ELA (B.E.S.T.) woven in (v1.1). **Chapter 1: The Map Room Mystery (Tampa)** is playable.
+This is a Florida Grade 3 social studies detective game with Grade 3 ELA (B.E.S.T.) woven in (v1.1). **Chapter 1: The Map Room Mystery (Tampa)** and **Chapter 2: The Southeast (Florida focus)** are playable.
 
 - Open `index.html` directly, or put the folder anywhere on a web server. All paths are relative and there is no build step. It can live in a Game Lab subfolder.
 - Saves stay in the browser's localStorage. Every key starts with `ppat_`: saves, last player, reports, class, profiles, sound, and read-aloud.
@@ -12,3 +12,11 @@ This is a Florida Grade 3 social studies detective game with Grade 3 ELA (B.E.S.
 - Maps are rebuilt with `tools/make_maps.py` (needs `tools-venv` and `data-src/`).
 
 See CREDITS.md and FACT_CHECK.md.
+
+## Chapter 2: The Southeast (v1.2)
+- Nine stops on the Southeast Trail: Southeast States, Land & Water, Landmarks, Florida Map Tools, Climate & Resources, People & Settlement, Florida Symbols, Many Views, Write Back Home. Chapter 2 opens after Chapter 1 is finished.
+- Chapter 2 files: `js/content-ch2.js`, `js/minigames-ch2.js`, `js/maps-ch2.js`, `js/mapsvg-ch2.js`, `js/reward-airboat.js`. Script order: config, standards, ela-standards, maps, maps-ch2, island, content-ch1, content-ch2, mapsvg, mapsvg-ch2, sound, readaloud, minigames, minigames-ch2, reward-airboat, game.
+- Bold glossary words in Chapter 2 are clickable and show a kid-friendly definition.
+- Write Back Home (Stop 9): guided Postcard Entry with 3 guiding questions and 4 sentence-starter chips. Saved in `ppat_saves_v1` under `entries.ch2`, shown in the Album, shown in the Teacher view (ELA tab, Writing samples), and exported with `PP.entriesCsv()`.
+- Milestone reward: Everglades Airboat Mail Run. Unlocks when Chapter 2 is complete. Each ride is 35 seconds. 2 free plays per chapter; a real Postcard Entry (25+ characters) adds 1 more play, once. Plays and personal best are saved in `bonus.airboat`. The bonus never changes standards scores.
+- Saves: same `ppat_*` keys as v1.1. Chapter 1 progress stays at the top level of each save; Chapter 2 data is added under `ch2`, `bonus`, and `entries`, so v1.1 saves load with no lost progress.

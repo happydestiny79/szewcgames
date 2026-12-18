@@ -296,5 +296,6 @@ var MAPSVG = (function () {
   }
 
   return { world: world, merc: merc, na: na, carib: carib, regions: regions, scalemap: scalemap, town: town, compass: compass, island: island,
-    TOWN: TOWN, TYPES: TYPES, NAMES: NAMES, COLORS: COLORS, keySym: keySym, star: star, esc: esc };
+    TOWN: TOWN, TYPES: TYPES, NAMES: NAMES, COLORS: COLORS, keySym: keySym, star: star, esc: esc,
+    _h: { defs: defs, frame: frame, land: land, label: label, star: star, graticule: graticule, PAINT: PAINT, nextId: function (p) { return p + (++uid); } } };
 })();
