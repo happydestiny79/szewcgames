@@ -35,40 +35,33 @@
       transform: translateY(-1px);
     }
 
-    /* Games pause mode — remove class "games-paused" from <body> to restore every card */
-    body.games-paused a.game-card.paused {
-      position: relative;
-      filter: grayscale(100%);
-      opacity: 0.55;
-      pointer-events: none;
-      cursor: default;
+    .star-rating-btn {
+      min-width: 40px;
+      min-height: 40px;
+      font-size: 1.75rem;
+      line-height: 1;
+      color: rgb(113 113 122);
+      transition: transform 0.15s ease, color 0.15s ease, filter 0.15s ease;
     }
 
-    body.games-paused a.game-card.paused:hover {
-      transform: none;
-      box-shadow: none;
+    .star-rating-btn:hover,
+    .star-rating-btn:focus-visible {
+      color: rgb(250 204 21);
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 6px rgb(250 204 21 / 0.45));
     }
 
-    body.games-paused a.game-card.paused::after {
-      content: 'Paused';
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background: rgb(63 63 70);
-      color: rgb(212 212 216);
-      border: 1px solid rgb(82 82 91);
-      pointer-events: none;
+    .star-rating-btn.is-selected {
+      color: rgb(250 204 21);
+      filter: drop-shadow(0 0 4px rgb(250 204 21 / 0.35));
+    }
+
+    .star-rating-bar:hover .star-rating-btn.is-hover-preview {
+      color: rgb(250 204 21);
     }
   </style>
 </head>
-<!-- TOGGLE: delete "games-paused" from the class list below to turn pause mode off -->
-<body class="games-paused bg-zinc-950 text-zinc-200">
+<body class="bg-zinc-950 text-zinc-200">
   <div class="max-w-5xl mx-auto px-6 py-12">
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
@@ -95,422 +88,55 @@
         <div class="text-sm text-zinc-500">Click any game to play</div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        
-        <!-- Game Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
 
         <!-- Florida Trailblazers -->
-        <a href="florida-trailblazers/index.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-teal-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-teal-400 transition-colors">Florida Trailblazers</div>
-              <div class="text-teal-400 text-sm">Florida history detective</div>
+        <div class="game-card-outer bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden flex flex-col">
+          <a href="florida-trailblazers/index.html" class="game-card group block p-5 flex-1 hover:border-teal-500/50">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="font-semibold text-xl group-hover:text-teal-400 transition-colors">Florida Trailblazers</div>
+                <div class="text-teal-400 text-sm">Florida history detective</div>
+              </div>
+              <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🧭</div>
             </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🧭</div>
+            <div class="mt-4 text-xs text-zinc-400">Florida history detective • Read & solve cases • Grade 4</div>
+          </a>
+          <div class="border-t border-zinc-800 px-5 py-4 bg-zinc-900/80" data-rating-game-id="florida-trailblazers" data-rating-game-name="Florida Trailblazers">
+            <p class="rating-prompt text-base font-medium text-zinc-300 mb-2">Rate this game!</p>
+            <div class="star-rating-bar flex flex-wrap gap-1" role="group" aria-label="Rate Florida Trailblazers from 1 to 5 stars">
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="1" aria-label="Rate Florida Trailblazers 1 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="2" aria-label="Rate Florida Trailblazers 2 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="3" aria-label="Rate Florida Trailblazers 3 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="4" aria-label="Rate Florida Trailblazers 4 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="5" aria-label="Rate Florida Trailblazers 5 out of 5 stars">★</button>
+            </div>
           </div>
-          <div class="mt-4 text-xs text-zinc-400">Florida history detective • Read & solve cases • Grade 4</div>
-        </a>
+        </div>
 
         <!-- Postcard Patrol -->
-        <a href="postcard-patrol/index.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-teal-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-teal-400 transition-colors">Postcard Patrol</div>
-              <div class="text-teal-400 text-sm">U.S. regions mail mystery</div>
+        <div class="game-card-outer bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden flex flex-col">
+          <a href="postcard-patrol/index.html" class="game-card group block p-5 flex-1 hover:border-teal-500/50">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="font-semibold text-xl group-hover:text-teal-400 transition-colors">Postcard Patrol</div>
+                <div class="text-teal-400 text-sm">U.S. regions mail mystery</div>
+              </div>
+              <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">📮</div>
             </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">📮</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Solve the Great Mailbag Mystery • Social studies & reading • Grade 3</div>
-        </a>
-
-        <!-- Air & Fire Avatars -->
-        <a href="Liam.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-indigo-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-indigo-400 transition-colors">Liam</div>
-              <div class="text-emerald-400 text-sm">Air Avatar</div>
+            <div class="mt-4 text-xs text-zinc-400">Solve the Great Mailbag Mystery • Social studies & reading • Grade 3</div>
+          </a>
+          <div class="border-t border-zinc-800 px-5 py-4 bg-zinc-900/80" data-rating-game-id="postcard-patrol" data-rating-game-name="Postcard Patrol">
+            <p class="rating-prompt text-base font-medium text-zinc-300 mb-2">Rate this game!</p>
+            <div class="star-rating-bar flex flex-wrap gap-1" role="group" aria-label="Rate Postcard Patrol from 1 to 5 stars">
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="1" aria-label="Rate Postcard Patrol 1 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="2" aria-label="Rate Postcard Patrol 2 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="3" aria-label="Rate Postcard Patrol 3 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="4" aria-label="Rate Postcard Patrol 4 out of 5 stars">★</button>
+              <button type="button" class="star-rating-btn rounded-xl flex items-center justify-center" data-star="5" aria-label="Rate Postcard Patrol 5 out of 5 stars">★</button>
             </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">💨</div>
           </div>
-          <div class="mt-4 text-xs text-zinc-400">Air bending • Flight • 100 levels</div>
-        </a>
-
-        <!-- Malayah's Wishing Star Game -->
-        <a href="Malayah.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-amber-400 transition-colors">Malayah</div>
-              <div class="text-amber-400 text-sm">Wishing Star</div>
-            </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Find 5 Star People • Outsmart the Witch • Make your wish!</div>
-        </a>
-
-        <a href="Zaire.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-orange-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-orange-400 transition-colors">Zaire</div>
-              <div class="text-orange-400 text-sm">Fire Avatar</div>
-            </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🔥</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Fire bending • Flame dash</div>
-        </a>
-
-        <!-- Kayden - Goblin Fighter -->
-        <a href="Kayden.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-red-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-red-400 transition-colors">Kayden</div>
-              <div class="text-red-400 text-sm">Goblin Fighter</div>
-            </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🗡️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Goblins attack the village • Spear throws • Super mode • Defeat the leader</div>
-        </a>
-
-        <!-- Sarah (Ava the Witch Kidnapper) -->
-        <a href="Sarah.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-purple-400 transition-colors">Sarah</div>
-              <div class="text-purple-400 text-sm">Witch Kidnapper</div>
-            </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🧙‍♀️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Throw • Fling • Monsters • Coins</div>
-        </a>
-        </a>
-
-        <!-- Renamed Games -->
-        <a href="Roberto.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Roberto</div>
-              <div class="text-zinc-400 text-sm">Building</div>
-            </div>
-            <div class="text-3xl opacity-75">🧱</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Block building game</div>
-        </a>
-
-        <a href="Caleb.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Caleb</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🏕️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Caleb's adventure</div>
-        </a>
-
-        <a href="Celin.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Celin</div>
-              <div class="text-zinc-400 text-sm">Timing</div>
-            </div>
-            <div class="text-3xl opacity-75">⏱️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Timing challenge</div>
-        </a>
-
-        <a href="Jaylen.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-emerald-400 transition-colors">Jaylen</div>
-              <div class="text-emerald-400 text-sm">Minecraft Style</div>
-            </div>
-            <div class="text-3xl opacity-75">⛏️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Minecraft Family Edition</div>
-        </a>
-
-        <a href="Sage.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Sage</div>
-              <div class="text-zinc-400 text-sm">Fun</div>
-            </div>
-            <div class="text-3xl opacity-75">🎉</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Fun casual game</div>
-        </a>
-
-        <!-- New Games -->
-        <a href="Landon.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Landon</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Landon's game</div>
-        </a>
-
-        <a href="Ralayah.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Ralayah</div>
-              <div class="text-zinc-400 text-sm">Creative</div>
-            </div>
-            <div class="text-3xl opacity-75">🎨</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Ralayah's creative game</div>
-        </a>
-
-        <a href="Lily.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Lily</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌸</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Lily's game</div>
-        </a>
-
-        <a href="MJ.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">MJ</div>
-              <div class="text-zinc-400 text-sm">Battle</div>
-            </div>
-            <div class="text-3xl opacity-75">⚔️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">MJ's battle game</div>
-        </a>
-
-        <a href="Sophia.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Sophia</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Sophia's game</div>
-        </a>
-
-        <a href="Cairo.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-zinc-300 transition-colors">Cairo</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🏜️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Cairo's game</div>
-        </a>
-
-        <!-- Other Games -->
-        <a href="Zachary.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Zachary</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🗺️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Explore &amp; discover</div>
-        </a>
-
-        <a href="Maddox.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Maddox</div>
-              <div class="text-zinc-400 text-sm">Action</div>
-            </div>
-            <div class="text-3xl opacity-75">⚔️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Fast-paced action</div>
-        </a>
-
-        <a href="Maddox2.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-pink-400 transition-colors">Maddox 2</div>
-              <div class="text-pink-400 text-sm">Fighting Game</div>
-            </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">🥊</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Nur vs Guk • 55 levels • City brawl</div>
-        </a>
-
-        <a href="Makayla.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Makayla</div>
-              <div class="text-zinc-400 text-sm">Creative</div>
-            </div>
-            <div class="text-3xl opacity-75">🎨</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Creative building game</div>
-        </a>
-
-        <a href="AJ.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">AJ</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">AJ's adventure</div>
-        </a>
-
-        <a href="Alex.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Alex</div>
-              <div class="text-zinc-400 text-sm">Action</div>
-            </div>
-            <div class="text-3xl opacity-75">🏃</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Fast action game</div>
-        </a>
-
-        <a href="Deaglan.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Deaglan</div>
-              <div class="text-zinc-400 text-sm">Puzzle</div>
-            </div>
-            <div class="text-3xl opacity-75">🧩</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Puzzle adventure</div>
-        </a>
-
-        <!-- Newly Added Games -->
-        <a href="Allyssa.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Allyssa</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Allyssa's game</div>
-        </a>
-
-        <a href="Emily.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Emily</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌸</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Emily's game</div>
-        </a>
-
-        <a href="Kayla.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Kayla</div>
-              <div class="text-zinc-400 text-sm">Creative</div>
-            </div>
-            <div class="text-3xl opacity-75">🎨</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Kayla's creative game</div>
-        </a>
-
-        <a href="Olivia.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Olivia</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Olivia's game</div>
-        </a>
-
-
-        <a href="Zayden.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Zayden</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🗺️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Zayden's adventure</div>
-        </a>
-
-        
-        <a href="Gabriel.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Gabriel</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🌟</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Gabriel's game</div>
-        </a>
-
-        <a href="Levi.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Levi</div>
-              <div class="text-zinc-400 text-sm">Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75">🗺️</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Levi's adventure</div>
-        </a>
-
-        <a href="Rory.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-zinc-700 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl">Rory</div>
-              <div class="text-zinc-400 text-sm">Creative</div>
-            </div>
-            <div class="text-3xl opacity-75">🎨</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Rory's creative game</div>
-        </a>
-
-        <!-- New: Breyona -->
-        <a href="Breyona.html" class="game-card group block bg-zinc-900 border border-zinc-800 hover:border-pink-500/50 rounded-3xl p-5">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl group-hover:text-pink-400 transition-colors">Breyona</div>
-              <div class="text-pink-400 text-sm">Glam Adventure</div>
-            </div>
-            <div class="text-3xl opacity-75 group-hover:opacity-100 transition-all">✨</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-400">Glam Adventure • p5.js</div>
-        </a>
-
-        <!-- Coming Soon Placeholders -->
-        <div class="game-card group block bg-zinc-900/60 border border-zinc-800 rounded-3xl p-5 opacity-60">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl text-zinc-400">Angel</div>
-              <div class="text-zinc-500 text-sm">Coming Soon</div>
-            </div>
-            <div class="text-3xl opacity-50">👼</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-500">Game in development</div>
         </div>
-
-        <div class="game-card group block bg-zinc-900/60 border border-zinc-800 rounded-3xl p-5 opacity-60">
-          <div class="flex items-start justify-between">
-            <div>
-              <div class="font-semibold text-xl text-zinc-400">Ava</div>
-              <div class="text-zinc-500 text-sm">Coming Soon</div>
-            </div>
-            <div class="text-3xl opacity-50">🌸</div>
-          </div>
-          <div class="mt-4 text-xs text-zinc-500">Game in development</div>
-        </div>
-
-        <!-- Math Games -->
 
       </div>
     </div>
@@ -529,28 +155,84 @@
     </div>
   </div>
   <script>
-    // Games pause allowlist — only these hrefs stay playable while body has "games-paused"
-    const GAMES_PAUSE_ALLOWED_HREFS = [
-      'florida-trailblazers/index.html',
-      'postcard-patrol/index.html',
-    ];
+    const STAR_RATING_SHEET_URL = "https://script.google.com/macros/s/AKfycbzkXOPEEOuoK-3bOG3jH36kFHC5HGNI6K49pFvbpthhp4HhQ_VpoqspcxaBiptL6Nc/exec";
 
-    if (document.body.classList.contains('games-paused')) {
-      const allowed = new Set(GAMES_PAUSE_ALLOWED_HREFS);
-      document.querySelectorAll('a.game-card').forEach((card) => {
-        const href = card.getAttribute('href');
-        if (href && allowed.has(href)) {
-          return;
-        }
-        card.classList.add('paused');
-        card.setAttribute('tabindex', '-1');
-        card.setAttribute('aria-disabled', 'true');
-        if (href) {
-          card.dataset.pausedHref = href;
-          card.removeAttribute('href');
-        }
+    function storageKeyForGame(gameId) {
+      return "gamelab_rating_" + gameId;
+    }
+
+    function applyStarSelection(block, rating) {
+      const stars = block.querySelectorAll(".star-rating-btn");
+      stars.forEach((btn) => {
+        const value = Number(btn.dataset.star);
+        btn.classList.toggle("is-selected", value <= rating);
+      });
+      const prompt = block.querySelector(".rating-prompt");
+      if (prompt) {
+        prompt.textContent = "Thanks! You gave it " + rating + "/5 ⭐";
+      }
+    }
+
+    function sendStarRating(gameName, rating) {
+      fetch(STAR_RATING_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          game: gameName,
+          liked: rating + "/5 stars",
+          improved: "",
+          ideas: "",
+          name: "Star Rating",
+          timestamp: new Date().toISOString()
+        })
+      }).then(() => {
+        console.log("Star rating sent for", gameName);
+      }).catch((err) => {
+        console.log("Could not send star rating:", err);
       });
     }
+
+    function initStarRatings() {
+      document.querySelectorAll("[data-rating-game-id]").forEach((block) => {
+        const gameId = block.dataset.ratingGameId;
+        const gameName = block.dataset.ratingGameName;
+        const bar = block.querySelector(".star-rating-bar");
+        const saved = localStorage.getItem(storageKeyForGame(gameId));
+        if (saved) {
+          const rating = Number(saved);
+          if (rating >= 1 && rating <= 5) {
+            applyStarSelection(block, rating);
+          }
+        }
+
+        bar.querySelectorAll(".star-rating-btn").forEach((btn) => {
+          btn.addEventListener("mouseenter", () => {
+            const hover = Number(btn.dataset.star);
+            bar.querySelectorAll(".star-rating-btn").forEach((s) => {
+              s.classList.toggle("is-hover-preview", Number(s.dataset.star) <= hover);
+            });
+          });
+          btn.addEventListener("mouseleave", () => {
+            bar.querySelectorAll(".star-rating-btn").forEach((s) => {
+              s.classList.remove("is-hover-preview");
+            });
+          });
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const rating = Number(btn.dataset.star);
+            localStorage.setItem(storageKeyForGame(gameId), String(rating));
+            applyStarSelection(block, rating);
+            sendStarRating(gameName, rating);
+          });
+        });
+      });
+    }
+
+    initStarRatings();
   </script>
 </body>
 </html>
