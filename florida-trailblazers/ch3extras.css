@@ -21,3 +21,37 @@
 .ex-score { font-size: 1.5rem; margin: 6px 0; }
 #ex-again[disabled] { opacity: .5; cursor: not-allowed; }
 @media (max-width: 520px) { .ex-panel { padding: 12px; } .ex-hud { font-size: 1rem; gap: 10px; } }
+
+/* v13 polish: Plant Express HUD + controls (high contrast, storybook brass/wood) */
+.express-root { background: radial-gradient(ellipse at 50% 30%, rgba(70,42,20,.86), rgba(18,12,8,.92)); }
+.ex-hud { width: min(96vw, 900px); box-sizing: border-box; display: flex; gap: 10px; align-items: stretch; justify-content: center; flex-wrap: nowrap;
+  margin-bottom: 8px; padding: 8px 10px; border-radius: 16px; color: #fff6df;
+  background: linear-gradient(#2f5a44, #1f4233 60%, #183528); border: 3px solid #d8ad55;
+  box-shadow: 0 4px 0 #7a5a22, 0 10px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,200,.25); }
+.ex-title { display: flex; align-items: center; padding: 0 10px 0 4px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.15rem; color: #ffe6a6; white-space: nowrap; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.ex-stat { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 12px;
+  background: linear-gradient(rgba(255,255,255,.10), rgba(0,0,0,.12)); border: 1.5px solid rgba(232,196,120,.55); line-height: 1.1; }
+.ex-lbl { font-size: .72rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #f4d58c; }
+.ex-stat b { font-size: 1.45rem; font-weight: 800; color: #fffaf0; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.ex-leave { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; min-width: 104px; padding: 8px 18px;
+  font: inherit; font-weight: 800; font-size: 1.05rem; color: #4a2a10; cursor: pointer; border-radius: 999px;
+  background: linear-gradient(#fff6dc, #f3dca6); border: 2.5px solid #b8862f; box-shadow: 0 3px 0 #7a5518, inset 0 1px 0 #fff; }
+.ex-leave:hover { background: linear-gradient(#fffbe9, #f8e6b8); }
+.ex-leave:active { transform: translateY(2px); box-shadow: 0 1px 0 #7a5518; }
+.ex-leave:focus-visible, .ex-controls .btn:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
+#ex-canvas { border: 4px solid #8a5a28; outline: 2px solid #d8ad55; border-radius: 14px; background: #f6c98a; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.ex-controls { gap: 18px; margin-top: 12px; }
+.ex-controls .btn { min-width: 150px; min-height: 58px; font-size: 1.3rem; font-weight: 800; color: #3d2410; border-radius: 16px;
+  background: linear-gradient(#fff4d6, #f0d49a); border: 2.5px solid #8a5a28; box-shadow: 0 5px 0 #6b4220, 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 #fff; }
+.ex-controls .btn:hover { background: linear-gradient(#fff9e6, #f6dfa9); }
+.ex-controls .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #6b4220, inset 0 1px 0 #fff; }
+.ex-arrow { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; color: #fff6df;
+  background: linear-gradient(#3a6a50, #214634); border: 2px solid #d8ad55; }
+@media (max-width: 640px) {
+  .ex-title { display: none; }
+  .ex-hud { gap: 6px; padding: 6px; }
+  .ex-stat { padding: 2px 4px; }
+  .ex-stat b { font-size: 1.25rem; }
+  .ex-leave { min-width: 84px; padding: 6px 12px; font-size: 1rem; }
+  .ex-controls .btn { min-width: 128px; min-height: 56px; }
+}
