@@ -372,3 +372,18 @@ Informational passages were written for the game from the sources listed in `FAC
 ## What this pack does not include
 
 Sound, fonts, and code libraries are unchanged from the live game and are credited in the main `CREDITS.md` when this case is integrated. This file covers Case 2 source assets only.
+
+## v13: Case 2 Chapter 3 photographs (Henry Plant and the Tampa Bay Hotel)
+
+Six real historical photographs were added for Case 2, Chapter 3. All six are **public domain** on Wikimedia Commons (licenses checked with the Commons imageinfo/extmetadata API). Each is stored in `assets/img/` and `assets/img/flavor-case2/`, with a `_s` thumbnail. Existing real photos reused in Chapter 3: `hotel_exterior` (Ebyabe, CC BY 2.5) and `hotel_minarets` (Carol M. Highsmith, public domain). The Plant Express bonus game draws its own simple shapes on a canvas; it uses no image files.
+
+| # | File | Title / description | Author / creator | License | Source | Used for | Changes |
+|---|---|---|---|---|---|---|---|
+| 1 | `port_tampa_rails.webp` | Port Tampa and Tampa Inn, Tampa, Fla (NYPL b12647398-62393).tiff. *Rails to the deep water* | Detroit Publishing Company | Public domain | <https://commons.wikimedia.org/wiki/File:Port_Tampa_and_Tampa_Inn,_Tampa,_Fla_(NYPL_b12647398-62393).tiff> | Chapter 3 (Case 2) | Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. |
+| 2 | `henry_plant.webp` | Henry Bradley Plant.jpg. *The railroad builder* | Unknown (Florida Photographic Collection) | Public domain | <https://commons.wikimedia.org/wiki/File:Henry_Bradley_Plant.jpg> | Chapter 3 (Case 2) | Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. |
+| 3 | `hotel_river_1902.webp` | Detroit Photographic Company (0279).jpg. *The hotel across the river* | Detroit Photographic Company (photochrom postcard) | Public domain | <https://commons.wikimedia.org/wiki/File:Detroit_Photographic_Company_(0279).jpg> | Chapter 3 (Case 2) | Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. |
+| 4 | `hotel_porch_1902.webp` | Tampa Bay Hotel, the Porch, Tampa, Fla (NYPL b12647398-62392).tiff. *Rocking chairs on the porch* | Detroit Publishing Company | Public domain | <https://commons.wikimedia.org/wiki/File:Tampa_Bay_Hotel,_the_Porch,_Tampa,_Fla_(NYPL_b12647398-62392).tiff> | Chapter 3 (Case 2) | Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. |
+| 5 | `roughrider_camp_1898.webp` | Street of Company E at the Rough Riders' camp- Tampa, Florida (3465708856).jpg. *A street of tents, 1898* | State Library and Archives of Florida | Public domain | <https://commons.wikimedia.org/wiki/File:Street_of_Company_E_at_the_Rough_Riders%27_camp-_Tampa,_Florida_(3465708856).jpg> | Chapter 3 (Case 2) | Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. |
+| 6 | `saw_camp_1898.webp` | Spanish-American war camp scene- Tampa, Florida (3465709228).jpg. *Waiting in camp, 1898* | State Library and Archives of Florida | Public domain | <https://commons.wikimedia.org/wiki/File:Spanish-American_war_camp_scene-_Tampa,_Florida_(3465709228).jpg> | Chapter 3 (Case 2) | Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations. |
+
+Union Station photographs were not used: the station opened in 1912, after Plant's 1884 railroad reached Tampa.

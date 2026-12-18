@@ -25,7 +25,7 @@ var CASE = (function () {
       cover: "assets/img/case2_cover.webp",
       blurb: "Penny Pinch has stolen a coded cigar-box label. Follow her clues from Weedon Island to Fort Brooke, the silver minarets, Ybor City, and the port.",
       status: "first-playable",
-      note: "Chapters 1–2 are fully playable. Chapters 3–5 are coming soon.",
+      note: "Chapters 1–3 are fully playable. Chapters 4–5 are coming soon.",
       saveKey: "ftb_case2_save_v11",
       reportKey: "ftb_case2_reports_v11",
       introId: "c2intro",

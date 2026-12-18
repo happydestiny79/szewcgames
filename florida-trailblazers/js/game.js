@@ -579,6 +579,8 @@
     if (c.act === "journal") { if (window.JOURNAL) JOURNAL.open({ from: "game" }); return; }
     if (c.act === "notebook") { notebook(); return; }
     if (c.act === "title") { title(); return; }
+    if (c.act === "express") { if (window.CH3) CH3.openExpress("scene"); return; }
+    if (c.act === "journalentry") { if (window.CH3) CH3.openEntry("scene"); return; }
     if (c.next) go(c.next);
   }
   function comingSoonScene(sc) {
@@ -792,7 +794,7 @@
     if (!window.CASE) { newCase(); return; }
     var cards = CASE.ids().map(function (id) {
       var m = CASE.meta(id);
-      var soon = m.status && m.status !== "playable" ? '<span class="case-status">Chapters 1–2 playable · 3–5 coming soon</span>' : '<span class="case-status">Fully playable</span>';
+      var soon = m.status && m.status !== "playable" ? '<span class="case-status">Chapters 1–3 playable · 4–5 coming soon</span>' : '<span class="case-status">Fully playable</span>';
       return '<button type="button" class="case-card" id="pick-' + id + '" data-case="' + id + '">' +
         '<img class="case-card-art" src="' + m.cover + '" alt="">' +
         '<span class="case-card-kicker">Case ' + (id === "case2" ? "2" : "1") + '</span>' +
