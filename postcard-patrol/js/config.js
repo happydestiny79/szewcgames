@@ -2,7 +2,7 @@
    with Florida Trailblazers or other games in the same Game Lab site. */
 var GAME_TITLE = "Postcard Patrol";
 var GAME_SUBTITLE = "The Great Mailbag Mystery";
-var GAME_VERSION = "1.2";
+var GAME_VERSION = "1.3";
 var SAVES_KEY = "ppat_saves_v1";      /* { studentName: progress } */
 var LAST_KEY = "ppat_last_v1";        /* last student who played on this device */
 var REPORT_KEY = "ppat_reports_v1";   /* per-student, per-item answer records for the Teacher view */

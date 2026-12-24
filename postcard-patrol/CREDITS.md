@@ -61,3 +61,20 @@ Florida's State Academic Standards (B.E.S.T.) – English Language Arts, 2025 (R
 | `archive/smokies.webp` | Great Smoky Mountains National Park | https://commons.wikimedia.org/wiki/File:Views_at_Great_Smoky_Mountains_National_Park,_Tennessee_and_North_Carolina_(426fab76-5c04-4433-986a-a2498b987862).jpg (Public domain) |
 
 Maps, charts, Florida symbols, and the Airboat Mail Run sprites are drawn by code (SVG/canvas) in the game.
+
+## Chapter 3 art (v1.3)
+| File | Item | Source |
+|---|---|---|
+| `art/ch3_hub.webp`, `art/ch3_foodtruck_bg.webp` | Chapter 3 hub scene and food truck background | Made for this game (project art), converted to WebP |
+| `food/dish_*.webp`, `food/ing_*.webp` | Food truck dishes and ingredients | Made for this game (project art), cut out and converted to WebP |
+| `archive/independence_hall.webp` | Independence Hall, north side, NPS Photo | https://commons.wikimedia.org/wiki/File:In_the_18th_century,_Independence_Hall_was_known_as_the_Pennsylvania_State_House._The_building_housed_all_three_branches_of_the_(7f78b5f4-6a05-4885-af23-89c28d3631cd).jpg (Public domain) |
+| `archive/liberty_bell.webp` | Liberty `ell, 2006, NoTalkMan | https://commons.wikimedia.org/wiki/File:Liberty_`ell_2006.JPG (CC0) |
+| `archive/niagara.webp` | Niagara Falls, Kristofore | https://commons.wikimedia.org/wiki/File:Chutes_du_Niagara_zoom.JPG (Public domain) |
+| `archive/washington_monument.webp` | Washington Monument, Amy Davis, U.S. Department of Transportation | https://commons.wikimedia.org/wiki/File:George_Washington_Memorial_Parkway_-_View_of_Washington_Monument_-_NARA_-_7718550.jpg (Public domain) |
+| `archive/us_capitol.webp` | United States Capitol, Antny08 | https://commons.wikimedia.org/wiki/File:Close-up_US_Capitol_Photo.jpg (CC0) |
+| `archive/constitution_p1.webp` | Constitution of the United States, page 1 | https://commons.wikimedia.org/wiki/File:Constitution_of_the_United_States_-_DPLA_-_9ca804144bd5965e992ae3528bc3c6a3_(page_1).jpg (Public domain) |
+| `archive/signing_constitution.webp` | Scene at the Signing of the Constitution, Howard Chandler Christy | https://commons.wikimedia.org/wiki/File:Scene_at_the_Signing_of_the_Constitution_of_the_United_States.jpg (Public domain) |
+| `archive/vermont_fall.webp` | `rattleboro, Vermont in fall, Ken Gallager | https://commons.wikimedia.org/wiki/File:`rattleboroFall.jpg (Public domain) |
+| `archive/tuskegee_airmen.webp` | Tuskegee Airmen, 332nd Fighter Group pilots, Toni Frissell, Library of Congress | https://commons.wikimedia.org/wiki/File:Tuskegee_Airmen_332nd_Fighter_Group_pilots_ppmsca13245u.jpg (Public domain) |
+
+The Northeast region map, trail map, seasons chart, and three-branches art are drawn by code (SVG) in the game.
