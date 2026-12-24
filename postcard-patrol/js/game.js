@@ -1,14 +1,18 @@
-/* Postcard Patrol — game engine (Chapter 1 + Chapter 2: The Southeast).
+/* Postcard Patrol — game engine (Chapter 1, Chapter 2: The Southeast, Chapter 3: The Northeast).
    Plain JavaScript, no build step, works from a file:// link or any web folder. All saves use "ppat_" keys. */
 var PP = (function () {
   "use strict";
   var app, S = { scene: "title", turn: 0, name: null };
-  var CHAPTERS = { 1: CHAPTER1, 2: CHAPTER2 };
-  var CUR = 1;                                   /* chapter on screen (1 = Map Room, 2 = Southeast Trail) */
+  var CHAPTERS = { 1: CHAPTER1, 2: CHAPTER2, 3: CHAPTER3 };
+  var CUR = 1;                                   /* chapter on screen (1 = Map Room, 2 = Southeast Trail, 3 = Northeast Trail) */
   function chap() { return CHAPTERS[CUR]; }
   function sts() { return chap().stations; }
-  function cp(p) { p = p || prog(); return CUR === 2 ? p.ch2 : p; }   /* the progress record for the current chapter */
+  function cp(p) { p = p || prog(); return CUR === 2 ? p.ch2 : CUR === 3 ? p.ch3 : p; }   /* the progress record for the current chapter */
   function isCh2() { return CUR === 2; }
+  function isCh3() { return CUR === 3; }
+  function isTrail() { return CUR >= 2; }          /* Chapters 2 and 3 use "stops" on a trail */
+  var PC_ALL = 27;                                 /* 9 postcards per chapter × 3 chapters */
+  function hubName() { return CUR === 1 ? "Map Room" : chap().hubName; }
 
   /* ---------------- storage ---------------- */
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -26,6 +30,9 @@ var PP = (function () {
     if (!p.ch2 || typeof p.ch2 !== "object") p.ch2 = blankCh2();
     var c = p.ch2;
     if (!c.done) c.done = {}; if (!c.postcards) c.postcards = {};
+    if (!p.ch3 || typeof p.ch3 !== "object") p.ch3 = blankCh2();
+    var c3 = p.ch3;
+    if (!c3.done) c3.done = {}; if (!c3.postcards) c3.postcards = {};
     if (!p.bonus || typeof p.bonus !== "object") p.bonus = {};
     if (!p.bonus.airboat || typeof p.bonus.airboat !== "object") p.bonus.airboat = { used: 0, best: 0, runs: 0 };
     return p;
@@ -36,6 +43,8 @@ var PP = (function () {
   }
   function ch1Done(p) { p = p || prog(); return !!(p && (p.complete || CHAPTER1.stations.every(function (s) { return p.done && p.done[s.id]; }))); }
   function ch2Unlocked(p) { return ch1Done(p); }
+  function ch2Done(p) { p = p || prog(); return !!(p && p.ch2 && (p.ch2.complete || CHAPTER2.stations.every(function (s) { return p.ch2.done && p.ch2.done[s.id]; }))); }
+  function ch3Unlocked(p) { return ch2Done(p); }
   function putProg(p) { var all = saves(); p.updated = Date.now(); all[keyOf(p.name)] = p; jset(SAVES_KEY, all); }
   function newProg(name) {
     return { name: name, created: Date.now(), updated: Date.now(), intro: 0, introDone: false, done: {}, postcards: {}, pos: null, ending: 0, complete: false, version: GAME_VERSION };
@@ -79,7 +88,8 @@ var PP = (function () {
   function done1(p) { p = p || prog(); return doneIn(p, CHAPTER1.stations); }
   function done2(p) { p = p || prog(); return p && p.ch2 ? doneIn(p.ch2, CHAPTER2.stations) : 0; }
   function pcCount(p) { p = p || prog(); if (!p) return 0; var c = cp(p); return c && c.postcards ? Object.keys(c.postcards).length : 0; }
-  function pcTotal(p) { p = p || prog(); if (!p) return 0; return Object.keys(p.postcards || {}).length + (p.ch2 ? Object.keys(p.ch2.postcards || {}).length : 0); }
+  function done3(p) { p = p || prog(); return p && p.ch3 ? doneIn(p.ch3, CHAPTER3.stations) : 0; }
+  function pcTotal(p) { p = p || prog(); if (!p) return 0; return Object.keys(p.postcards || {}).length + (p.ch2 ? Object.keys(p.ch2.postcards || {}).length : 0) + (p.ch3 ? Object.keys(p.ch3.postcards || {}).length : 0); }
   function unlocked(p, idx) { if (cls().unlockAll) return true; if (idx === 0) return true; var c = cp(p); return !!c.done[sts()[idx - 1].id]; }
 
   function toast(msg) {
@@ -120,6 +130,7 @@ var PP = (function () {
   function render(scene, html, opts) {
     opts = opts || {};
     try { if (typeof AIRBOAT !== "undefined") AIRBOAT.stop(); } catch (e) {}
+    try { if (typeof FOODTRUCK !== "undefined") FOODTRUCK.stop(); } catch (e) {}
     S.scene = scene; S.turn++;
     try { READALOUD.cancel(); } catch (e) {}
     app.innerHTML = html;
@@ -133,14 +144,16 @@ var PP = (function () {
   /* Clickable vocabulary (Chapter 2): bold words that are in the glossary become tap-for-meaning buttons. */
   var VOCAB_KEYS = null;
   function vocabify(root) {
-    if (!isCh2() || typeof GLOSSARY2 === "undefined" || !root) return;
-    if (!VOCAB_KEYS) VOCAB_KEYS = Object.keys(GLOSSARY2).sort(function (a, b) { return b.length - a.length; });
+    if (!isTrail() || !root) return;
+    var GL = isCh3() ? (typeof GLOSSARY3 !== "undefined" ? GLOSSARY3 : null) : (typeof GLOSSARY2 !== "undefined" ? GLOSSARY2 : null);
+    if (!GL) return;
+    if (!VOCAB_KEYS || VOCAB_KEYS.gl !== GL) { VOCAB_KEYS = Object.keys(GL).sort(function (a, b) { return b.length - a.length; }); VOCAB_KEYS.gl = GL; }
     $$("section.panel b, section.panel .vocab-demo", root).forEach(function (b) {
       if (b.closest("button, .choice, .wordbank, .hud")) return;
       var w = b.textContent.trim().toLowerCase().replace(/[.,!?:;“”"]/g, "");
-      var key = GLOSSARY2[w] ? w : null;
+      var key = GL[w] ? w : null;
       if (!key) return;
-      b.classList.add("vocab"); b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("data-def", GLOSSARY2[key]);
+      b.classList.add("vocab"); b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("data-def", GL[key]);
       b.setAttribute("aria-label", b.textContent + ": tap to see what it means");
     });
   }
@@ -165,8 +178,8 @@ var PP = (function () {
   function hud() {
     var p = prog();
     return '<header class="hud"><button class="hud-btn" id="menu" type="button" aria-label="Menu">☰ <span>Menu</span></button>' +
-      '<div class="hud-title"><b>Chapter ' + CUR + '</b><span>' + esc(isCh2() ? CHAPTER2.short : "The Map Room Mystery") + '</span></div>' +
-      '<button class="hud-btn hud-pc" id="hud-album" type="button" aria-label="Postcard Album, ' + pcTotal(p) + ' of 18 postcards"><img src="assets/img/icons/icon_album.webp" alt=""> <b>' + pcTotal(p) + '/18</b></button>' +
+      '<div class="hud-title"><b>Chapter ' + CUR + '</b><span>' + esc(CUR === 1 ? "The Map Room Mystery" : chap().short) + '</span></div>' +
+      '<button class="hud-btn hud-pc" id="hud-album" type="button" aria-label="Postcard Album, ' + pcTotal(p) + ' of ' + PC_ALL + ' postcards"><img src="assets/img/icons/icon_album.webp" alt=""> <b>' + pcTotal(p) + '/' + PC_ALL + '</b></button>' +
       '<button class="hud-btn" id="snd" type="button" aria-label="Sound">🔇</button></header>';
   }
   function wireHud() {
@@ -178,9 +191,12 @@ var PP = (function () {
   function openMenu() {
     sfx("tap");
     var p0 = prog();
+    var chBtn = function (n, icon, label) { return CUR === n ? "" : '<button class="btn wide" id="mn-ch' + n + '" type="button">' + icon + " " + label + '</button>'; };
     var html = '<div class="menu-list">' +
-      '<button class="btn wide" id="mn-hub" type="button">🗺️ ' + (isCh2() ? "Southeast Trail" : "Map Room") + '</button>' +
-      (isCh2() ? '<button class="btn wide" id="mn-ch1" type="button">🏛️ Chapter 1: Map Room</button>' : (ch2Unlocked(p0) ? '<button class="btn wide" id="mn-ch2" type="button">🌴 Chapter 2: Southeast Trail</button>' : '')) +
+      '<button class="btn wide" id="mn-hub" type="button">🗺️ ' + hubName() + '</button>' +
+      chBtn(1, "🏛️", "Chapter 1: Map Room") +
+      (ch2Unlocked(p0) ? chBtn(2, "🌴", "Chapter 2: Southeast Trail") : "") +
+      (ch3Unlocked(p0) ? chBtn(3, "🍂", "Chapter 3: Northeast Trail") : "") +
       (airboatUnlocked(p0) ? '<button class="btn wide" id="mn-boat" type="button">🚤 Everglades Airboat Mail Run</button>' : '') +
       '<button class="btn wide" id="mn-album" type="button">📬 Postcard Album</button>' +
       (READALOUD.available() ? '<button class="btn wide" id="mn-ra" type="button">🔊 Read to me settings</button>' : "") +
@@ -189,8 +205,9 @@ var PP = (function () {
       '<p class="small">Playing as <b>' + esc(S.name) + '</b>. Your progress saves on this device automatically.</p>';
     modal("Menu", html, [{ label: "Close" }]);
     $("#mn-hub").onclick = function () { closeModal(); hub(); };
-    if ($("#mn-ch1")) $("#mn-ch1").onclick = function () { closeModal(); CUR = 1; hub(); };
+    if ($("#mn-ch1")) $("#mn-ch1").onclick = function () { closeModal(); enterCh1(); };
     if ($("#mn-ch2")) $("#mn-ch2").onclick = function () { closeModal(); enterCh2(); };
+    if ($("#mn-ch3")) $("#mn-ch3").onclick = function () { closeModal(); enterCh3(); };
     if ($("#mn-boat")) $("#mn-boat").onclick = function () { closeModal(); airboatLobby("hub"); };
     $("#mn-album").onclick = function () { closeModal(); album("hub"); };
     if ($("#mn-ra")) $("#mn-ra").onclick = function () { closeModal(); READALOUD.openSettings(); };
@@ -202,7 +219,7 @@ var PP = (function () {
   function title() {
     S.music = "title"; music("title");
     var last = jget(LAST_KEY, null), p = last ? prog(last) : null, names = Object.keys(saves());
-    var cont = p ? '<button class="btn big title-cont" id="cont" type="button">▶ Continue as <b>' + esc(p.name) + '</b><small>' + pcTotal(p) + ' of 18 postcards found</small></button>' : "";
+    var cont = p ? '<button class="btn big title-cont" id="cont" type="button">▶ Continue as <b>' + esc(p.name) + '</b><small>' + pcTotal(p) + ' of ' + PC_ALL + ' postcards found</small></button>' : "";
     var sw = names.length > (p ? 1 : 0) ? '<button class="btn link" id="switch" type="button">Someone else? Pick your name</button>' : "";
     render("title", '<div class="title-screen">' +
       '<div class="title-topbar">' +
@@ -218,7 +235,7 @@ var PP = (function () {
           '<button class="btn big title-new title-glow" id="new" type="button"><img src="assets/img/icons/icon_mailbag.webp" alt=""> New case</button>' + cont + sw +
           '<button class="btn title-album" id="talbum" type="button"><img src="assets/img/icons/icon_album.webp" alt=""> Postcard Album</button>' +
         '</div>' +
-        '<div class="chapter-strip"><span class="chip on">Ch 1 · Map Room Mystery</span>' + (p && ch2Unlocked(p) ? '<span class="chip on">Ch 2 · Southeast</span>' : '<span class="chip off">Ch 2 · Southeast ' + (p ? "🔒 finish Chapter 1" : "") + '</span>') + '<span class="chip off">Ch 3 · Northeast — coming soon</span></div>' +
+        '<div class="chapter-strip"><span class="chip on">Ch 1 · Map Room Mystery</span>' + (p && ch2Unlocked(p) ? '<span class="chip on">Ch 2 · Southeast</span>' : '<span class="chip off">Ch 2 · Southeast ' + (p ? "🔒 finish Chapter 1" : "") + '</span>') + (p && ch3Unlocked(p) ? '<span class="chip on">Ch 3 · Northeast</span>' : '<span class="chip off">Ch 3 · Northeast ' + (p ? "🔒 finish Chapter 2" : "") + '</span>') + '</div>' +
         '<p class="title-foot">Version ' + esc(GAME_VERSION) + ' · <button class="btn link" id="credits" type="button">Credits</button></p>' +
       '</div></div>');
     $("#new").onclick = function () { sfx("tap"); nameEntry(); };
@@ -272,6 +289,7 @@ var PP = (function () {
   }
   function resume() {
     var p = prog();
+    if (p.lastCh === 3 && ch3Unlocked(p)) return resumeCh3();
     if (p.lastCh === 2 && ch2Unlocked(p)) return resumeCh2();
     CUR = 1;
     if (!p.introDone) return story(CHAPTER1.intro, "intro", p.intro || 0);
@@ -291,6 +309,18 @@ var PP = (function () {
     if (!ch2Unlocked(p)) { toast("Finish Chapter 1 to open Chapter 2."); return; }
     p.lastCh = 2; putProg(p); resumeCh2();
   }
+  function resumeCh3() {
+    var p = prog(), c = p.ch3; CUR = 3;
+    if (!c.introDone) return story(CHAPTER3.intro, "intro", c.intro || 0);
+    if (c.pos && c.pos.st && stationById(c.pos.st)) return station(c.pos.st, c.pos.i || 0, c.pos.r || 0);
+    if (!c.complete && doneIn(c, CHAPTER3.stations) === CHAPTER3.stations.length) return story(CHAPTER3.ending, "ending", c.ending || 0);
+    hub();
+  }
+  function enterCh3() {
+    var p = prog();
+    if (!ch3Unlocked(p)) { toast("Finish Chapter 2 to open Chapter 3."); return; }
+    p.lastCh = 3; putProg(p); resumeCh3();
+  }
   function enterCh1() { var p = prog(); p.lastCh = 1; putProg(p); CUR = 1; resume(); }
 
   /* ---------------- story scenes ---------------- */
@@ -305,7 +335,7 @@ var PP = (function () {
       '<h2>' + esc(s.title) + '</h2>' +
       s.text.map(function (t) { return '<p class="bubble-p">' + fill(t) + '</p>'; }).join("") +
       '<div class="step-nav">' + (idx > 0 ? '<button class="btn ghost" id="prev" type="button">← Back</button>' : '<span></span>') +
-      '<button class="btn primary big" id="next" type="button">' + (idx < steps.length - 1 ? "Next ▶" : (kind === "intro" ? (isCh2() ? "Start the Southeast Trail ▶" : "Enter the Map Room ▶") : "See my badge ▶")) + '</button></div>' +
+      '<button class="btn primary big" id="next" type="button">' + (idx < steps.length - 1 ? "Next ▶" : (kind === "intro" ? (isTrail() ? "Start the " + chap().hubName + " ▶" : "Enter the Map Room ▶") : "See my badge ▶")) + '</button></div>' +
       dots(steps.length, idx) + '</section></main>');
     $("#next").onclick = function () {
       sfx("tap");
@@ -319,7 +349,7 @@ var PP = (function () {
   }
   function dots(n, i) { var s = '<div class="dots" aria-hidden="true">'; for (var k = 0; k < n; k++) s += '<i class="' + (k === i ? "on" : k < i ? "past" : "") + '"></i>'; return s + '</div>'; }
 
-  /* ---------------- hub: the Map Room (Ch 1) / Southeast Trail (Ch 2) ---------------- */
+  /* ---------------- hub: the Map Room (Ch 1) / Southeast Trail (Ch 2) / Northeast Trail (Ch 3) ---------------- */
   var TRAIL_PTS = ["TLH", "GROVE", "STAUG", "KSC", "OKEE", "EVER", "MIA", "KW", "STAUG"];
   function trailMap(c) {
     var list = CHAPTER2.stations, nextIdx = -1;
@@ -332,12 +362,26 @@ var PP = (function () {
     if (!route.length) route.push({ pt: TRAIL_PTS[0], state: "next" });
     return MAPSVG.se({ labels: 1, route: route, aria: "Map of the Southeast Trail. Green pins are stops you finished." });
   }
+  var TRAIL3_PTS = ["PHL", "PHL", "DC", "BOS", "PHL", "DC", "NIAG", "PHL", "BOS"];
+  function trailMap3(c) {
+    var list = CHAPTER3.stations, nextIdx = -1, M = MAPS.ne;
+    for (var i = 0; i < list.length; i++) if (!c.done[list[i].id]) { nextIdx = i; break; }
+    var route = [], seen = {};
+    for (var k = 0; k < list.length; k++) {
+      if (!c.done[list[k].id] && k !== nextIdx) break;
+      var key = TRAIL3_PTS[k], xy = M.pts[key].slice(), n = seen[key] || 0; seen[key] = n + 1;
+      if (n) { xy = [xy[0] + 30 * n, xy[1] + 24 * n]; }
+      route.push({ xy: xy, state: c.done[list[k].id] ? "done" : "next" });
+    }
+    if (!route.length) route.push({ xy: M.pts[TRAIL3_PTS[0]], state: "next" });
+    return MAPSVG.ne({ labels: 1, route: route, aria: "Map of the Northeast Trail. Green pins are stops you finished." });
+  }
   function hub() {
     var p = prog(), c = cp(p), L = sts(), N = L.length; c.pos = null; putProg(p);
     S.music = "map"; music("map");
     var n = doneCount(p), nextIdx = -1;
     for (var i = 0; i < N; i++) if (!c.done[L[i].id]) { nextIdx = i; break; }
-    var word = isCh2() ? "Stop" : "Station", back = isCh2() ? "Southeast Trail" : "Map Room";
+    var word = isTrail() ? "Stop" : "Station", back = hubName();
     var line = n === 0 ? "Start at " + word + " 1. Each " + word.toLowerCase() + " hides one of my postcards!" :
       n < N ? "You found " + n + " of " + N + " postcards! " + word + " " + (nextIdx + 1) + " is next." : "All nine postcards found! You can replay any " + word.toLowerCase() + ".";
     var cards = L.map(function (s, i) {
@@ -347,18 +391,22 @@ var PP = (function () {
         '<span class="st-txt"><b>' + esc(s.title) + '</b><small>' + (d ? "✔ Postcard found · tap to replay" : open ? "At " + esc(s.where) : "🔒 Finish " + word.toLowerCase() + " " + (i) + " first") + '</small></span>' +
         '<span class="st-go" aria-hidden="true">' + (d ? "✉" : open ? "▶" : "🔒") + '</span></button>';
     }).join("");
-    var artFig = isCh2() ?
+    var artFig = isCh3() ?
+      '<figure class="hub-art ch2-hub-art ch3-hub-art"><img src="' + ART.ch3hub.src + '" alt="' + esc(ART.ch3hub.alt) + '"><figcaption><span class="pcbar"><i style="width:' + Math.round(n / N * 100) + '%"></i></span><b>' + n + ' / ' + N + '</b> postcards</figcaption></figure>' +
+      '<div class="trail-map map-wrap">' + trailMap3(c) + '<p class="small trail-cap">The Northeast Trail: green pins are stops you finished. The red pin is next.</p></div>' : isCh2() ?
       '<figure class="hub-art ch2-hub-art"><img src="' + ART.ch2hub.src + '" alt="' + esc(ART.ch2hub.alt) + '"><figcaption><span class="pcbar"><i style="width:' + Math.round(n / N * 100) + '%"></i></span><b>' + n + ' / ' + N + '</b> postcards</figcaption></figure>' +
       '<div class="trail-map map-wrap">' + trailMap(c) + '<p class="small trail-cap">The Southeast Trail: green pins are stops you finished. The red pin is next.</p></div>' :
       '<figure class="hub-art"><img src="' + ART.maproom.src + '" alt="' + esc(ART.maproom.alt) + '"><figcaption><span class="pcbar"><i style="width:' + Math.round(n / N * 100) + '%"></i></span><b>' + n + ' / ' + N + '</b> postcards</figcaption></figure>';
     var extra = "";
-    if (!isCh2() && ch2Unlocked(p)) extra += '<button class="btn wide chapter-go" id="go-ch2" type="button">🌴 ' + (p.ch2.complete ? "Replay Chapter 2: The Southeast ▶" : done2(p) || p.ch2.introDone ? "Continue Chapter 2: The Southeast ▶" : "Start Chapter 2: The Southeast ▶") + '</button>';
-    if (isCh2()) extra += '<button class="btn wide ghost chapter-go" id="go-ch1" type="button">🏛️ Back to Chapter 1: Map Room</button>';
+    if (CUR === 1 && ch2Unlocked(p)) extra += '<button class="btn wide chapter-go" id="go-ch2" type="button">🌴 ' + (p.ch2.complete ? "Replay Chapter 2: The Southeast ▶" : done2(p) || p.ch2.introDone ? "Continue Chapter 2: The Southeast ▶" : "Start Chapter 2: The Southeast ▶") + '</button>';
+    if (CUR === 2 && ch3Unlocked(p)) extra += '<button class="btn wide chapter-go" id="go-ch3" type="button">🍂 ' + (p.ch3.complete ? "Replay Chapter 3: The Northeast ▶" : done3(p) || p.ch3.introDone ? "Continue Chapter 3: The Northeast ▶" : "Start Chapter 3: The Northeast ▶") + '</button>';
+    if (CUR === 2) extra += '<button class="btn wide ghost chapter-go" id="go-ch1" type="button">🏛️ Back to Chapter 1: Map Room</button>';
+    if (CUR === 3) extra += '<button class="btn wide ghost chapter-go" id="go-ch2b" type="button">🌴 Back to Chapter 2: Southeast Trail</button>';
     if (airboatUnlocked(p)) extra += airboatCard();
-    render("hub", hud() + '<main><section class="panel hub' + (isCh2() ? " hub2" : "") + '">' + artFig +
+    render("hub", hud() + '<main><section class="panel hub' + (isTrail() ? " hub2" : "") + '">' + artFig +
       '<div class="speaker small-speaker"><img class="portrait" src="' + CHARS.pip.img[n === N ? "happy" : "worried"] + '" alt="Pip"><p class="ra-read bubble">' + esc(line) + '</p></div>' +
-      '<h2>' + (isCh2() ? "The Southeast Trail" : "The Map Room") + '</h2><div class="stations">' + cards + '</div>' +
-      (n === N && c.complete ? '<button class="btn primary wide" id="badge" type="button">🏅 See my ' + esc(isCh2() ? CHAPTER2.badge : "Map Master") + ' badge</button>' : n === N ? '<button class="btn primary wide" id="finish" type="button">Finish Chapter ' + CUR + ' ▶</button>' : "") +
+      '<h2>' + (isTrail() ? "The " + chap().hubName : "The Map Room") + '</h2><div class="stations">' + cards + '</div>' +
+      (n === N && c.complete ? '<button class="btn primary wide" id="badge" type="button">🏅 See my ' + esc(CUR === 1 ? "Map Master" : chap().badge) + ' badge</button>' : n === N ? '<button class="btn primary wide" id="finish" type="button">Finish Chapter ' + CUR + ' ▶</button>' : "") +
       extra + '</section></main>');
     $$(".station").forEach(function (b) {
       b.onclick = function () {
@@ -371,6 +419,8 @@ var PP = (function () {
     if ($("#finish")) $("#finish").onclick = function () { story(chap().ending, "ending", 0); };
     if ($("#go-ch2")) $("#go-ch2").onclick = function () { sfx("travel"); enterCh2(); };
     if ($("#go-ch1")) $("#go-ch1").onclick = function () { sfx("tap"); enterCh1(); };
+    if ($("#go-ch3")) $("#go-ch3").onclick = function () { sfx("travel"); enterCh3(); };
+    if ($("#go-ch2b")) $("#go-ch2b").onclick = function () { sfx("tap"); enterCh2(); };
     wireAirboatCard();
   }
 
@@ -392,6 +442,9 @@ var PP = (function () {
       case "se": { var so = { labels: a.labels, phys: a.phys, rivers: a.rivers, blank: a.blank, caps: a.caps, hl: a.hl }; inner = MAPSVG.se(so); cap = a.phys ? "Physical features of the Southeast. See the map key." : ""; break; }
       case "fl2": { var fo = {}; ["water", "landforms", "arrows", "grid", "bar", "cities", "hl", "capStar", "pop"].forEach(function (k) { if (a[k] !== undefined) fo[k] = a[k]; }); inner = MAPSVG.fl2(fo); cap = a.pop ? "Bigger circle = more people." : ""; break; }
       case "chart": inner = MAPSVG.rainChart({ seasons: a.seasons, values: a.values }); break;
+      case "ne": { var no = { labels: a.labels, phys: a.phys, blank: a.blank, cities: a.cities, hl: a.hl }; inner = MAPSVG.ne(no); cap = a.phys ? "Physical features of the Northeast. See the map key." : ""; break; }
+      case "seasons": inner = MAPSVG.seasonsChart({}); break;
+      case "branches": inner = MINI.branchesArt(); break;
       case "temp": inner = MAPSVG.tempTable(); break;
       case "symbols": inner = MINI.symbolsArt(); break;
       case "photo": inner = '<img class="photo" src="' + a.src + '" alt="' + esc(a.cap || "Photo") + '">'; cap = a.cap || ""; break;
@@ -416,7 +469,7 @@ var PP = (function () {
     var st = stationById(id), step = st.steps[i], p = prog();
     cp(p).pos = { st: id, i: i, r: r || 0 }; putProg(p);
     S.music = "investigate"; music("investigate");
-    var head = '<div class="st-head"><span class="st-badge">' + st.icon + (isCh2() ? ' Stop ' : ' Station ') + st.n + '</span><b>' + esc(st.title) + '</b>' +
+    var head = '<div class="st-head"><span class="st-badge">' + st.icon + (isTrail() ? ' Stop ' : ' Station ') + st.n + '</span><b>' + esc(st.title) + '</b>' +
       '<span class="st-prog" aria-label="Step ' + (i + 1) + ' of ' + st.steps.length + '">' + (i + 1) + '/' + st.steps.length + '</span></div>' + dots(st.steps.length, i);
     var next = function () {
       if (i < st.steps.length - 1) station(id, i + 1, 0);
@@ -444,7 +497,7 @@ var PP = (function () {
     render("st:" + st.id + ":" + i, hud() + '<main><section class="panel teach">' + head +
       '<h2>' + (step.label ? '🔎 ' : '📖 ') + esc(step.title) + subjPill(step) + '</h2>' + artHtml(step.art) +
       step.text.map(function (t) { return '<p>' + fill(t) + '</p>'; }).join("") + words +
-      '<div class="step-nav">' + (i > 0 ? '<button class="btn ghost" id="prev" type="button">← Back</button>' : '<button class="btn ghost" id="tohub" type="button">← ' + (isCh2() ? "Southeast Trail" : "Map Room") + '</button>') +
+      '<div class="step-nav">' + (i > 0 ? '<button class="btn ghost" id="prev" type="button">← Back</button>' : '<button class="btn ghost" id="tohub" type="button">← ' + hubName() + '</button>') +
       '<button class="btn primary big" id="next" type="button">Got it! ▶</button></div></section></main>', { after: function () { wireZoom(app); } });
     $("#next").onclick = function () { sfx("tap"); next(); };
     if ($("#prev")) $("#prev").onclick = function () { station(st.id, i - 1, 0); };
@@ -522,8 +575,10 @@ var PP = (function () {
       step: step, round: r, name: S.name,
       record: function (it) { it.bench = it.bench || step.bench; record(it); },
       setRound: function (k) { var p = prog(), c = cp(p); if (c.pos) { c.pos.r = k; putProg(p); } S.scene = "st:" + st.id + ":" + i + ":r" + k; S.turn++; api.round = k; },
-      getEntry: function () { var p = prog(); return p.entries && p.entries.ch2 ? p.entries.ch2 : null; },
+      getEntry: function () { var p = prog(), k = CUR === 3 ? "ch3" : "ch2"; return p.entries && p.entries[k] ? p.entries[k] : null; },
       saveEntry: function (text) { return saveEntry(text); },
+      exitToHub: function () { hub(); },
+      exitToNext: function () { var n = $("#next"); if (n && !n.hidden) n.click(); },
       choice: choiceBlock, sfx: sfx, toast: toast, esc: esc, shuffle: shuffle,
       reread: function () { try { READALOUD.afterScreen(app); } catch (e) {} },
       done: function (msg) {
@@ -553,6 +608,10 @@ var PP = (function () {
     var m2 = { everglades: A2 + "archive/everglades_sawgrass.webp", castillo: A2 + "archive/castillo.webp", grove: A2 + "art/ch2_grove.webp", smokies: A2 + "archive/smokies.webp", ch2hub: A2 + "art/ch2_hub.webp" };
     if (m2[key]) return '<img src="' + m2[key] + '" alt="">';
     if (key === "symbols" && MINI.symbolsArt) return MINI.symbolsArt();
+    var m3 = { niagara: "archive/niagara.webp", independence: "archive/independence_hall.webp", vermont: "archive/vermont_fall.webp", constitution: "archive/constitution_p1.webp",
+      capitol: "archive/us_capitol.webp", tuskegee: "archive/tuskegee_airmen.webp", ch3truck: "art/ch3_foodtruck_bg.webp", ch3hub: "art/ch3_hub.webp" };
+    if (m3[key]) return '<img src="' + A2 + m3[key] + '" alt="">';
+    if (key === "ne") { MAPSVG.lite = true; var s4 = MAPSVG.ne({ labels: 1 }); MAPSVG.lite = false; return s4; }
     MAPSVG.lite = true;
     if (key === "se") { var s2 = MAPSVG.se({ labels: 1 }); MAPSVG.lite = false; return s2; }
     if (key === "fl2" || key === "fl2pop") { var s3 = key === "fl2" ? MAPSVG.fl2({ cities: ["Tallahassee", "Jacksonville"], hl: ["Tallahassee", "Jacksonville"] }) : MAPSVG.fl2({ pop: 1 }); MAPSVG.lite = false; return s3; }
@@ -573,12 +632,12 @@ var PP = (function () {
     sfx(first ? "badge" : "stamp");
     var n = doneCount(p), pc = POSTCARDS[st.postcard];
     render("found:" + st.id, hud() + '<main><section class="panel found">' +
-      '<h2>' + (first ? "📬 You found a postcard!" : (isCh2() ? "📬 Stop replayed!" : "📬 Station replayed!")) + '</h2>' +
+      '<h2>' + (first ? "📬 You found a postcard!" : (isTrail() ? "📬 Stop replayed!" : "📬 Station replayed!")) + '</h2>' +
       '<div class="found-card">' + postcardHtml(st.postcard, st.n, true, false) + '</div>' +
       '<p class="ra-read"><b>' + esc(pc.title) + '</b> ' + esc(pc.fact) + '</p>' +
       '<p class="small">Tap the postcard to flip it. It is saved in your <b>Postcard Album</b>.</p>' +
       '<div class="speaker small-speaker"><img class="portrait" src="' + CHARS.pip.img.happy + '" alt="Pip"><p class="bubble">' + (n < N ? "Thank you! That's " + n + " of " + N + "!" : "That's all nine! You found every postcard!") + '</p></div>' +
-      '<div class="step-nav"><button class="btn ghost" id="toalbum" type="button">📬 Album</button><button class="btn primary big" id="next" type="button">' + (n === N && !c.complete ? "Finish Chapter " + CUR + " ▶" : "Back to the " + (isCh2() ? "Southeast Trail" : "Map Room") + " ▶") + '</button></div></section></main>',
+      '<div class="step-nav"><button class="btn ghost" id="toalbum" type="button">📬 Album</button><button class="btn primary big" id="next" type="button">' + (n === N && !c.complete ? "Finish Chapter " + CUR + " ▶" : "Back to the " + hubName() + " ▶") + '</button></div></section></main>',
       { after: wirePostcards });
     $("#next").onclick = function () { sfx("tap"); var q = prog(), qc = cp(q); if (n === N && !qc.complete) story(chap().ending, "ending", 0); else hub(); };
     $("#toalbum").onclick = function () { album("hub"); };
@@ -591,17 +650,22 @@ var PP = (function () {
     var p = prog();
     var cards = CHAPTER1.stations.map(function (s) { return postcardHtml(s.postcard, s.n, p && p.postcards[s.postcard], false); }).join("");
     var cards2 = CHAPTER2.stations.map(function (s) { return postcardHtml(s.postcard, s.n, p && p.ch2 && p.ch2.postcards[s.postcard], false).replace("<small>Station ", "<small>Stop "); }).join("");
+    var cards3 = CHAPTER3.stations.map(function (s) { return postcardHtml(s.postcard, s.n, p && p.ch3 && p.ch3.postcards[s.postcard], false).replace("<small>Station ", "<small>Stop "); }).join("");
+    var n3 = p && p.ch3 ? Object.keys(p.ch3.postcards).length : 0;
     var n2 = p && p.ch2 ? Object.keys(p.ch2.postcards).length : 0, n1 = p ? Object.keys(p.postcards).length : 0;
     var entry = p && p.entries && p.entries.ch2;
     var entryHtml = entry ? '<div class="home-entry" id="home-entry"><div class="he-stamp" aria-hidden="true">✉</div><h3>My Write Back Home Postcard</h3><p class="he-dear">Dear Tampa,</p><p class="he-text ra-read">' + esc(entry.text).replace(/\n/g, "<br>") + '</p><p class="he-sign">From, ' + esc(p.name) + '</p><p class="small">Saved ' + new Date(entry.ts).toLocaleDateString([], { month: "short", day: "numeric" }) + ' · Chapter 2</p></div>' : "";
+    var entry3 = p && p.entries && p.entries.ch3;
+    if (entry3) entryHtml += '<div class="home-entry" id="home-entry3"><div class="he-stamp" aria-hidden="true">✉</div><h3>My Northeast Write Back Home Postcard</h3><p class="he-dear">Dear Tampa,</p><p class="he-text ra-read">' + esc(entry3.text).replace(/\n/g, "<br>") + '</p><p class="he-sign">From, ' + esc(p.name) + '</p><p class="small">Saved ' + new Date(entry3.ts).toLocaleDateString([], { month: "short", day: "numeric" }) + ' · Chapter 3</p></div>';
     render("album", (back === "title" ? "" : hud()) + '<main><section class="panel album">' +
-      '<div class="album-head"><img src="assets/img/icons/icon_album.webp" alt=""><div><h2>Postcard Album</h2><p class="small">' + esc(p ? p.name : "") + ' · ' + pcTotal(p) + ' of 18 postcards. Tap a postcard to flip it.</p></div></div>' +
+      '<div class="album-head"><img src="assets/img/icons/icon_album.webp" alt=""><div><h2>Postcard Album</h2><p class="small">' + esc(p ? p.name : "") + ' · ' + pcTotal(p) + ' of ' + PC_ALL + ' postcards. Tap a postcard to flip it.</p></div></div>' +
       '<h3 class="album-ch">Chapter 1 · Map Room Mystery <small>' + n1 + ' of 9</small></h3><div class="album-grid">' + cards + '</div>' +
-      '<h3 class="album-ch">Chapter 2 · The Southeast <small>' + n2 + ' of 9</small></h3><div class="album-grid album-grid2">' + cards2 + '</div>' + entryHtml +
-      '<div class="step-nav"><span></span><button class="btn primary big" id="back" type="button">' + (back === "title" ? "← Title screen" : "← Back to the " + (isCh2() ? "Southeast Trail" : "Map Room")) + '</button></div></section></main>', { after: wirePostcards });
+      '<h3 class="album-ch">Chapter 2 · The Southeast <small>' + n2 + ' of 9</small></h3><div class="album-grid album-grid2">' + cards2 + '</div>' +
+      '<h3 class="album-ch">Chapter 3 · The Northeast <small>' + n3 + ' of 9</small></h3><div class="album-grid album-grid2 album-grid3">' + cards3 + '</div>' + entryHtml +
+      '<div class="step-nav"><span></span><button class="btn primary big" id="back" type="button">' + (back === "title" ? "← Title screen" : "← Back to the " + hubName()) + '</button></div></section></main>', { after: wirePostcards });
     $("#back").onclick = function () { sfx("tap"); if (back === "title") title(); else resumeOrHub(); };
   }
-  function resumeOrHub() { var p = prog(); if (isCh2()) { if (!p.ch2.introDone) return resumeCh2(); return hub(); } if (!p.introDone) return resume(); hub(); }
+  function resumeOrHub() { var p = prog(); if (isCh3()) { if (!p.ch3.introDone) return resumeCh3(); return hub(); } if (isCh2()) { if (!p.ch2.introDone) return resumeCh2(); return hub(); } if (!p.introDone) return resume(); hub(); }
 
   function complete() {
     music("capture");
@@ -612,10 +676,19 @@ var PP = (function () {
         '<h2>Chapter 2 complete!</h2>' +
         '<p>Great work, ' + esc(p.name) + '! You earned the <b>' + esc(CHAPTER2.badge) + '</b> badge and found all nine Southeast postcards.</p>' +
         airboatCard(true) +
-        '<div class="coming"><b>Chapter 3: The Northeast</b><p>Follow the sandy feather north. Coming soon!</p></div>' +
+        (ch3Unlocked(p) ? '<div class="coming open"><b>Chapter 3: The Northeast</b><p>Follow the sandy feather north to Philadelphia and the Northeast.</p><button class="btn primary big" id="start-ch3" type="button">🍂 ' + (p.ch3.introDone ? "Continue" : "Start") + ' Chapter 3 ▶</button></div>' : '<div class="coming"><b>Chapter 3: The Northeast</b><p>Follow the sandy feather north. Coming soon!</p></div>') +
         '<div class="step-nav"><button class="btn ghost" id="toalbum" type="button">📬 Album</button><button class="btn primary big" id="tohub" type="button">🌴 Southeast Trail</button></div></section></main>');
       $("#tohub").onclick = hub;
+      if ($("#start-ch3")) $("#start-ch3").onclick = function () { sfx("travel"); enterCh3(); };
       wireAirboatCard();
+    } else if (isCh3()) {
+      render("complete", hud() + '<main><section class="panel complete complete2 complete3">' +
+        '<div class="medal"><img src="assets/img/icons/icon_badge.webp" alt="Northeast Explorer badge"><span>' + esc(CHAPTER3.badge) + '</span></div>' +
+        '<h2>Chapter 3 complete!</h2>' +
+        '<p>Great work, ' + esc(p.name) + '! You earned the <b>' + esc(CHAPTER3.badge) + '</b> badge and found all nine Northeast postcards.</p>' +
+        '<div class="coming"><b>Chapter 4: The Midwest</b><p>Follow the wheat clue to the plains, lakes, and prairies. Coming soon!</p></div>' +
+        '<div class="step-nav"><button class="btn ghost" id="toalbum" type="button">📬 Album</button><button class="btn primary big" id="tohub" type="button">🍂 Northeast Trail</button></div></section></main>');
+      $("#tohub").onclick = hub;
     } else {
       render("complete", hud() + '<main><section class="panel complete">' +
         '<div class="medal"><img src="assets/img/icons/icon_badge.webp" alt="Map Master badge"><span>Map Master</span></div>' +
@@ -634,6 +707,14 @@ var PP = (function () {
   function saveEntry(text) {
     var p = prog(); text = String(text || "").trim();
     p.entries = p.entries || {};
+    if (CUR === 3) {
+      p.entries.ch3 = { text: text, ts: Date.now(), chars: text.length };
+      var granted3 = false;
+      /* Chapter 3: a real entry (25+ letters) earns 1 extra Airboat bonus play, once per chapter. */
+      if (text.length >= ENTRY_MIN && !p.ch3.entryBonus) { p.ch3.entryBonus = true; granted3 = airboatUnlocked(p) && bonusState(p).used >= AIRBOAT_FREE; }
+      putProg(p);
+      return { bonusGranted: granted3, real: text.length >= ENTRY_MIN };
+    }
     var prev = p.entries.ch2;
     p.entries.ch2 = { text: text, ts: Date.now(), chars: text.length };
     var granted = false;
@@ -647,7 +728,7 @@ var PP = (function () {
   var AIRBOAT_FREE = 2;
   function bonusState(p) { p = p || prog(); return p.bonus.airboat; }
   function airboatUnlocked(p) { p = p || prog(); return !!(p && p.ch2 && p.ch2.complete); }
-  function airboatAllowed(p) { p = p || prog(); return AIRBOAT_FREE + (p.ch2 && p.ch2.entryBonus ? 1 : 0); }
+  function airboatAllowed(p) { p = p || prog(); return AIRBOAT_FREE + (p.ch2 && p.ch2.entryBonus ? 1 : 0) + (p.ch3 && p.ch3.entryBonus ? 1 : 0); }
   function airboatLeft(p) { p = p || prog(); return Math.max(0, airboatAllowed(p) - bonusState(p).used); }
   var USED_MSG = "Bonus plays used for this chapter — finish the next chapter or write a Postcard Entry to earn 1 more play!";
   function airboatCard(big) {
@@ -670,11 +751,11 @@ var PP = (function () {
       '<p class="small ra-read">Move with the <b>arrow keys</b> or <b>A / D</b>, or drag with your mouse or finger.</p>' +
       '<div class="ab-stats"><span>Plays left: <b id="ab-left">' + left + '</b> of ' + airboatAllowed(p) + '</span><span>Personal best: <b id="ab-best">' + (b.best || 0) + '</b></span></div>' +
       (left > 0 ? '<button class="btn primary big wide ab-start" id="ab-go" type="button">▶ Start the Mail Run</button>' :
-        '<div class="ab-used" id="ab-used"><p class="ra-read">' + USED_MSG + '</p>' + (!(p.entries && p.entries.ch2 && p.ch2.entryBonus) ? '<button class="btn" id="ab-write" type="button">✉️ Write my Postcard Entry</button>' : '') + '</div>') +
+        '<div class="ab-used" id="ab-used"><p class="ra-read">' + USED_MSG + '</p>' + (!(p.ch2 && p.ch2.entryBonus) || (ch3Unlocked(p) && !(p.ch3 && p.ch3.entryBonus)) ? '<button class="btn" id="ab-write" type="button">✉️ Write my Postcard Entry</button>' : '') + '</div>') +
       '<div class="step-nav"><button class="btn ghost" id="ab-back" type="button">← Back to the learning game</button><span></span></div>' +
       '<p class="small">This bonus game is just for fun. It does not change your standards scores or grades.</p></section></main>');
     if ($("#ab-go")) $("#ab-go").onclick = function () { sfx("tap"); airboatPlay(back); };
-    if ($("#ab-write")) $("#ab-write").onclick = function () { sfx("tap"); CUR = 2; station("writehome", CHAPTER2.stations[8].steps.length - 1, 0); };
+    if ($("#ab-write")) $("#ab-write").onclick = function () { sfx("tap"); var w = prog(); if (w.ch2 && w.ch2.entryBonus && ch3Unlocked(w)) { CUR = 3; station("ne_writehome", CHAPTER3.stations[8].steps.length - 1, 0); } else { CUR = 2; station("writehome", CHAPTER2.stations[8].steps.length - 1, 0); } };
     $("#ab-back").onclick = function () { sfx("tap"); if (back === "complete" && isCh2()) complete(); else hub(); };
   }
   function airboatPlay(back) {
@@ -742,11 +823,11 @@ var PP = (function () {
       { label: "Not now", cls: "ghost" }, { label: "I'm a teacher ▶", cls: "primary", id: "gate-ok", onClick: function () { teacher(); } }]);
   }
   function inCh(s, n) { return (s.chs || (s.ch ? [s.ch] : [])).indexOf(n) >= 0; }
-  var SS_BY_CH = { 1: STANDARDS.filter(function (s) { return inCh(s, 1); }).map(function (s) { return s.code; }), 2: STANDARDS.filter(function (s) { return inCh(s, 2); }).map(function (s) { return s.code; }) };
-  var ELA_BY_CH = { 1: ELA_STANDARDS.filter(function (s) { return inCh(s, 1); }).map(function (s) { return s.code; }), 2: ELA_STANDARDS.filter(function (s) { return inCh(s, 2); }).map(function (s) { return s.code; }) };
+  var SS_BY_CH = { 1: STANDARDS.filter(function (s) { return inCh(s, 1); }).map(function (s) { return s.code; }), 2: STANDARDS.filter(function (s) { return inCh(s, 2); }).map(function (s) { return s.code; }), 3: STANDARDS.filter(function (s) { return inCh(s, 3); }).map(function (s) { return s.code; }) };
+  var ELA_BY_CH = { 1: ELA_STANDARDS.filter(function (s) { return inCh(s, 1); }).map(function (s) { return s.code; }), 2: ELA_STANDARDS.filter(function (s) { return inCh(s, 2); }).map(function (s) { return s.code; }), 3: ELA_STANDARDS.filter(function (s) { return inCh(s, 3); }).map(function (s) { return s.code; }) };
   function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
-  function ssCodes(tc) { return tc === "all" ? uniq(SS_BY_CH[1].concat(SS_BY_CH[2])) : SS_BY_CH[tc]; }
-  function elaCodes(tc) { return tc === "all" ? uniq(ELA_BY_CH[1].concat(ELA_BY_CH[2])) : ELA_BY_CH[tc]; }
+  function ssCodes(tc) { return tc === "all" ? uniq(SS_BY_CH[1].concat(SS_BY_CH[2], SS_BY_CH[3])) : SS_BY_CH[tc]; }
+  function elaCodes(tc) { return tc === "all" ? uniq(ELA_BY_CH[1].concat(ELA_BY_CH[2], ELA_BY_CH[3])) : ELA_BY_CH[tc]; }
   /* kept for Chapter 1 tools/tests */
   var CH1 = SS_BY_CH[1], ELA_CH1 = ELA_BY_CH[1];
   var ALL_CH1 = CH1.concat(ELA_CH1);
@@ -785,6 +866,7 @@ var PP = (function () {
     function q(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
     var all = saves(), rows = [["student", "chapter", "activity", "letters", "saved", "text"]];
     Object.keys(all).forEach(function (k) { var p = migrate(all[k]), e = p.entries && p.entries.ch2; if (e) rows.push([p.name, 2, "Write Back Home postcard", e.text.length, new Date(e.ts).toISOString(), e.text]); });
+    Object.keys(all).forEach(function (k) { var p = migrate(all[k]), e = p.entries && p.entries.ch3; if (e) rows.push([p.name, 3, "Write Back Home postcard", e.text.length, new Date(e.ts).toISOString(), e.text]); });
     return rows.map(function (r) { return r.map(q).join(","); }).join("\n");
   }
   function csv(kind) {
@@ -795,11 +877,11 @@ var PP = (function () {
       var names = ["__all"].concat(Object.keys(reports()));
       names.forEach(function (k) {
         var s = benchStats(k, "all"), who = k === "__all" ? "ALL STUDENTS" : reports()[k].name;
-        uniq(ALL_CH1.concat(SS_BY_CH[2], ELA_BY_CH[2])).forEach(function (c) { var x = s[c]; rows.push([who, subjectOf(c), c, x.n, x.first, x.n ? Math.round(x.first / x.n * 100) : "", x.hints, x.shown, level(x)[0]]); });
+        uniq(ALL_CH1.concat(SS_BY_CH[2], ELA_BY_CH[2], SS_BY_CH[3], ELA_BY_CH[3])).forEach(function (c) { var x = s[c]; rows.push([who, subjectOf(c), c, x.n, x.first, x.n ? Math.round(x.first / x.n * 100) : "", x.hints, x.shown, level(x)[0]]); });
       });
     } else {
       rows = [["student", "item_id", "benchmarks", "ss_benchmarks", "ela_benchmarks", "prompt", "tries", "hints", "first_try_correct", "answer_shown", "times_played", "first_played", "writing_sample", "chapter"]];
-      allItems().forEach(function (x) { var it = x.it; rows.push([x.student, it.id, (it.bench || []).join(" "), (it.bench || []).filter(function (c) { return !isEla(c); }).join(" "), (it.bench || []).filter(isEla).join(" "), it.prompt, it.tries, it.hints, it.firstTry ? "yes" : "no", it.shown ? "yes" : "no", it.plays || 1, it.ts, it.sample || "", it.chapter || (/^c2_/.test(it.id) ? 2 : 1)]); });
+      allItems().forEach(function (x) { var it = x.it; rows.push([x.student, it.id, (it.bench || []).join(" "), (it.bench || []).filter(function (c) { return !isEla(c); }).join(" "), (it.bench || []).filter(isEla).join(" "), it.prompt, it.tries, it.hints, it.firstTry ? "yes" : "no", it.shown ? "yes" : "no", it.plays || 1, it.ts, it.sample || "", it.chapter || (/^c3_/.test(it.id) ? 3 : /^c2_/.test(it.id) ? 2 : 1)]); });
     }
     return rows.map(function (r) { return r.map(q).join(","); }).join("\n");
   }
@@ -817,7 +899,7 @@ var PP = (function () {
       keys.map(function (k) {
         var p = all[k], items = R[k] ? Object.keys(R[k].items).length : 0;
         migrate(p);
-        return '<tr><td><b>' + esc(p.name) + '</b>' + (p.complete ? ' 🏅' : '') + (p.ch2.complete ? ' 🌴' : '') + '</td><td>Ch 1: ' + done1(p) + '/9<br>Ch 2: ' + done2(p) + '/9</td><td>' + pcTotal(p) + '/18</td><td>' + items + '</td><td>' + new Date(p.updated).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + '</td></tr>';
+        return '<tr><td><b>' + esc(p.name) + '</b>' + (p.complete ? ' 🏅' : '') + (p.ch2.complete ? ' 🌴' : '') + (p.ch3.complete ? ' 🍂' : '') + '</td><td>Ch 1: ' + done1(p) + '/9<br>Ch 2: ' + done2(p) + '/9<br>Ch 3: ' + done3(p) + '/9</td><td>' + pcTotal(p) + '/' + PC_ALL + '</td><td>' + items + '</td><td>' + new Date(p.updated).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + '</td></tr>';
       }).join("") + '</tbody></table>' : '<p class="small"><i>No students have played on this device yet.</i></p>';
     var stats = benchStats(filter, tc);
     var opts = '<option value="__all">All students</option>' + Object.keys(R).map(function (k) { return '<option value="' + esc(k) + '"' + (k === filter ? " selected" : "") + '>' + esc(R[k].name) + '</option>'; }).join("");
@@ -828,15 +910,16 @@ var PP = (function () {
           return '<tr data-bench="' + c + '" data-subject="' + subjectOf(c) + '"><td><b>' + c.replace("ELA.K12.", "ELA ") + '</b><small>' + esc(stdOf(c).text) + '</small></td><td>' + s.n + '</td><td>' + (s.n && s.samples !== s.n ? Math.round(s.first / s.n * 100) + "%" : "–") + '</td><td>' + s.hints + (s.shown ? '<small>' + s.shown + ' shown</small>' : '') + '</td><td><span class="lv ' + L[1] + '">' + L[0] + '</span></td></tr>';
         }).join("") + '</tbody></table>';
     }
-    var ctabs = '<div class="t-tabs t-chtabs" role="tablist" aria-label="Chapter"><button type="button" role="tab" id="t-ch-1" class="t-tab' + (tc === 1 ? " on" : "") + '">Chapter 1</button><button type="button" role="tab" id="t-ch-2" class="t-tab' + (tc === 2 ? " on" : "") + '">Chapter 2</button><button type="button" role="tab" id="t-ch-all" class="t-tab' + (tc === "all" ? " on" : "") + '">Both chapters</button></div>';
+    var ctabs = '<div class="t-tabs t-chtabs" role="tablist" aria-label="Chapter"><button type="button" role="tab" id="t-ch-1" class="t-tab' + (tc === 1 ? " on" : "") + '">Chapter 1</button><button type="button" role="tab" id="t-ch-2" class="t-tab' + (tc === 2 ? " on" : "") + '">Chapter 2</button><button type="button" role="tab" id="t-ch-3" class="t-tab' + (tc === 3 ? " on" : "") + '">Chapter 3</button><button type="button" role="tab" id="t-ch-all" class="t-tab' + (tc === "all" ? " on" : "") + '">All chapters</button></div>';
     var tabs = '<div class="t-tabs" role="tablist" aria-label="Benchmark group"><button type="button" role="tab" id="t-tab-ss" class="t-tab' + (group === "ss" ? " on" : "") + '" aria-selected="' + (group === "ss") + '">Social Studies <small>' + ssCodes(tc).length + '</small></button>' +
       '<button type="button" role="tab" id="t-tab-ela" class="t-tab' + (group === "ela" ? " on" : "") + '" aria-selected="' + (group === "ela") + '">ELA (B.E.S.T.) <small>' + elaCodes(tc).length + '</small></button></div>';
     var bench = group === "ela" ? benchTable(elaCodes(tc)) : benchTable(ssCodes(tc));
     var samples = [];
     allItems(filter).forEach(function (x) { if (x.it.sample) samples.push('<li><b>' + esc(x.student) + '</b> <small>(Ch ' + (x.it.chapter || (/^c2_/.test(x.it.id) ? 2 : 1)) + ')</small><b>:</b> “' + esc(x.it.sample) + '”</li>'); });
     var sv = saves();
-    Object.keys(sv).forEach(function (k) { var p = migrate(sv[k]), e = p.entries && p.entries.ch2; if (e && (filter === "__all" || keyOf(p.name) === filter) && !samples.some(function (h) { return h.indexOf(esc(e.text)) >= 0; })) samples.push('<li><b>' + esc(p.name) + '</b> <small>(Ch 2 Write Back Home)</small><b>:</b> “' + esc(e.text) + '”</li>'); });
-    var sampleHtml = group === "ela" ? '<details class="t-details" id="t-samples"' + (samples.length ? " open" : "") + '><summary>Writing samples (' + samples.length + ')</summary>' + (samples.length ? '<ul class="samples">' + samples.join("") + '</ul>' : '<p class="small">No writing yet. Students write a short postcard to Pip at the end of Chapter 1, Station 9, and a Write Back Home postcard in Chapter 2, Stop 9.</p>') + '<p class="small">Writing is not scored by the game. Use it for teacher review of ELA.3.C.1.4 and ELA.3.V.1.1.</p></details>' : "";
+    Object.keys(sv).forEach(function (k) { var p = migrate(sv[k]), e = p.entries && p.entries.ch2; if (e && (filter === "__all" || keyOf(p.name) === filter) && !samples.some(function (h) { return h.indexOf(esc(e.text)) >= 0; })) samples.push('<li><b>' + esc(p.name) + '</b> <small>(Ch 2 Write Back Home)</small><b>:</b> “' + esc(e.text) + '”</li>');
+      var e3 = p.entries && p.entries.ch3; if (e3 && (filter === "__all" || keyOf(p.name) === filter) && !samples.some(function (h) { return h.indexOf(esc(e3.text)) >= 0; })) samples.push('<li><b>' + esc(p.name) + '</b> <small>(Ch 3 Write Back Home)</small><b>:</b> “' + esc(e3.text) + '”</li>'); });
+    var sampleHtml = group === "ela" ? '<details class="t-details" id="t-samples"' + (samples.length ? " open" : "") + '><summary>Writing samples (' + samples.length + ')</summary>' + (samples.length ? '<ul class="samples">' + samples.join("") + '</ul>' : '<p class="small">No writing yet. Students write a short postcard to Pip at the end of Chapter 1, Station 9, and a Write Back Home postcard in Chapter 2, Stop 9, and in Chapter 3, Stop 9.</p>') + '<p class="small">Writing is not scored by the game. Use it for teacher review of ELA.3.C.1.4 and ELA.3.V.1.1.</p></details>' : "";
     var ela26 = '<details class="t-details" id="t-ela-list"><summary>Grade 3 ELA benchmarks Postcard Patrol targets (' + ELA_STANDARDS.length + ')</summary><ul class="std-list">' +
       ELA_STANDARDS.map(function (s) {
         var chs = s.chs || [];
@@ -853,14 +936,15 @@ var PP = (function () {
       }).join("") + '</ul>';
     }).join(""); }
     var key = '<details class="t-details"><summary>Answer key (Chapter 1)</summary>' + keyFor(CHAPTER1.stations) + '</details>' +
-      '<details class="t-details"><summary>Answer key (Chapter 2)</summary>' + keyFor(CHAPTER2.stations).replace(/Station /g, "Stop ") + '</details>';
+      '<details class="t-details"><summary>Answer key (Chapter 2)</summary>' + keyFor(CHAPTER2.stations).replace(/Station /g, "Stop ") + '</details>' +
+      '<details class="t-details"><summary>Answer key (Chapter 3)</summary>' + keyFor(CHAPTER3.stations).replace(/Station /g, "Stop ") + '</details>';
     var c = cls();
     app.innerHTML = "";
     S.scene = "teacher"; S.turn++;
     app.innerHTML = '<div class="teacher">' +
       '<header class="t-head"><button class="btn ghost" id="t-back" type="button">← Title</button><h1>Teacher view</h1><span class="small">v' + esc(GAME_VERSION) + '</span></header>' +
       '<section class="t-sec"><h2>Students on this device</h2>' + students + '</section>' +
-      '<section class="t-sec" id="t-bench"><h2>Benchmark report: ' + (tc === "all" ? "Chapters 1 & 2" : "Chapter " + tc) + '</h2>' + ctabs + tabs + '<label class="t-filter">Show <select id="t-filter">' + opts + '</select></label>' + bench + sampleHtml +
+      '<section class="t-sec" id="t-bench"><h2>Benchmark report: ' + (tc === "all" ? "Chapters 1, 2 & 3" : "Chapter " + tc) + '</h2>' + ctabs + tabs + '<label class="t-filter">Show <select id="t-filter">' + opts + '</select></label>' + bench + sampleHtml +
         '<p class="small">Level uses first-try answers: Strong is 80% or more, Growing is 50–79%, Needs support is below 50%. Every question lets students try again, so look at hints and “shown” answers too.</p>' +
         '<div class="t-btns"><button class="btn primary" id="t-csv" type="button">⬇ Answers CSV</button><button class="btn" id="t-csv2" type="button">⬇ Benchmark CSV</button><button class="btn" id="t-csv3" type="button">⬇ Postcard Entries CSV</button></div></section>' +
       '<section class="t-sec"><h2>Standards</h2>' + std35 + ela26 + key + '</section>' +
@@ -872,7 +956,7 @@ var PP = (function () {
     try { READALOUD.wireTeacher(); SFX.wireTeacher(); READALOUD.afterScreen(app); } catch (e) {}
     $("#t-back").onclick = title;
     $("#t-csv3").onclick = function () { download("postcard-patrol-entries.csv", entriesCsv()); toast("Postcard Entries CSV downloaded"); };
-    ["1", "2", "all"].forEach(function (n) { $("#t-ch-" + n).onclick = function () { S.tchap = n === "all" ? "all" : +n; teacher($("#t-filter").value, group); var b = $("#t-bench"); if (b) b.scrollIntoView(); }; });
+    ["1", "2", "3", "all"].forEach(function (n) { $("#t-ch-" + n).onclick = function () { S.tchap = n === "all" ? "all" : +n; teacher($("#t-filter").value, group); var b = $("#t-bench"); if (b) b.scrollIntoView(); }; });
     $("#t-tab-ss").onclick = function () { teacher($("#t-filter").value, "ss"); var b = $("#t-bench"); if (b) b.scrollIntoView(); };
     $("#t-tab-ela").onclick = function () { teacher($("#t-filter").value, "ela"); var b = $("#t-bench"); if (b) b.scrollIntoView(); };
     $("#t-filter").onchange = function () { teacher($("#t-filter").value, group); var b = $("#t-bench"); if (b) b.scrollIntoView(); };
@@ -906,7 +990,7 @@ var PP = (function () {
     chapter: function () { return CUR; }, setChapter: function (n) { CUR = n; },
     airboat: { unlocked: airboatUnlocked, left: airboatLeft, allowed: airboatAllowed, state: bonusState, free: AIRBOAT_FREE },
     entriesCsv: entriesCsv, saveEntry: saveEntry,
-    go: { title: title, hub: hub, album: album, teacher: teacher, station: station, complete: complete, ch2: enterCh2, ch1: enterCh1, airboat: airboatLobby },
+    go: { title: title, hub: hub, album: album, teacher: teacher, station: station, complete: complete, ch2: enterCh2, ch3: enterCh3, ch1: enterCh1, airboat: airboatLobby },
     _esc: esc
   };
 })();

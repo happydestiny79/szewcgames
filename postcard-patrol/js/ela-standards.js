@@ -54,7 +54,8 @@ var ELA_STANDARDS = [
   "when": "Spirals through Ch 2-8",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {
@@ -71,9 +72,11 @@ var ELA_STANDARDS = [
   "code": "ELA.3.R.2.3",
   "strand": "Reading",
   "text": "Explain the development of an author’s purpose in an informational text.",
-  "status": "later",
+  "status": "ch3",
   "when": "Ch 3, 6",
-  "chs": []
+  "chs": [
+   3
+  ]
  },
  {
   "code": "ELA.3.R.2.4",
@@ -103,7 +106,8 @@ var ELA_STANDARDS = [
   "when": "Summary in each chapter",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {
@@ -114,7 +118,8 @@ var ELA_STANDARDS = [
   "when": "Also Ch 2, 6, 7",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {
@@ -168,7 +173,8 @@ var ELA_STANDARDS = [
   "status": "ch2",
   "when": "Ch 2 postcard editing; spirals Ch 3-8",
   "chs": [
-   2
+   2,
+   3
   ]
  },
  {
@@ -178,7 +184,8 @@ var ELA_STANDARDS = [
   "status": "ch1",
   "when": "Also Ch 3, 6, 7",
   "chs": [
-   1
+   1,
+   3
   ]
  },
  {
@@ -197,7 +204,8 @@ var ELA_STANDARDS = [
   "when": "All chapters",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {
@@ -208,7 +216,8 @@ var ELA_STANDARDS = [
   "when": "Also Ch 2, 3, 6",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {
@@ -230,7 +239,8 @@ var ELA_STANDARDS = [
   "when": "All chapters",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {
@@ -241,7 +251,8 @@ var ELA_STANDARDS = [
   "when": "All chapters",
   "chs": [
    1,
-   2
+   2,
+   3
   ]
  },
  {

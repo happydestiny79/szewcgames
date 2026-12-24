@@ -1,6 +1,6 @@
-# Postcard Patrol: The Great Mailbag Mystery (v1.2)
+# Postcard Patrol: The Great Mailbag Mystery (v1.3)
 
-This is a Florida Grade 3 social studies detective game with Grade 3 ELA (B.E.S.T.) woven in (v1.1). **Chapter 1: The Map Room Mystery (Tampa)** and **Chapter 2: The Southeast (Florida focus)** are playable.
+This is a Florida Grade 3 social studies detective game with Grade 3 ELA (B.E.S.T.) woven in (v1.1). **Chapter 1: The Map Room Mystery (Tampa)** and **Chapter 2: The Southeast (Florida focus)** and **Chapter 3: The Northeast** are playable.
 
 - Open `index.html` directly, or put the folder anywhere on a web server. All paths are relative and there is no build step. It can live in a Game Lab subfolder.
 - Saves stay in the browser's localStorage. Every key starts with `ppat_`: saves, last player, reports, class, profiles, sound, and read-aloud.
@@ -20,3 +20,12 @@ See CREDITS.md and FACT_CHECK.md.
 - Write Back Home (Stop 9): guided Postcard Entry with 3 guiding questions and 4 sentence-starter chips. Saved in `ppat_saves_v1` under `entries.ch2`, shown in the Album, shown in the Teacher view (ELA tab, Writing samples), and exported with `PP.entriesCsv()`.
 - Milestone reward: Everglades Airboat Mail Run. Unlocks when Chapter 2 is complete. Each ride is 35 seconds. 2 free plays per chapter; a real Postcard Entry (25+ characters) adds 1 more play, once. Plays and personal best are saved in `bonus.airboat`. The bonus never changes standards scores.
 - Saves: same `ppat_*` keys as v1.1. Chapter 1 progress stays at the top level of each save; Chapter 2 data is added under `ch2`, `bonus`, and `entries`, so v1.1 saves load with no lost progress.
+
+## Chapter 3: The Northeast (v1.3)
+- Nine stops on the Northeast Trail: Northeast States, Land & Water, Northeast Landmarks, Seasons & Resources, We the People (Constitution), `ranches & Symbols, Heroes & Many Views, Local Flavor Food Truck, Write `ack Home. Chapter 3 opens after Chapter 2 is finished. The album now holds 27 postcards.
+- Chapter 3 files: `js/content-ch3.js`, `js/minigames-ch3.js`, `js/maps-ch3.js`, `js/mapsvg-ch3.js`, `js/foodtruck.js`.
+- Local Flavor Food Truck (Stop 8): illustrated 3-minute shift. `uild three Northeast dishes (Philadelphia Cheesesteak, New England Clam Chowder, Maine Lobster Roll) from illustrated ingredients, then answer 3 questions per dish about its crops, climate, and cultural roots. "Leave / `ack to Trail" is always on screen (the shift bar stays pinned while scrolling on phones).
+- Write `ack Home (Stop 9): Northeast postcard with guiding questions and 4 sentence-starter chips. Saved under `entries.ch3`, shown in the Album, the Teacher view (ELA tab, Writing samples), and the Postcard Entries CSV. A real entry (25+ letters) adds 1 more Airboat Mail Run bonus play, once.
+- Teacher view: Chapter 3 tab, Chapter 3 answer key, and Chapter 3 in all three CSV exports.
+- Saves: same `ppat_*` keys as v1.2. Chapter 3 data is added under `ch3` (and `entries.ch3`), so v1.1 and v1.2 saves load with no lost progress.
+- Tests: `ch3-src/ch3_tests.py` (Chapter 3) and `ch3-src/regress_v12_on_v13.py` (Chapter 1-2 regression) in `/workspace/postcard-patrol/`.

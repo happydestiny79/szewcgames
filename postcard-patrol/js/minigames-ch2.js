@@ -26,10 +26,18 @@
   function mapHtml(map, opts, hits) {
     var o = {}; for (var k in (opts || {})) o[k] = opts[k];
     o.hits = hits; o.cls = "labelmap ch2map";
+    if (map === "ne" && MAPSVG.ne) return MAPSVG.ne(o);
     return map === "fl2" ? MAPSVG.fl2(o) : MAPSVG.se(o);
   }
-  function namesFor(R) { var n = {}; for (var k in MAPSVG.C2NAMES) n[k] = MAPSVG.C2NAMES[k]; for (var j in (R.names || {})) n[j] = R.names[j]; return n; }
+  function namesFor(R) { var n = {}; for (var k in MAPSVG.C2NAMES) n[k] = MAPSVG.C2NAMES[k]; if (MAPSVG.C3NAMES) for (var q in MAPSVG.C3NAMES) n[q] = MAPSVG.C3NAMES[q]; for (var j in (R.names || {})) n[j] = R.names[j]; return n; }
   function posFor(map, t, names) {
+    if (map === "ne") {
+      var E = MAPS.ne;
+      if (E.labels[t]) return E.labels[t];
+      if (t === "HUD") return [E.pts.HUD[0] + 62, E.pts.HUD[1] + 8];
+      if (t === "APP") return [E.pts.APP[0] - 20, E.pts.APP[1] + 58];
+      if (E.pts[t]) return [E.pts[t][0], E.pts[t][1] - 30];
+    }
     if (map === "se") {
       var M = MAPS.se;
       if (M.labels[t]) return M.labels[t];
@@ -121,7 +129,7 @@
         say(ui.fb, "", "Now tap where <b>" + esc(byId[t].name) + "</b> is.");
       }
       $$(".lbl-chip", ui.body).forEach(function (c) { c.onclick = function () { api.sfx("tap"); select(c.getAttribute("data-t")); }; });
-      function ptOf(t) { var P = R.map === "fl2" ? MAPS.fl2.pts : MAPS.se.pts; return P[t]; }
+      function ptOf(t) { var P = R.map === "fl2" ? MAPS.fl2.pts : R.map === "ne" ? MAPS.ne.pts : MAPS.se.pts; return P[t]; }
       function place(t, shown) {
         var p = ptOf(t); S.n++;
         placed.insertAdjacentHTML("beforeend", pinMark(p[0], p[1], S.n));
@@ -405,7 +413,7 @@
       '<text x="450" y="470" font-size="24" font-weight="800" font-style="italic" text-anchor="middle" fill="#fff8e6" stroke="#5b4630" stroke-width="1">Motto: “In God We Trust”</text></svg>';
   }
 
-  MINI.label2 = label2; MINI.pins = pins; MINI.grid2 = grid2; MINI.scale2 = scale2; MINI.sort2 = sort2; MINI.match2 = match2; MINI.edit2 = edit2; MINI.writehome = writehome;
+  MINI.label3 = label2; MINI.pins3 = pins; MINI.label2 = label2; MINI.pins = pins; MINI.grid2 = grid2; MINI.scale2 = scale2; MINI.sort2 = sort2; MINI.match2 = match2; MINI.edit2 = edit2; MINI.writehome = writehome;
   MINI.homeCheck = homeCheck; MINI.symbolsArt = symbolsArt;
   MINI._data2 = { HOME_STEMS: HOME_STEMS, HOME_WORDS: HOME_WORDS };
   var oldKey = MINI.keyText;
