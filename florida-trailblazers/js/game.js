@@ -581,6 +581,8 @@
     if (c.act === "title") { title(); return; }
     if (c.act === "express") { if (window.CH3) CH3.openExpress("scene"); return; }
     if (c.act === "journalentry") { if (window.CH3) CH3.openEntry("scene"); return; }
+    if (c.act === "yborcart") { if (window.CH4) CH4.openCart("scene"); return; }
+    if (c.act === "ch4journalentry") { if (window.CH4) CH4.openEntry("scene"); return; }
     if (c.next) go(c.next);
   }
   function comingSoonScene(sc) {

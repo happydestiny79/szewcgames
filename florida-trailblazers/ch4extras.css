@@ -1,0 +1,417 @@
+/* Florida Trailblazers v14 — Case 2 Chapter 4: Ybor City Field Journal & Ybor Street Cart Mini-Game */
+
+.ch4-entry-box {
+  background: linear-gradient(180deg, #fffdf6 0%, #f8eed9 100%);
+  border: 2px solid #c58b3c;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 14px 0 16px;
+  box-shadow: 0 4px 14px rgba(56, 30, 8, 0.09);
+}
+.ch4-entry-box h3 {
+  margin: 0 0 6px;
+  color: #5b2c12;
+  font-size: 1.12rem;
+}
+.ch4-guides {
+  margin: 6px 0 10px 18px;
+  padding: 0;
+  color: #4a3525;
+  font-size: 0.94rem;
+}
+.ch4-guides li { margin-bottom: 4px; }
+.ch4-stems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+.ch4-stem {
+  background: #fff7e6;
+  border: 1.5px solid #c58b3c;
+  color: #5b2c12;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.ch4-stem:hover { background: #fde6b8; transform: translateY(-1px); }
+.ch4-ta {
+  width: 100%;
+  min-height: 112px;
+  border: 2px solid #c9a26b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #261a10;
+  background: #fffefb;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.ch4-ta:focus { outline: none; border-color: #9e3b24; box-shadow: 0 0 0 3px rgba(158, 59, 36, 0.16); }
+.ch4-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ch4-count { font-size: 0.86rem; color: #6a4c30; font-weight: 600; }
+.ch4-msg { font-size: 0.92rem; color: #1f6b3a; font-weight: 700; min-height: 1.2em; margin: 6px 0 0; }
+.ch4-journal {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed #d6b68a;
+}
+.ch4-entry-view {
+  background: #fffaf0;
+  border: 1.5px solid #d4a66a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 8px 0 12px;
+}
+.ch4-entry-text {
+  white-space: pre-wrap;
+  line-height: 1.45;
+  color: #2b1d12;
+}
+.ch4-teacher {
+  margin-top: 18px;
+}
+
+/* ==================== Ybor Street Cart Mini-Game Overlay ==================== */
+.yc-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: radial-gradient(circle at 50% 18%, #2e1b18 0%, #160d14 70%, #0d080e 100%);
+  color: #fff6e5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.yc-shell {
+  width: 100%;
+  max-width: 960px;
+  background: linear-gradient(180deg, #2a1814 0%, #1d110f 100%);
+  border: 2px solid #c9863a;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.yc-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #4b1d14 0%, #6e2816 55%, #4b1d14 100%);
+  border-bottom: 2px solid #d49440;
+}
+.yc-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffe8b8;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.yc-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.yc-pill {
+  background: rgba(20, 10, 8, 0.62);
+  border: 1.5px solid rgba(255, 214, 138, 0.5);
+  color: #fff3d6;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.yc-pill.timer-low {
+  background: #8f1d14;
+  border-color: #ff9c7a;
+  color: #fff;
+}
+.yc-leave {
+  background: #ffdf9a;
+  color: #3a170a;
+  border: 2px solid #fff3d4;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  transition: transform 0.1s, background 0.15s;
+}
+.yc-leave:hover { background: #fff0c7; transform: translateY(-1px); }
+
+.yc-stage-wrap {
+  position: relative;
+  width: 100%;
+  background: #1a1014;
+}
+.yc-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 880 / 340;
+  max-height: 360px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Order callout overlay inside top of stage */
+.yc-order-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 9px 16px;
+  background: linear-gradient(180deg, #fff8e7 0%, #f5e4c3 100%);
+  color: #311a0c;
+  border-top: 2px solid #d49440;
+  border-bottom: 2px solid #d49440;
+}
+.yc-customer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+.yc-cust-badge {
+  background: #8f2d1c;
+  color: #fff6e5;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.yc-order-text {
+  font-size: 0.96rem;
+  line-height: 1.32;
+}
+.yc-order-text b { color: #7a2112; }
+.yc-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.yc-step-dot {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #e5cfa6;
+  color: #5c3a1d;
+  border: 1.5px solid #c59b5c;
+}
+.yc-step-dot.done {
+  background: #237a43;
+  color: #fff;
+  border-color: #16592e;
+}
+
+/* Feedback toast ribbon */
+.yc-feedback {
+  min-height: 28px;
+  padding: 5px 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  background: #241410;
+  color: #ffe2a8;
+  border-bottom: 1px solid rgba(212, 148, 64, 0.35);
+}
+.yc-feedback.good { background: #173d25; color: #c7ffd9; }
+.yc-feedback.warn { background: #5a1f16; color: #ffd4c9; }
+
+/* Pantry ingredient cards */
+.yc-pantry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px 14px;
+  background: linear-gradient(180deg, #251510 0%, #1b0f0c 100%);
+}
+.yc-ing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #9f6a34;
+  background: linear-gradient(180deg, #fffaf0 0%, #f3e2c4 100%);
+  color: #2b180c;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s, opacity 0.15s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+.yc-ing:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #f3b54a;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+.yc-ing:disabled { cursor: default; }
+.yc-ing.added {
+  background: linear-gradient(180deg, #e5f9ec 0%, #c8efd6 100%);
+  border-color: #28854b;
+  opacity: 0.88;
+}
+.yc-ing.wrong {
+  animation: ycShake 0.32s ease;
+  border-color: #c93424;
+  background: #fde5e1;
+}
+@keyframes ycShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  65% { transform: translateX(5px); }
+}
+.yc-ing-ico {
+  font-size: 1.55rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.yc-ing-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.yc-ing-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+  line-height: 1.18;
+  color: #2b180c;
+}
+.yc-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.yc-tag.cuba { background: #c43c29; }
+.yc-tag.spain { background: #b46c0e; }
+.yc-tag.italy { background: #267347; }
+.yc-tag.florida { background: #186b86; }
+.yc-tag.other { background: #6b5344; }
+
+/* Start / Summary overlay panel inside shell */
+.yc-overlay-panel {
+  padding: 20px 22px 22px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e6c8 100%);
+  color: #2c180b;
+  text-align: center;
+}
+.yc-overlay-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.32rem;
+  color: #6b2212;
+}
+.yc-overlay-panel p {
+  margin: 6px auto;
+  max-width: 660px;
+  line-height: 1.45;
+  font-size: 0.98rem;
+}
+.yc-dish-preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.yc-dish-chip {
+  background: #fff;
+  border: 1.5px solid #cfa05e;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #4d2610;
+}
+.yc-stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.yc-stat-card {
+  background: #fff;
+  border: 1.5px solid #cfa05e;
+  border-radius: 12px;
+  padding: 9px 14px;
+  min-width: 118px;
+}
+.yc-stat-card b {
+  display: block;
+  font-size: 1.25rem;
+  color: #7d2413;
+}
+.yc-stat-card span {
+  font-size: 0.8rem;
+  color: #5c3e26;
+  font-weight: 600;
+}
+.yc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.yc-btn {
+  border-radius: 11px;
+  padding: 10px 18px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.1s, filter 0.15s;
+}
+.yc-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+.yc-btn.primary {
+  background: linear-gradient(180deg, #b8361c 0%, #8a2310 100%);
+  color: #fff8ea;
+  border-color: #f3b54a;
+}
+.yc-btn.secondary {
+  background: #fff5df;
+  color: #5b2610;
+  border-color: #c58b3c;
+}
+
+@media (max-width: 720px) {
+  .yc-pantry { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .yc-ing { padding: 8px 9px; gap: 7px; }
+  .yc-ing-name { font-size: 0.86rem; }
+}
