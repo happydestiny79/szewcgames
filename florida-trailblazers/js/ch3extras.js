@@ -126,7 +126,7 @@ window.CH3 = (function () {
   function isUnlocked(name) {
     var d = load(), p = d.players[nameKey(name || playerName())];
     if (p && p.express && p.express.unlocked) return true;
-    try { var sv = window.CASE && CASE.readSave ? CASE.readSave("case2") : null; if (sv && (sv.scene === "c2ch3_end" || (sv.visitedScenes && sv.visitedScenes.c2ch3_end))) return true; } catch (e) {}
+    try { var sv = window.CASE && CASE.readSave ? CASE.readSave("case2") : null; var ch4ids = ["c2ch3_end","yc1","yc1casitas","yc2","yc3","yc3word","yc4","yc4cart","yc4order","ycjournal","yc5clue","yc5map","c2ch4_end"]; if (sv && (ch4ids.indexOf(sv.scene) >= 0 || (sv.visitedScenes && ch4ids.some(function(id){ return sv.visitedScenes[id]; })))) return true; } catch (e) {}
     return false;
   }
   function playsLeft() { var d = load(), p = slot(d, playerName()), ex = p.express; return Math.max(0, BASE_PLAYS + (ex.bonus ? 1 : 0) - (ex.playsUsed || 0)); }
@@ -819,7 +819,7 @@ window.CH3 = (function () {
   function entryAvailable() {
     try {
       var sv = window.CASE && CASE.readSave ? CASE.readSave("case2") : null;
-      var order = ["phjournal", "ph5clue", "ph5map", "c2ch3_end"];
+      var order = ["phjournal", "ph5clue", "ph5map", "c2ch3_end", "yc1", "yc1casitas", "yc2", "yc3", "yc3word", "yc4", "yc4cart", "yc4order", "ycjournal", "yc5clue", "yc5map", "c2ch4_end"];
       var st = X() && X().S ? X().S() : null;
       if (st && window.CASE && CASE.id() === "case2" && order.indexOf(st.scene) >= 0) return true;
       if (sv && order.indexOf(sv.scene) >= 0) return true;

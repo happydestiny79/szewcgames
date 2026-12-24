@@ -325,6 +325,15 @@ var CASE2_IMAGES = {
     "alt": "A bridge over the bay",
     "changes": "Resized to at most 1024px on the long side; 320px thumbnail; converted to WebP. No content alterations."
   },
+  "card_cigarbox": {
+    "file": "journal/card_cigarbox.webp",
+    "title": "Painted cigar-box label art",
+    "author": "Original game art (Florida Trailblazers)",
+    "license": "Original work for this game",
+    "page": "",
+    "caption": "A painted historic-style cigar-box label",
+    "alt": "A painted vintage-style cigar-box label with tropical flowers and Tampa Bay"
+  },
   "case2_cover": {
     "file": "case2_cover.webp",
     "w": 1280,

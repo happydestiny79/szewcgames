@@ -24,8 +24,8 @@ var CASE2_META = {
   cover: "art/webp/case2_cover.webp",
   pennyScene: "art/webp/penny_tampa.webp",
   thief: "penny",
-  playableStops: ["weedon", "fortbrooke", "plant"],
-  draftStops: ["ybor", "port"],
+  playableStops: ["weedon", "fortbrooke", "plant", "ybor"],
+  draftStops: ["port"],
   disclaimer: "The Coded Label, the thief, and the detectives are made up. The history facts and places are real."
 };
 
@@ -56,7 +56,7 @@ var CASE2_CHAPTERS = {
   1: { name: "Chapter 1: Weedon Island and the Tocobaga", level: "Warm-up", loc: "weedon", status: "playable" },
   2: { name: "Chapter 2: Fort Brooke and early Tampa", level: "Getting harder", loc: "fortbrooke", status: "playable" },
   3: { name: "Chapter 3: Henry Plant and the Tampa Bay Hotel", level: "Getting harder", loc: "plant", status: "playable" },
-  4: { name: "Chapter 4: Ybor City", level: "Expert", loc: "ybor", status: "draft" },
+  4: { name: "Chapter 4: Ybor City", level: "Expert", loc: "ybor", status: "playable" },
   5: { name: "Chapter 5: The Port of Tampa", level: "Expert", loc: "port", status: "draft" }
 };
 
@@ -80,6 +80,7 @@ var CASE2_VOCAB = {
   entrepreneur: { word: "entrepreneur", match: ["entrepreneur", "entrepreneurs"], def: "A person who starts and runs a business, often taking a risk in hope that the business will grow." },
   immigrant:    { word: "immigrant", match: ["immigrant", "immigrants"], def: "A person who moves to a new country to live and work." },
   industry:     { word: "industry", match: ["industry", "industries"], def: "A kind of work that makes products or offers services on a large scale, such as cigar making, railroads, or shipping." },
+  casita:       { word: "casita", match: ["casita", "casitas"], img: "ybor_casitas", def: "(kah-SEE-tah) A small wooden cottage built for cigar-factory workers and their families in Ybor City." },
   factory:      { word: "factory", match: ["factory", "factories"], img: "ybor_factory", def: "A building where people work together to make goods." },
   lector:       { word: "lector", match: ["lector", "lectors", "reader", "readers"], def: "(LEK-tor) A person hired by factory workers to read newspapers and books out loud while the workers used their hands. In Ybor City this reader was called el lector." },
   "mutual-aid": { word: "mutual-aid club", match: ["mutual-aid", "mutual aid", "mutual-aid club", "mutual-aid clubs"], def: "A group whose members help one another, often by sharing the cost of a doctor, hosting gatherings, and caring for families in hard times." },
@@ -239,7 +240,7 @@ var CASE2_PASSAGES = {
       "In 1898, the hotel became a headquarters while thousands of soldiers gathered in Tampa for the Spanish-American War.",
       "Today the building is Plant Hall at the University of Tampa, and part of it is a museum."
     ] },
-  p_lector: { title: "The Reader in the Factory", kind: "Informational text", draft: true,
+  p_lector: { title: "The Reader in the Factory", kind: "Informational text",
     source: "Draft passage written for this game from the National Park Service Ybor City Historic District page (see yborFounded, yborImmigrants, yborLector, yborClubs). Tobacco is mentioned only as a historic industry.",
     sentences: [
       "In 1885 and 1886, Vicente Martínez-Ybor and other manufacturers built a new town beside Tampa for cigar factories and workers' homes.",
@@ -662,44 +663,45 @@ var CASE2_SCENES = {
     hints: ["Look just northeast of downtown Tampa.", "Which pin has a city symbol?", "Look for the label \"Ybor City.\""],
     travel: { coins: 2, days: 0, energy: 1, how: "You ride a short streetcar-style hop into Ybor City (−1 energy, 2 coins)." }, next: "c2ch3_end" },
 
-  c2ch3_end: { loc: "ybor", img: "ybor_factory", chapter: 3, speaker: "Professor Pelican", title: "Coming soon…",
-    type: "comingsoon",
-    text: ["You reach the brick streets of Ybor City. Somewhere ahead, a rooster crows — and Penny's red umbrella disappears around a corner.",
-           "You have finished <b>Chapter 3: Henry Plant and the Tampa Bay Hotel</b>! You followed the railroad into Tampa, stood under the silver minarets, and learned how the Spanish-American War changed the city.",
-           "Penny's trail now leads on to <b>Ybor City</b> and finally to the <b>Port of Tampa</b>. Those chapters are coming soon.",
-           "🚂 You unlocked a bonus reward: <b>Plant Express: Silver Minaret Run</b>! Play it from the button below or from your Field Journal."],
-    comingSoon: [
-      { ch: 4, name: "Ybor City", tease: "Cigar factories, immigrants, Cuban bread, and a coded label." },
-      { ch: 5, name: "The Port of Tampa", tease: "Steamships, a wartime embarkation, and the end of the chase." }
-    ],
+  /* ===================== CHAPTER 4: YBOR CITY (v14) ===================== */
+  c2ch3_end: { loc: "ybor", img: "ybor_streetcar", chapter: 4, speaker: "Professor Pelican", title: "Brick Streets of Ybor City",
+    text: ["You step off the streetcar onto the red-brick streets of <b>7th Avenue</b> in <b>Ybor City</b>. Somewhere ahead, a rooster crows — and Penny's red umbrella disappears around a brick factory corner.",
+           "You finished Chapter 3 and unlocked <b>Plant Express: Silver Minaret Run</b> (play it anytime below or in your Field Journal).",
+           "Now <b>Chapter 4: Ybor City</b> begins! Penny's clue named a city of <i>brick, bread, and boxes</i> built by people from three countries. Guide Lina is waiting by the old cigar factory."],
     choices: [
-      { label: "🚂 Play Plant Express (bonus)", act: "express" },
-      { label: "✍️ My Field Journal entry", act: "journalentry" },
-      { label: "📒 Open your Field Journal", act: "journal" },
-      { label: "📓 Review your notebook", act: "notebook" },
-      { label: "🏠 Title screen", act: "title" }
-    ] }
-};
+      { label: "Start Chapter 4: Ybor City", next: "yc1" },
+      { label: "🚂 Play Plant Express (bonus)", act: "express" }
+    ] },
 
-/* ===================== DRAFT: CHAPTER 4 YBOR / CHAPTER 5 PORT (coming soon) ===================== */
-var CASE2_SCENES_DRAFT = {
-  yc1: { draft: true, loc: "ybor", img: "ybor_factory", chapter: 4, speaker: "Guide Lina", title: "A City of Brick and Work", type: "q",
+  yc1: { loc: "ybor", img: "ybor_factory", chapter: 4, speaker: "Guide Lina", title: "A City of Brick and Work", type: "q",
     teaches: ["SS.4.A.6.1", "SS.4.A.6.2", "SS.4.A.6.3", "SS.4.E.1.1"], facts: ["yborFounded", "yborWhy", "yborYborBio", "yborPop"],
-    text: ["In <b>1885–1886</b>, <b>Vicente Martínez-Ybor</b> — born in Spain, a businessman from Cuba and Key West — and <b>Ignacio Haya</b> built a new town of factories and workers' homes here.",
-           "Tampa had the climate, a short trip to Cuba for tobacco and workers, and Plant's railroad to ship goods. By <b>1890</b>, about <b>6,000</b> people lived in Ybor City.",
-           "<i>Tobacco harms health. We are here to learn about people, work, and art — not to praise smoking.</i>"],
+    text: ["In <b>1885–1886</b>, <b>entrepreneur</b> <b>Vicente Martínez-Ybor</b> — born in Spain, a businessman who had worked in Cuba and Key West — and <b>Ignacio Haya</b> built a new town of brick <b>factories</b> and workers' homes beside Tampa.",
+           "Tampa had the humid climate, a short sea trip to Cuba for tobacco and skilled workers, and Henry Plant's new <b>railroad</b> to ship finished goods across the country. By <b>1890</b>, about <b>6,000</b> people lived in Ybor City.",
+           "<i>Tobacco harms health. We study this history to learn about people, work, immigration, and printed art — not to praise smoking.</i>"],
     q: { kind: "mc", prompt: "Which entrepreneur helped found Ybor City as a cigar-manufacturing town in 1885–1886?",
       choices: [
-        { label: "Vicente Martínez-Ybor (with Ignacio Haya)", correct: true, feedback: "Yes. The neighborhood still bears Ybor's name." },
-        { label: "Pánfilo de Narváez", feedback: "He was an explorer in 1528, not a 19th-century businessman." },
-        { label: "Colonel George Mercer Brooke", feedback: "He established Fort Brooke in 1824." }
+        { label: "Vicente Martínez-Ybor (with Ignacio Haya)", correct: true, feedback: "Yes! Vicente Martínez-Ybor and Ignacio Haya built the first factories and homes, and the neighborhood still bears Ybor's name." },
+        { label: "Pánfilo de Narváez", feedback: "He was a Spanish explorer in 1528, more than 350 years earlier." },
+        { label: "Colonel George Mercer Brooke", feedback: "He established Fort Brooke in 1824, decades before Ybor City was built." }
       ] },
+    hints: ["Look at the name of the neighborhood itself.", "The passage names two businessmen from 1885–1886.", "Their last names are Martínez-Ybor and Haya."],
+    next: "yc1casitas" },
+
+  yc1casitas: { loc: "ybor", img: "ybor_casitas", chapter: 4, speaker: "Guide Lina", title: "Casitas Along the Brick Streets", type: "q",
+    teaches: ["SS.4.A.6.1", "SS.4.A.1.1"], facts: ["yborFounded", "yborPop"],
+    text: ["Beside the huge brick factories, builders lined the streets with small wooden cottages called <b>casitas</b> so workers and their families could walk to work.",
+           "This historic site preserves original <b>casitas</b> from the late 1800s. Looking at real buildings from the past is like reading a <b>primary source</b> — the porches and narrow lots show how closely neighbors lived together.",
+           "Ybor City's first factories and <b>casitas</b> were built in <b>1885</b> and <b>1886</b>, turning sandy pine woods into a bustling town in just a few years."],
+    q: { kind: "typed", prompt: "Type a year when Ybor City's first factories and casitas were built (1885 or 1886):",
+      accept: [["1885"], ["1886"], ["1885-1886"], ["1885–1886"]], sample: "1886",
+      feedback: "Yes! Construction began in 1885 and the first factories opened in 1886." },
+    hints: ["Look at the bold years in the third paragraph.", "It was right after Henry Plant brought the railroad in 1884.", "Type 1885 or 1886."],
     next: "yc2" },
 
-  yc2: { draft: true, loc: "ybor", img: "centro_espanol", chapter: 4, speaker: "Guide Lina", title: "Many Homelands, One Neighborhood", type: "q",
-    teaches: ["SS.4.A.6.2"], facts: ["yborImmigrants", "yborClubs"],
-    text: ["Immigrants from <b>Cuba</b>, <b>Spain</b>, and <b>Italy</b> made Ybor City their home. There were also German, Romanian Jewish, and Chinese neighbors. About <b>15 percent</b> of the first wave of Cuban immigrants were <b>Afro-Cuban</b>.",
-           "People built <b>mutual-aid clubs</b> — El Centro Español, the Centro Asturiano, the Círculo Cubano, L'Unione Italiana, and La Unión Martí-Maceo — to share the cost of doctors and to gather as a community."],
+  yc2: { loc: "ybor", img: "centro_espanol", chapter: 4, speaker: "Guide Lina", title: "Many Homelands, One Neighborhood", type: "q",
+    teaches: ["SS.4.A.6.2", "SS.4.CG.2.2"], facts: ["yborImmigrants", "yborClubs"],
+    text: ["<b>Immigrants</b> from <b>Cuba</b>, <b>Spain</b>, and <b>Italy</b> made Ybor City their home, alongside German, Romanian Jewish, and Chinese neighbors. About <b>15 percent</b> of the first wave of Cuban immigrants were <b>Afro-Cuban</b>.",
+           "Neighbors worked together to build <b>mutual-aid clubs</b> — such as <b>El Centro Español</b> (shown here), the <b>Centro Asturiano</b>, the <b>Círculo Cubano</b>, <b>L'Unione Italiana</b>, and <b>La Unión Martí-Maceo</b>. Members paid small weekly dues to share the cost of doctors, hospitals, libraries, and community celebrations."],
     q: { kind: "multi", prompt: "Select <b>ALL</b> the immigrant groups the passage names as making Ybor City their home.",
       options: [
         { label: "Cubans (including Afro-Cubans)", correct: true },
@@ -708,42 +710,110 @@ var CASE2_SCENES_DRAFT = {
         { label: "Vikings from Greenland" },
         { label: "Astronauts from the moon" }
       ],
-      feedback: "Yes. Cuba, Spain, and Italy are the three countries in Penny's clue, and the neighborhood was even more diverse than that." },
+      feedback: "Yes! Cuba, Spain, and Italy are the three countries in Penny's clue, and Ybor City was even more diverse than that." },
+    hints: ["Check the very first sentence — three main countries are in bold.", "Penny's clue said 'people from three countries.'", "Select Cubans, Spaniards, and Italians."],
     next: "yc3" },
 
-  yc3: { draft: true, loc: "ybor", img: "ybor_workers", chapter: 4, title: "Reading Room: The Lector", type: "q", passage: "p_lector",
+  yc3: { loc: "ybor", img: "ybor_workers", chapter: 4, title: "Reading Room: El Lector", type: "q", passage: "p_lector",
     teaches: ["SS.4.A.6.2", "SS.4.A.1.1"], ela: ["ELA.4.R.2.4", "ELA.K12.EE.1.1"], facts: ["yborLector", "yborCapital"],
-    text: ["Workers hired a reader, <b>el lector</b>, to read newspapers and books out loud during the workday."],
+    text: ["This historical photograph is a <b>primary source</b> from an Ybor City factory workroom. Workers pooled their own money to hire a reader — called <b>el lector</b> — to sit above the floor and read newspapers and books out loud while they worked."],
     q: { kind: "evidence", claim: "Ybor City's factory workers found ways to learn and to help one another, not only to make a product.",
-      prompt: "Tap the <b>TWO</b> sentences that best support this claim. Then tap <b>Check</b>.", correct: [2, 4], pick: 2,
-      feedback: "Yes — the lector read the news out loud, and mutual-aid clubs helped families." },
+      prompt: "Tap the <b>TWO</b> sentences in the passage that best support this claim. Then tap <b>Check</b>.", correct: [2, 4], pick: 2,
+      feedback: "Yes! Sentence 3 explains how workers hired el lector to read out loud, and sentence 5 explains how mutual-aid clubs helped families see a doctor and gather together." },
+    hints: ["Look for one sentence about learning or hearing the news.", "Look for another sentence about neighbors helping families.", "Try the sentence about el lector and the sentence about mutual-aid clubs."],
+    next: "yc3word" },
+
+  yc3word: { loc: "ybor", img: "ybor_workers", chapter: 4, title: "Word Work: Mutual-Aid Club", type: "q",
+    ela: ["ELA.4.V.1.3"], teaches: ["SS.4.A.6.2"], facts: ["yborClubs"],
+    text: ["Re-read this sentence from <i>The Reader in the Factory</i>:",
+           "<i>\"Neighbors also built <b>mutual-aid clubs</b>, such as El Centro Español and L'Unione Italiana, that helped families see a doctor and gather together.\"</i>",
+           "Use the context clues in that sentence to figure out what <b>mutual-aid club</b> means."],
+    q: { kind: "mc", prompt: "Based on the context clues, a <b>mutual-aid club</b> is:",
+      choices: [
+        { label: "A community group where members help one another with care and gatherings", correct: true, feedback: "Yes! 'Mutual' means shared, and 'aid' means help — members pooled small dues to care for one another." },
+        { label: "A private railroad built only for shipping tourists", feedback: "Henry Plant built the railroad; the sentence says neighbors built these clubs to help families." },
+        { label: "A wooden fence built around a brick factory", feedback: "Look at the clue 'helped families see a doctor and gather together.'" }
+      ] },
+    hints: ["Look at the two smaller words inside 'mutual-aid': shared + help.", "What does the sentence say the clubs did for families?", "Choose the answer about neighbors helping one another."],
     next: "yc4" },
 
-  yc4: { draft: true, loc: "ybor", img: "sandwich", chapter: 4, speaker: "Guide Lina", title: "Bread, Sandwiches, and Chickens", type: "q",
-    teaches: ["SS.4.A.6.2"], facts: ["cubanBread", "cubanSandwich", "yborChickens"],
-    text: ["Food tells a history too. <b>Cuban bread</b> is a long, crusty loaf. Some Tampa bakeries bake it with a <b>palmetto leaf</b> on top so the loaf splits.",
-           "A Tampa <b>Cuban sandwich</b> often includes roast pork, ham, Swiss cheese, pickles, mustard, and <b>salami</b> — a nod to Italian neighbors.",
-           "And yes, you may meet a rooster on the brick streets. The chickens are part of Ybor City's local flavor today."],
+  yc4: { loc: "ybor", img: "sandwich", chapter: 4, speaker: "Guide Lina", title: "Bread, Sandwiches, and Brick-Street Flavor", type: "q",
+    teaches: ["SS.4.A.6.2", "SS.4.E.1.2"], facts: ["cubanBread", "cubanSandwich", "yborChickens"],
+    text: ["Food tells Ybor City's history too! <b>Cuban bread</b> is a long, crusty loaf — some Tampa bakeries still bake it with a <b>palmetto leaf</b> on top so the crust splits as it rises.",
+           "A Tampa <b>Cuban sandwich</b> layers roast pork (Cuban), glazed ham (Spanish), Swiss cheese, pickles, mustard, and <b>Genoa salami</b> — a Tampa twist added by Italian neighbors. Street carts and cafes also served <b>deviled crab</b> made with Tampa Bay blue crab, <b>café con leche</b>, and hearty <b>Spanish bean soup</b>.",
+           "And keep an eye on the sidewalk — you might spot a friendly rooster! Free-roaming chickens are part of Ybor City's local flavor today."],
     q: { kind: "mc", prompt: "What ingredient is often added to a Tampa Cuban sandwich because of Italian influence in Ybor City?",
       choices: [
-        { label: "Salami", correct: true, feedback: "Yes. That Tampa twist is widely connected to the city's Italian immigrants." },
+        { label: "Salami", correct: true, feedback: "Yes! Genoa salami is Tampa's famous nod to Ybor City's Italian immigrants. You also unlocked 3 Ybor City Field Journal cards!" },
         { label: "Datil peppers", feedback: "Datil peppers are a St. Augustine tradition from Case 1." },
-        { label: "Maple syrup", feedback: "Not in this sandwich!" }
+        { label: "Maple syrup", feedback: "Not on a pressed Cuban sandwich!" }
       ] },
-    next: "yc5clue" },
+    hints: ["Re-read the second paragraph about the Tampa Cuban sandwich.", "Which ingredient is linked to Italian neighbors?", "Look for the bold word right before 'a Tampa twist.'"],
+    next: "yc4cart" },
 
-  yc5clue: { draft: true, loc: "ybor", img: "card_cigarbox", chapter: 4, clue: "c2_port",
+  yc4cart: { loc: "ybor", img: "cuban_bread", chapter: 4, speaker: "Guide Lina", title: "Hands-On Challenge: Ybor Street Cart", type: "story",
+    text: ["We've reached the famous brick-oven bakeries and street carts along 7th Avenue! Before Penny gets too far ahead, try running the <b>Ybor Street Cart</b>.",
+           "Assemble four authentic Ybor dishes — <b>Cuban Sandwich</b>, <b>Deviled Crab</b>, <b>Café con Leche</b>, and <b>Spanish Bean Soup</b> — by matching each ingredient to its <b>Cuban</b>, <b>Spanish</b>, <b>Italian</b>, or <b>Florida Bay & Farm</b> heritage!",
+           "<i>Hands-on practice is optional bonus fun — it never changes your case score, and you can replay it anytime from your Field Journal.</i>"],
+    choices: [
+      { label: "🛒 Open Ybor Street Cart Challenge", act: "yborcart" },
+      { label: "Continue to timeline", next: "yc4order" }
+    ], next: "yc4order" },
+
+  yc4order: { loc: "ybor", img: "ybor_rooster", chapter: 4, title: "Put Ybor City's Story in Order", type: "q",
+    teaches: ["SS.4.A.9.1"], ela: ["ELA.4.R.2.1"], facts: ["railroad1884", "yborFounded", "yborPop", "yborClubs"],
+    text: ["Penny startled a brick-street rooster and knocked our Ybor City timeline cards out of order! Help Guide Lina line up how the neighborhood grew."],
+    q: { kind: "order", prompt: "Drag the cards (or use the ▲ ▼ buttons) to put them in order from <b>EARLIEST</b> (top) to <b>LATEST</b> (bottom).",
+      items: [
+        "1884: Henry Plant brings the railroad to Tampa",
+        "1885–1886: Vicente Martínez-Ybor builds the first brick factories and casitas",
+        "1890: Ybor City grows to about 6,000 residents from Cuba, Spain, Italy, and beyond",
+        "1891: El Centro Español and mutual-aid clubs expand to serve Ybor families"
+      ] },
+    hints: ["Check the year at the start of each card.", "Did Plant's railroad arrive before or after Ybor City was founded?", "Line the years up from 1884 to 1891."],
+    next: "ycjournal" },
+
+  ycjournal: { loc: "ybor", img: "ybor_casitas", chapter: 4, speaker: "Guide Lina", title: "Detective Field Journal Entry — Ybor City", type: "story",
+    text: ["Every good detective writes down what they discovered. Write a short case note about Ybor City — its immigrants, <i>el lector</i>, mutual-aid clubs, or local dishes. Your note is saved in your Field Journal.",
+           "<i>Writing is optional practice. It is not graded, and it does not change your case score.</i>"],
+    choices: [
+      { label: "Continue to the exhibit crate", next: "yc5clue" },
+      { label: "✍️ Write my Field Journal entry", act: "ch4journalentry" }
+    ], next: "yc5clue" },
+
+  yc5clue: { loc: "ybor", img: "card_cigarbox", chapter: 4, clue: "c2_port", speaker: "You",
     title: "The Last Line of the Code",
-    text: ["Inside an empty exhibit crate you find the last written line, still smelling faintly of old paper:",
+    text: ["Inside an empty exhibit crate near the old factory loading dock, you find the last written line of the Coded Label, still smelling faintly of old paper:",
            "\"Follow the ships to the <b>deepwater port</b>. The rest of the message leaves with the tide.\"",
-           "Penny is running for the harbor."],
-    choices: [{ label: "Map to the port", next: "yc5map" }] },
+           "Guide Lina spots Penny's red umbrella heading southwest toward the harbor. <b>New clue in your Notebook and a Cigar-Box Label card in your Field Journal!</b>"],
+    choices: [{ label: "Map to Port Tampa", next: "yc5map" }] },
 
-  yc5map: { draft: true, loc: "ybor", type: "map", target: "port", chapter: 4, title: "Travel: To the Port",
+  yc5map: { loc: "ybor", type: "map", target: "port", chapter: 4, title: "Travel: To Port Tampa",
     teaches: ["SS.4.G.1.2", "SS.4.G.1.4"],
-    text: "Your clue says to follow the ships to the deepwater port. Tap Port Tampa.",
-    travel: { coins: 3, days: 0, energy: 1, how: "You ride toward the historic port on the bay." }, next: "pt1" },
+    text: "Your clue says to follow the ships to the deepwater port. Tap Port Tampa on the southwest shore of the peninsula.",
+    hints: ["Look southwest from Ybor City across Tampa.", "Which pin has a ship/port symbol?", "Look for the label \"Port Tampa.\""],
+    travel: { coins: 3, days: 0, energy: 1, how: "You ride the rail line southwest toward historic Port Tampa (−1 energy, 3 coins)." }, next: "c2ch4_end" },
 
+  c2ch4_end: { loc: "port", img: "port_1898", chapter: 4, speaker: "Professor Pelican", title: "Coming soon…",
+    type: "comingsoon",
+    text: ["You arrive at the deepwater docks of <b>Port Tampa</b> just as a steamship whistle echoes across the bay — Penny's trail leads right onto the pier!",
+           "You have finished <b>Chapter 4: Ybor City</b>! You explored brick factories and casitas, read about <i>el lector</i> and mutual-aid clubs, and saw how Cuban, Spanish, and Italian immigrants shaped Tampa Bay's culture and food.",
+           "The grand finale in <b>Chapter 5: The Port of Tampa</b> is coming soon.",
+           "🛒 You unlocked the <b>Ybor Street Cart: Heritage Kitchen</b> challenge! Play it anytime from the button below or from your Field Journal."],
+    comingSoon: [
+      { ch: 5, name: "The Port of Tampa", tease: "Phosphate shipping, 1898 steamships, Apollo Beach manatees, and catching Penny Pinch!" }
+    ],
+    choices: [
+      { label: "🛒 Play Ybor Street Cart (bonus)", act: "yborcart" },
+      { label: "✍️ My Ybor Field Journal entry", act: "ch4journalentry" },
+      { label: "📒 Open your Field Journal", act: "journal" },
+      { label: "📓 Review your notebook", act: "notebook" },
+      { label: "🏠 Title screen", act: "title" }
+    ] }
+};
+
+/* ===================== DRAFT: CHAPTER 5 PORT (coming soon) ===================== */
+var CASE2_SCENES_DRAFT = {
   pt1: { draft: true, loc: "port", img: "port_1898", chapter: 5, speaker: "Guide Lina", title: "Where Trains Met Ships", type: "q",
     teaches: ["SS.4.A.6.1", "SS.4.E.1.2"], facts: ["plantShips", "phosphate1880s"],
     text: ["Henry Plant built a rail line to this deepwater port so trains and ships could meet. In the late <b>1880s</b>, <b>phosphate</b> found near Tampa was shipped out of this harbor. Phosphate is used to make fertilizer that helps crops grow.",
@@ -890,13 +960,13 @@ var CASE2_PICKER = {
     cover: "art/webp/case2_cover.webp",
     blurb: "Penny Pinch has stolen a coded cigar-box label. Follow her clues from Weedon Island to Fort Brooke, the silver minarets, Ybor City, and the port.",
     status: "first-playable",
-    note: "Chapters 1–3 are fully playable. Chapters 4–5 are coming soon." }
+    note: "Chapters 1–4 are fully playable. Chapter 5 is coming soon." }
 };
 
 /* Grade 4 standards by stop, computed from the scenes so tags can never drift (v12). */
 var CASE2_STANDARDS_BY_STOP = (function () {
   var out = {}, order = ["weedon", "fortbrooke", "plant", "ybor", "port"];
-  order.forEach(function (k) { out[k] = { playable: k === "weedon" || k === "fortbrooke" || k === "plant", ss: [], ela: [] }; });
+  order.forEach(function (k) { out[k] = { playable: k === "weedon" || k === "fortbrooke" || k === "plant" || k === "ybor", ss: [], ela: [] }; });
   [CASE2_SCENES, CASE2_SCENES_DRAFT].forEach(function (pack) { Object.keys(pack).forEach(function (id) { var sc = pack[id], o = out[sc.loc === "safetyharbor" ? "weedon" : sc.loc]; if (!o) return;
     (sc.teaches || []).forEach(function (c) { if (o.ss.indexOf(c) < 0) o.ss.push(c); }); (sc.ela || []).forEach(function (c) { if (o.ela.indexOf(c) < 0) o.ela.push(c); }); }); });
   order.forEach(function (k) { out[k].ss.sort(); out[k].ela.sort(); });
